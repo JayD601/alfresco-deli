@@ -3278,7 +3278,152 @@ Status: ${chargeSummary}`;
     if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("./sw.js").catch(() => {});
 }
-  </script>
+const CLOUD_DB_URL = "https://alfresco-deli-sync-default-rtdb.firebaseio.com";
+const CLOUD_UPDATES_PATH = `${CLOUD_DB_URL}/alfresco_updates.json`;
 
+async function pushUpdateToCloud(updateItem) {
+  try {
+    const res = await fetch(CLOUD_UPDATES_PATH, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        ...updateItem,
+        syncedAt: Date.now()
+      })
+    });
+    if (!res.ok) throw new Error(`Cloud write failed: ${res.status}`);
+    return await res.json();
+  } catch (err) {
+    console.warn("Saved locally; cloud push pending:", err);
+    return null;
+  }
+}
+
+async function fetchUpdatesFromCloud() {
+  try {
+    const res = await fetch(CLOUD_UPDATES_PATH, { cache: "no-store" });
+    if (!res.ok) throw new Error(`Cloud read failed: ${res.status}`);
+    const data = await res.json();
+    if (!data) return [];
+    return Object.entries(data).map(([cloudId, item]) => ({
+      cloudId,
+      ...item
+    }));
+  } catch (err) {
+    console.warn("Using local cache; cloud fetch failed:", err);
+    return null;
+  }
+}
+  </script>
+/* CROSS-DEVICE CLOUD SYNC BRIDGE */
+    function mergeCloudRecords(storageKey, cloudRecords) {
+      const localList = JSON.parse(localStorage.getItem(storageKey) || "[]");
+      const byId = new Map();
+
+      localList.forEach((item, idx) => {
+        const key = item.id ?? item.cloudId ?? `${storageKey}_${idx}`;
+        byId.set(String(key), item);
+      });
+
+      cloudRecords.forEach((item, idx) => {
+        const key = item.id ?? item.cloudId ?? `${storageKey}_cloud_${idx}`;
+        const existing = byId.get(String(key)) || {};
+        byId.set(String(key), { ...existing, ...item });
+      });
+
+      const merged = Array.from(byId.values()).sort((a, b) => {
+        const tA = Number(a.syncedAt || a.id || 0);
+        const tB = Number(b.syncedAt || b.id || 0);
+        return tB - tA;
+      });
+
+      localStorage.setItem(storageKey, JSON.stringify(merged));
+      return merged;
+    }
+
+    async function syncAllFromCloud() {
+      const records = await fetchUpdatesFromCloud();
+      if (!Array.isArray(records) || records.length === 0) return;
+
+      const byCategory = {
+        orders: [],
+        notServed: [],
+        cashierUpdates: [],
+        mistakes: [],
+        lacking: [],
+        promptQueue: [],
+        promptResponses: [],
+        suppliers: [],
+        debts: []
+      };
+
+      records.forEach(rec => {
+        if (!rec || !rec._syncCategory) return;
+        if (byCategory[rec._syncCategory]) {
+          byCategory[rec._syncCategory].push(rec);
+        }
+      });
+
+      if (byCategory.orders.length) {
+        mergeCloudRecords(ORDERS_KEY, byCategory.orders);
+        if (typeof renderAdminLiveFlow === "function") renderAdminLiveFlow();
+        if (typeof renderCashierOrders === "function") renderCashierOrders();
+        if (typeof renderKitchenOrders === "function") renderKitchenOrders();
+        if (typeof renderServiceOrders === "function") renderServiceOrders();
+      }
+      if (byCategory.notServed.length) {
+        mergeCloudRecords(NOT_SERVED_KEY, byCategory.notServed);
+        if (typeof renderAdminNotServed === "function") renderAdminNotServed();
+        if (typeof renderKitchenNotServed === "function") renderKitchenNotServed();
+      }
+      if (byCategory.cashierUpdates.length) {
+        mergeCloudRecords(CASHIER_UPDATES_KEY, byCategory.cashierUpdates);
+        if (typeof renderCashierUpdates === "function") renderCashierUpdates();
+      }
+      if (byCategory.mistakes.length) {
+        mergeCloudRecords(MISTAKES_KEY, byCategory.mistakes);
+        if (typeof renderAdminMistakes === "function") renderAdminMistakes();
+      }
+      if (byCategory.lacking.length) {
+        mergeCloudRecords(LACKING_KEY, byCategory.lacking);
+        if (typeof renderLackingItems === "function") renderLackingItems();
+        if (typeof renderCashierLackingSent === "function") renderCashierLackingSent();
+        if (typeof syncContinuousLackingAlarm === "function") syncContinuousLackingAlarm();
+      }
+      if (byCategory.promptQueue.length) {
+        mergeCloudRecords(PROMPT_QUEUE_KEY, byCategory.promptQueue);
+        if (typeof checkPendingCashierPrompt === "function") checkPendingCashierPrompt();
+      }
+      if (byCategory.promptResponses.length) {
+        mergeCloudRecords(PROMPT_RESPONSES_KEY, byCategory.promptResponses);
+        if (typeof renderPromptResponses === "function") renderPromptResponses();
+      }
+      if (byCategory.suppliers.length) {
+        mergeCloudRecords(SUPPLIERS_KEY, byCategory.suppliers);
+        if (typeof renderSuppliers === "function") renderSuppliers();
+      }
+      if (byCategory.debts.length) {
+        mergeCloudRecords(DEBTS_KEY, byCategory.debts);
+        if (typeof renderDebts === "function") renderDebts();
+      }
+    }
+
+    // Wrap sendPromptUpdateToCashier so prompts also push to Firebase
+    if (typeof sendPromptUpdateToCashier === "function") {
+      const originalSendPrompt = sendPromptUpdateToCashier;
+      sendPromptUpdateToCashier = function(...args) {
+        const result = originalSendPrompt.apply(this, args);
+        const queue = JSON.parse(localStorage.getItem(PROMPT_QUEUE_KEY) || "[]");
+        const latest = queue[queue.length - 1];
+        if (latest) {
+          pushUpdateToCloud({ ...latest, _syncCategory: "promptQueue" });
+        }
+        return result;
+      };
+    }
+
+    // Start background cloud sync every 4 seconds
+    syncAllFromCloud();
+    setInterval(syncAllFromCloud, 4000);
 </body>
 </html>
