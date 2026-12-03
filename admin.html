@@ -1,0 +1,3284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Portal - Al-Fresco Deli Dishes</title>
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#e07a1f">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(180deg, #fdfaf5 0%, #faefe2 100%);
+      min-height: 100vh;
+      color: #262626;
+      padding: 28px 16px 48px;
+    }
+    h1, h2, h3 { font-family: 'Fredoka', sans-serif; }
+    .login-wrap { max-width: 440px; margin: 24px auto; }
+    .card {
+      background: #fff;
+      border-radius: 22px;
+      padding: 28px 22px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.05);
+      border: 1px solid #f3ece2;
+      margin-bottom: 18px;
+    }
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #e07a1f;
+      font-weight: 700;
+      text-align: center;
+      margin: 12px 0 6px;
+    }
+    .title { font-size: 32px; text-align: center; margin-bottom: 6px; }
+    .title span { color: #e07a1f; }
+    .sub { text-align: center; color: #777; font-size: 14px; margin-bottom: 24px; }
+    label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; color: #333; }
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid #ece4d8;
+      border-radius: 12px;
+      font-size: 15px;
+      margin-bottom: 14px;
+      font-family: 'Nunito', sans-serif;
+      background: #fff;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: #e07a1f; }
+    .search-input {
+      margin-bottom: 12px;
+      padding: 9px 13px;
+      font-size: 13px;
+      background: #fdfaf5;
+    }
+    .btn-orange {
+      width: 100%;
+      background: #e07a1f;
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-orange:hover { background: #c96914; }
+    .btn-dark {
+      width: 100%;
+      background: #231f1a;
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-dark:hover { background: #373129; }
+    .btn-green {
+      background: #27ae60;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-red {
+      background: #c0392b;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-archive {
+      background: #334155;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .footer-note { text-align: center; font-size: 13px; color: #888; margin-top: 20px; }
+    .back-link { display: block; text-align: center; margin-top: 14px; color: #e07a1f; text-decoration: none; font-size: 14px; }
+
+    .dash-wrap { max-width: 900px; margin: 0 auto; display: none; }
+    .welcome-banner {
+      background: #231f1a;
+      color: #fff;
+      border-radius: 20px;
+      padding: 20px 22px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .welcome-banner.cashier-theme { background: #1d352e; }
+    .welcome-banner.kitchen-theme { background: #3b1f12; }
+    .welcome-banner.service-theme { background: #1a2d42; }
+    .welcome-banner h1 { font-size: 26px; color: #fff; margin-bottom: 2px; }
+    .welcome-banner p { color: #d6cfc7; font-size: 13px; }
+    .dash-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .export-btn {
+      background: #e07a1f;
+      color: #fff;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .sound-btn {
+      background: #f5a65b;
+      color: #231f1a;
+      border: none;
+      padding: 9px 13px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .logout-btn {
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .dash-nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .dash-nav.cashier-nav { grid-template-columns: repeat(3, 1fr); }
+    .dash-nav.kitchen-nav { grid-template-columns: repeat(2, 1fr); }
+    .dash-nav.service-nav { grid-template-columns: repeat(2, 1fr); }
+    @media (max-width: 700px) {
+      .dash-nav, .dash-nav.cashier-nav { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 520px) {
+      .dash-nav, .dash-nav.cashier-nav, .dash-nav.kitchen-nav, .dash-nav.service-nav {
+        grid-template-columns: 1fr;
+      }
+    }
+    .nav-tile {
+      background: #fff;
+      border: 1.5px solid #ece4d8;
+      border-radius: 16px;
+      padding: 12px 10px;
+      text-align: center;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 13px;
+      color: #333;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+      transition: all 0.15s ease;
+    }
+    .nav-tile:hover { border-color: #e07a1f; }
+    .nav-tile.active { background: #e07a1f; color: #fff; border-color: #e07a1f; }
+    .cashier-nav .nav-tile.active { background: #278063; border-color: #278063; }
+    .kitchen-nav .nav-tile.active { background: #c9521e; border-color: #c9521e; }
+    .service-nav .nav-tile.active { background: #2563eb; border-color: #2563eb; }
+
+    .section-heading { font-size: 21px; color: #222; margin-bottom: 6px; }
+    .section-sub { font-size: 13px; color: #777; margin-bottom: 16px; }
+    .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 640px) { .form-grid-2 { grid-template-columns: 1fr; } }
+
+    .stock-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 560px) { .stock-grid { grid-template-columns: 1fr; } }
+    .stock-check-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border: 1px solid #ece4d8;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .stock-check-item input[type="checkbox"] {
+      width: auto;
+      margin-bottom: 0;
+      cursor: pointer;
+    }
+
+    .bt-box {
+      background: #fdfaf5;
+      border: 1.5px solid #e5d8c5;
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+    .bt-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .bt-status {
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 20px;
+      background: #fdecea;
+      color: #b02a1e;
+    }
+    .bt-status.on { background: #eafaf1; color: #1e7e34; }
+    .bt-controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .bt-btn {
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .bt-toggle-on { background: #278063; color: #fff; }
+    .bt-toggle-off { background: #555; color: #fff; }
+    .bt-scan { background: #e07a1f; color: #fff; }
+
+    .val-box {
+      background: #fdfaf5;
+      border: 1.5px solid #efe5d5;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .val-box h3 { font-size: 17px; color: #222; margin-bottom: 12px; }
+    .val-total-bar {
+      background: #231f1a;
+      color: #fff;
+      border-radius: 12px;
+      padding: 11px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .val-total-bar span.num {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 20px;
+      color: #f5a65b;
+    }
+
+    .source-pills { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+    .source-btn {
+      flex: 1;
+      min-width: 90px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid #ece4d8;
+      background: #fff;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      color: #444;
+    }
+    .source-btn.selected { background: #278063; color: #fff; border-color: #278063; }
+    .source-btn.unpaid-selected { background: #b02a1e; color: #fff; border-color: #b02a1e; }
+    .unpaid-detail-box {
+      background: #fff9f5;
+      border: 1px dashed #e0a070;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+      display: none;
+    }
+    .unpaid-detail-box.show { display: block; }
+
+    .list-stack { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+    .row-card {
+      background: #fdfaf5;
+      border: 1px solid #efe6d8;
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .order-card {
+      background: #fff;
+      border: 1.5px solid #ece2d2;
+      border-left: 5px solid #e07a1f;
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 5px 14px rgba(0,0,0,0.03);
+    }
+    .order-card.ready-pay { border-left-color: #278063; }
+    .order-card.not-served { border-left-color: #b02a1e; background: #fffbfa; }
+    .row-title { font-weight: 700; font-size: 15px; color: #222; }
+    .row-meta { font-size: 13px; color: #666; margin-top: 3px; }
+    .pill-info {
+      display: inline-block;
+      background: #fff3e6;
+      color: #c96914;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 20px;
+      margin-top: 6px;
+    }
+    .pill-paid {
+      display: inline-block;
+      background: #eafaf1;
+      color: #1e7e34;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 20px;
+      margin-top: 6px;
+      margin-left: 6px;
+    }
+    .pill-unpaid {
+      display: inline-block;
+      background: #fdecea;
+      color: #b02a1e;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 20px;
+      margin-top: 6px;
+      margin-left: 6px;
+    }
+
+    .update-text-box {
+      background: #fdfaf5;
+      border: 1.5px solid #ece2d2;
+      border-left: 5px solid #278063;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .update-text-box.incident-box { border-left-color: #c96914; }
+    .update-text-box.kitchen-box { border-left-color: #2563eb; }
+    .update-text-pre {
+      white-space: pre-wrap;
+      font-family: 'Nunito', sans-serif;
+      font-size: 14px;
+      line-height: 1.55;
+      color: #262626;
+      background: #fff;
+      border: 1px solid #f0e8dc;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+    .stat-box {
+      background: #fff;
+      border-radius: 16px;
+      padding: 16px 12px;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+      border: 1px solid #f3ece2;
+    }
+    .stat-num { font-family: 'Fredoka', sans-serif; font-size: 26px; font-weight: 700; color: #222; }
+    .stat-label { font-size: 12px; color: #777; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+
+    .filter-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab-btn {
+      background: #fff;
+      border: 1.5px solid #ece4d8;
+      color: #555;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: 'Nunito', sans-serif;
+    }
+    .tab-btn.active { background: #e07a1f; color: #fff; border-color: #e07a1f; }
+
+    .fb-item {
+      background: #fff;
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+      border-left: 5px solid #e07a1f;
+      margin-bottom: 14px;
+    }
+    .fb-item.acted { border-left-color: #27ae60; }
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; margin-bottom: 8px; }
+    .pending { background: #fff3e6; color: #c96914; }
+    .acted-badge { background: #eafaf1; color: #1e7e34; }
+    .meta-tag { font-size: 13px; color: #555; font-weight: 700; margin-bottom: 6px; }
+    .ratings-pill {
+      background: #fdfaf5;
+      border: 1px solid #f0e8dc;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 14px;
+      margin-top: 4px;
+    }
+    .small-btn { padding: 8px 13px; border: none; border-radius: 10px; font-weight: 700; cursor: pointer; margin-top: 8px; margin-right: 6px; font-size: 13px; }
+    .act-btn { background: #27ae60; color: #fff; }
+    .pay-btn { background: #e07a1f; color: #fff; }
+    .del-btn { background: #e74c3c; color: #fff; }
+
+    .calc-box { max-width: 340px; margin: 0 auto; }
+    .calc-screen {
+      width: 100%;
+      background: #231f1a;
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 22px;
+      font-weight: 700;
+      text-align: right;
+      margin-bottom: 12px;
+      font-family: 'Fredoka', sans-serif;
+    }
+    .calc-keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .calc-key {
+      padding: 13px 0;
+      border-radius: 12px;
+      border: 1px solid #ece4d8;
+      background: #fdfaf5;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #222;
+    }
+    .calc-key.op { background: #fff3e6; color: #c96914; }
+    .calc-key.eq { background: #e07a1f; color: #fff; border-color: #e07a1f; }
+    .calc-key.clr { background: #fdecea; color: #c0392b; }
+
+    .total-owed-banner {
+      background: #231f1a;
+      color: #fff;
+      border-radius: 22px;
+      padding: 24px 22px;
+      margin-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .total-owed-banner .label { font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: #f5a65b; font-weight: 700; }
+    .total-owed-banner .amount { font-family: 'Fredoka', sans-serif; font-size: 32px; color: #fff; margin-top: 4px; }
+    .total-owed-banner .sub-breakdown { font-size: 13px; color: #d6cfc7; text-align: right; }
+
+    /* Cashier Pop-Up Prompt Modal */
+    .prompt-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 950;
+      overflow-y: auto;
+    }
+    .prompt-modal.open { display: flex; }
+    .prompt-card {
+      background: #fff;
+      width: 100%;
+      max-width: 540px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 22px;
+      padding: 24px 20px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    }
+
+    /* Clean Receipt Surface (No buttons/UI chrome inside receipt) */
+    #receiptPrintLayer { display: none; }
+    .receipt-paper {
+      width: 100%;
+      max-width: 320px;
+      margin: 0 auto;
+      background: #fff;
+      color: #111;
+      padding: 14px 12px;
+      font-family: 'Nunito', sans-serif;
+    }
+    .receipt-hotel {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 24px;
+      text-align: center;
+      color: #111;
+      margin-bottom: 8px;
+      border-bottom: 1px dashed #333;
+      padding-bottom: 6px;
+    }
+    .receipt-body {
+      font-size: 14px;
+      line-height: 1.65;
+      white-space: pre-wrap;
+    }
+    .receipt-welcome {
+      text-align: center;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 16px;
+      color: #111;
+      border-top: 1px dashed #333;
+      padding-top: 8px;
+      margin-top: 10px;
+    }
+
+    @media print {
+      body > *:not(#receiptPrintLayer) { display: none !important; }
+      #receiptPrintLayer { display: block !important; padding: 0; margin: 0; }
+    }
+
+    .workspace-panel, .cashier-panel, .kitchen-panel, .service-panel { display: none; }
+    .workspace-panel.active, .cashier-panel.active, .kitchen-panel.active, .service-panel.active { display: block; }
+  </style>
+</head>
+<body>
+
+  <!-- CLEAN RECEIPT LAYER (ONLY REQUIRED RECEIPT DETAILS) -->
+  <div id="receiptPrintLayer">
+    <div class="receipt-paper">
+      <div class="receipt-hotel">AL-FRESCO DELI DISHES</div>
+      <div class="receipt-body" id="receiptBodyText"></div>
+      <div class="receipt-welcome" id="receiptFooterWelcome" style="display:none;">Welcome back to Al-Fresco Deli Dishes!</div>
+    </div>
+  </div>
+
+  <!-- CASHIER PROMPT POP-UP MODAL -->
+  <div class="prompt-modal" id="cashierPromptModal" role="dialog" aria-modal="true" aria-labelledby="promptModalTitle">
+    <div class="prompt-card">
+      <h2 class="section-heading" id="promptModalTitle">📣 Admin Prompt Update</h2>
+      <p class="section-sub" id="promptModalMeta">Please complete this check from Main Admin.</p>
+
+      <form id="cashierPromptForm">
+        <div class="form-grid-2">
+          <div>
+            <label for="prCash">Amount in Cash (Required)</label>
+            <input type="number" id="prCash" step="0.01" min="0" required placeholder="e.g. 2500">
+          </div>
+          <div>
+            <label for="prTill">Amount in Till (Required)</label>
+            <input type="number" id="prTill" step="0.01" min="0" required placeholder="e.g. 4200">
+          </div>
+        </div>
+
+        <label for="prBusinessWell">Is Business Going On Well? (Required)</label>
+        <select id="prBusinessWell" required>
+          <option value="">-- Select --</option>
+          <option value="Yes, business is going on well">Yes, business is going on well</option>
+          <option value="Fair / Moderate">Fair / Moderate</option>
+          <option value="No, slow / challenges">No, slow / challenges</option>
+        </select>
+
+        <label for="prStockState">Is Stock Available? (Required)</label>
+        <select id="prStockState" required onchange="togglePromptMissingStock()">
+          <option value="">-- Select --</option>
+          <option value="Yes, all stock is available">Yes, all stock is available</option>
+          <option value="No, some stock is missing">No, some stock is missing</option>
+        </select>
+
+        <div id="prMissingStockBox" style="display:none;">
+          <label>Select Stock That Is Not There:</label>
+          <div class="stock-grid" id="prStockChecklist"></div>
+
+          <label for="prStockOther">Other Stock Not Available (Optional)</label>
+          <input type="text" id="prStockOther" placeholder="Type any other item not available">
+        </div>
+
+        <button type="submit" class="btn-orange">Submit Prompt Update to Admin</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- LOGIN PORTAL -->
+  <div class="login-wrap" id="loginBox">
+    <div class="card">
+      <div style="text-align:center; font-size: 46px;">🔐</div>
+      <div class="eyebrow">AL-FRESCO DELI DISHES</div>
+      <h1 class="title">Staff <span>Portal</span></h1>
+      <p class="sub">Authorized personnel only</p>
+
+      <form id="loginForm">
+        <label for="user">Username</label>
+        <input type="text" id="user" placeholder="Enter username" required>
+
+        <label for="pass">Password</label>
+        <input type="password" id="pass" placeholder="Enter password" required>
+
+        <button type="submit" class="btn-orange">Login to Dashboard</button>
+        <p id="errMsg" style="color:#c0392b; text-align:center; margin-top:12px; font-weight:700; display:none;">Invalid username or password.</p>
+      </form>
+
+      <div class="footer-note">🔒 Secure management &amp; kitchen/service area</div>
+      <a href="index.html" class="back-link">← Back to Al-Fresco Deli Dishes</a>
+    </div>
+  </div>
+
+  <!-- MAIN ADMIN DASHBOARD (Username: alfrescodeli) -->
+  <div class="dash-wrap" id="dashBox">
+    <div class="welcome-banner">
+      <div>
+        <h1>Hey Lilian 👋</h1>
+        <p>Al-Fresco Deli Dishes — Main Management Hub</p>
+      </div>
+      <div class="dash-actions">
+        <button type="button" class="sound-btn" onclick="stopAllAlarms()">🔇 Stop Alarm</button>
+        <button type="button" class="export-btn" onclick="downloadLog()">Download Feedback Log</button>
+        <a href="index.html" style="color:#f5a65b; font-weight:700; text-decoration:none; font-size:13px;">← Site</a>
+        <button type="button" class="logout-btn" onclick="logoutAdmin()">Logout</button>
+      </div>
+    </div>
+
+    <div class="dash-nav" role="tablist" aria-label="Main admin sections">
+      <button type="button" class="nav-tile active" data-section="live-flow" onclick="openSection('live-flow', this)">🍽️ Orders &amp; Kitchen</button>
+      <button type="button" class="nav-tile" data-section="feedback" onclick="openSection('feedback', this)">💬 Feedback</button>
+      <button type="button" class="nav-tile" data-section="cashier-updates" onclick="openSection('cashier-updates', this)">📋 Cashier Updates</button>
+      <button type="button" class="nav-tile" data-section="mistakes" onclick="openSection('mistakes', this)">⚠️ Mistakes</button>
+      <button type="button" class="nav-tile" data-section="prompt-update" onclick="openSection('prompt-update', this)">📣 Prompt Update</button>
+      <button type="button" class="nav-tile" data-section="lacking-items" onclick="openSection('lacking-items', this)">📉 Items Lacking</button>
+      <button type="button" class="nav-tile" data-section="suppliers" onclick="openSection('suppliers', this)">🚚 Suppliers</button>
+      <button type="button" class="nav-tile" data-section="debts" onclick="openSection('debts', this)">💳 Debts</button>
+      <button type="button" class="nav-tile" data-section="calculator" onclick="openSection('calculator', this)">🧮 Calculator</button>
+      <button type="button" class="nav-tile" data-section="archive" onclick="openSection('archive', this)">📦 Archive</button>
+    </div>
+
+    <div>
+      <section id="section-live-flow" class="workspace-panel active">
+        <div class="card">
+          <h2 class="section-heading">🍽️ Service, Kitchen &amp; Cashier Live Activity</h2>
+          <p class="section-sub">All orders, kitchen actions, and cashier payments appear here.</p>
+          <input type="text" class="search-input" id="searchLiveOrders" placeholder="Search orders by table, food, staff, or status..." oninput="renderAdminLiveFlow()">
+          <div id="adminLiveOrdersList" class="list-stack"></div>
+        </div>
+
+        <div class="card">
+          <h2 class="section-heading">🚫 Kitchen Not-Served Log</h2>
+          <p class="section-sub">Orders marked Not Served by kitchen staff with date, day, and time.</p>
+          <input type="text" class="search-input" id="searchAdminNotServed" placeholder="Search not-served orders..." oninput="renderAdminNotServed()">
+          <div id="adminNotServedList" class="list-stack"></div>
+        </div>
+      </section>
+
+      <section id="section-feedback" class="workspace-panel">
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-num" id="statTotal">0</div>
+            <div class="stat-label">Total</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="statPending" style="color:#e07a1f;">0</div>
+            <div class="stat-label">Pending</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="statActed" style="color:#27ae60;">0</div>
+            <div class="stat-label">Acted Upon</div>
+          </div>
+        </div>
+
+        <div class="filter-row">
+          <div class="filter-bar" style="margin-bottom: 0;">
+            <button type="button" class="tab-btn active" onclick="setFilter('all', this, 'main')">All</button>
+            <button type="button" class="tab-btn" onclick="setFilter('Pending', this, 'main')">Pending</button>
+            <button type="button" class="tab-btn" onclick="setFilter('Acted Upon', this, 'main')">Acted Upon</button>
+          </div>
+          <input type="text" id="fbSearch" placeholder="Search guest, spot, or note..." oninput="renderFeedback()" style="width: 220px; margin-bottom: 0; padding: 8px 12px; font-size: 13px;">
+        </div>
+
+        <div id="listArea"></div>
+      </section>
+
+      <section id="section-cashier-updates" class="workspace-panel">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+            <div>
+              <h2 class="section-heading">📋 Cashier Updates</h2>
+              <p class="section-sub" style="margin-bottom:0;">Day &amp; Night shift valuations, expenses, and cashier prompt responses.</p>
+            </div>
+            <button type="button" class="export-btn" onclick="downloadCashierUpdates()">Download Updates (.txt)</button>
+          </div>
+          <input type="text" class="search-input" id="searchCashierUpdates" placeholder="Search cashier updates..." oninput="renderCashierUpdates()">
+          <div id="cashierUpdatesList" style="margin-top:10px;"></div>
+        </div>
+      </section>
+
+      <section id="section-mistakes" class="workspace-panel">
+        <div class="card">
+          <h2 class="section-heading">⚠️ Mistakes &amp; Accidents Reports</h2>
+          <p class="section-sub">Mistakes &amp; accidents sent by cashiers (routed exclusively here).</p>
+          <input type="text" class="search-input" id="searchAdminMistakes" placeholder="Search mistakes or accidents..." oninput="renderAdminMistakes()">
+          <div id="adminMistakesList" style="margin-top:10px;"></div>
+        </div>
+      </section>
+
+      <section id="section-prompt-update" class="workspace-panel">
+        <div class="card">
+          <h2 class="section-heading">📣 Prompt Update</h2>
+          <p class="section-sub">Send a prompt check to the Cashier desk at any time. It triggers a distinct long alert and pops up on Cashier's screen.</p>
+          <label for="adminPromptNote">Prompt Note / Check Question (Optional)</label>
+          <input type="text" id="adminPromptNote" placeholder="e.g. Mid-day cash, till, and stock check">
+          <button type="button" class="btn-orange" onclick="sendPromptUpdateToCashier()">📣 Send Prompt Update to Cashier</button>
+
+          <h3 style="margin-top:22px; margin-bottom:8px;">Submitted Cashier Prompt Responses</h3>
+          <input type="text" class="search-input" id="searchPromptResponses" placeholder="Search prompt responses..." oninput="renderPromptResponses()">
+          <div id="promptResponsesList" class="list-stack"></div>
+        </div>
+      </section>
+
+      <section id="section-lacking-items" class="workspace-panel">
+        <div class="card">
+          <h2 class="section-heading">📉 Items Lacking</h2>
+          <p class="section-sub">A loud, long alarm rings continuously until you click <strong>Being Worked On</strong> for an item.</p>
+          <input type="text" class="search-input" id="searchLackingItems" placeholder="Search lacking items..." oninput="renderLackingItems()">
+          <div id="adminLackingList" class="list-stack"></div>
+        </div>
+      </section>
+
+      <section id="section-suppliers" class="workspace-panel">
+        <div class="card">
+          <h2 class="section-heading">🚚 Stock Suppliers</h2>
+          <p class="section-sub">Add suppliers when onboarding stock and remove or archive suppliers as needed.</p>
+
+          <form id="supplierForm">
+            <div class="form-grid-2">
+              <div>
+                <label for="supName">Supplier Name</label>
+                <input type="text" id="supName" placeholder="e.g. Lakeview Fresh Produce" required>
+              </div>
+              <div>
+                <label for="supStock">Stock Supplied</label>
+                <input type="text" id="supStock" placeholder="e.g. Poultry, veggies, oils" required>
+              </div>
+            </div>
+            <label for="supContact">Phone / Notes (optional)</label>
+            <input type="text" id="supContact" placeholder="e.g. 0712... or delivery days">
+            <button type="submit" class="btn-orange">+ Add Supplier</button>
+          </form>
+
+          <input type="text" class="search-input" id="searchSuppliers" placeholder="Search suppliers..." oninput="renderSuppliers()" style="margin-top:14px;">
+          <div id="supplierList" class="list-stack"></div>
+        </div>
+      </section>
+
+      <section id="section-debts" class="workspace-panel">
+        <div class="card">
+          <h2 class="section-heading">💳 Debts &amp; Supplier Payments</h2>
+          <p class="section-sub">Record debts, log payments, and track remaining balances.</p>
+
+          <form id="debtForm">
+            <div class="form-grid-2">
+              <div>
+                <label for="debtParty">Owed By / Supplier Name</label>
+                <input type="text" id="debtParty" list="supplierDatalist" placeholder="Who owes or supplier name" required>
+                <datalist id="supplierDatalist"></datalist>
+              </div>
+              <div>
+                <label for="debtAmount">Total Debt Amount</label>
+                <input type="number" id="debtAmount" step="0.01" min="0.01" placeholder="e.g. 15000" required>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div>
+                <label for="debtAsAt">As At When (Date)</label>
+                <input type="date" id="debtAsAt" required>
+              </div>
+              <div>
+                <label for="debtNote">Reason / Stock Note (optional)</label>
+                <input type="text" id="debtNote" placeholder="e.g. Weekly ingredients invoice">
+              </div>
+            </div>
+
+            <button type="submit" class="btn-orange">+ Record Debt</button>
+          </form>
+
+          <input type="text" class="search-input" id="searchDebts" placeholder="Search debts..." oninput="renderDebts()" style="margin-top:14px;">
+          <div id="debtList" class="list-stack"></div>
+        </div>
+
+        <div class="total-owed-banner" id="totalOwedBox">
+          <div>
+            <div class="label">Total Currently Owed</div>
+            <div class="amount" id="totalOwedAmount">0.00</div>
+          </div>
+          <div class="sub-breakdown" id="totalOwedBreakdown">
+            Unpaid / Remaining records: <strong>0</strong><br>Total paid so far: <strong>0.00</strong>
+          </div>
+        </div>
+      </section>
+
+      <section id="section-calculator" class="workspace-panel">
+        <div class="card">
+          <h2 class="section-heading">🧮 Manager Calculator</h2>
+          <p class="section-sub">Calculate stock totals, payment splits, or balances anytime.</p>
+          <div class="calc-box">
+            <input type="text" id="calcScreen" class="calc-screen" value="0" readonly>
+            <div class="calc-keys">
+              <button type="button" class="calc-key clr" onclick="calcClear()">C</button>
+              <button type="button" class="calc-key op" onclick="calcInput('(')">(</button>
+              <button type="button" class="calc-key op" onclick="calcInput(')')">)</button>
+              <button type="button" class="calc-key op" onclick="calcInput('/')">÷</button>
+
+              <button type="button" class="calc-key" onclick="calcInput('7')">7</button>
+              <button type="button" class="calc-key" onclick="calcInput('8')">8</button>
+              <button type="button" class="calc-key" onclick="calcInput('9')">9</button>
+              <button type="button" class="calc-key op" onclick="calcInput('*')">×</button>
+
+              <button type="button" class="calc-key" onclick="calcInput('4')">4</button>
+              <button type="button" class="calc-key" onclick="calcInput('5')">5</button>
+              <button type="button" class="calc-key" onclick="calcInput('6')">6</button>
+              <button type="button" class="calc-key op" onclick="calcInput('-')">−</button>
+
+              <button type="button" class="calc-key" onclick="calcInput('1')">1</button>
+              <button type="button" class="calc-key" onclick="calcInput('2')">2</button>
+              <button type="button" class="calc-key" onclick="calcInput('3')">3</button>
+              <button type="button" class="calc-key op" onclick="calcInput('+')">+</button>
+
+              <button type="button" class="calc-key" onclick="calcInput('0')">0</button>
+              <button type="button" class="calc-key" onclick="calcInput('.')">.</button>
+              <button type="button" class="calc-key clr" onclick="calcBack()">⌫</button>
+              <button type="button" class="calc-key eq" onclick="calcSolve()">=</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="section-archive" class="workspace-panel">
+        <div class="card">
+          <h2 class="section-heading">📦 Archive</h2>
+          <p class="section-sub">Archived items organized by category.</p>
+          <input type="text" class="search-input" id="searchArchive" placeholder="Search archived items across categories..." oninput="renderArchive()">
+
+          <h3 style="margin-top:14px;">⚠️ Mistakes &amp; Accidents Archive</h3>
+          <div id="archive-mistakes" class="list-stack"></div>
+
+          <h3 style="margin-top:18px;">📋 Cashier Updates Archive</h3>
+          <div id="archive-cashier-updates" class="list-stack"></div>
+
+          <h3 style="margin-top:18px;">🍽️ Orders &amp; Kitchen Archive</h3>
+          <div id="archive-orders" class="list-stack"></div>
+
+          <h3 style="margin-top:18px;">🚫 Not Served Archive</h3>
+          <div id="archive-not-served" class="list-stack"></div>
+
+          <h3 style="margin-top:18px;">💬 Feedback Archive</h3>
+          <div id="archive-feedback" class="list-stack"></div>
+
+          <h3 style="margin-top:18px;">📉 Items Lacking Archive</h3>
+          <div id="archive-lacking" class="list-stack"></div>
+
+          <h3 style="margin-top:18px;">🚚 Suppliers Archive</h3>
+          <div id="archive-suppliers" class="list-stack"></div>
+
+          <h3 style="margin-top:18px;">💳 Debts Archive</h3>
+          <div id="archive-debts" class="list-stack"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- CASHIER ADMIN DASHBOARD (Username: alfresco cashier) -->
+  <div class="dash-wrap" id="cashierBox">
+    <div class="welcome-banner cashier-theme">
+      <div>
+        <h1>Cashier Desk 🧾</h1>
+        <p>Al-Fresco Deli Dishes — Orders, Lacking Items, Shifts, Mistakes &amp; Feedback</p>
+      </div>
+      <div class="dash-actions">
+        <button type="button" class="sound-btn" onclick="stopAllAlarms()">🔇 Stop Alert</button>
+        <a href="index.html" style="color:#9be7ce; font-weight:700; text-decoration:none; font-size:13px;">← Site</a>
+        <button type="button" class="logout-btn" onclick="logoutAdmin()">Logout</button>
+      </div>
+    </div>
+
+    <div class="dash-nav cashier-nav" role="tablist" aria-label="Cashier dashboard sections">
+      <button type="button" class="nav-tile active" data-csection="orders" onclick="openCashierSection('orders', this)">🧾 Kitchen Orders</button>
+      <button type="button" class="nav-tile" data-csection="lacking" onclick="openCashierSection('lacking', this)">📉 Items Lacking</button>
+      <button type="button" class="nav-tile" data-csection="feedback" onclick="openCashierSection('feedback', this)">💬 Feedback</button>
+      <button type="button" class="nav-tile" data-csection="day" onclick="openCashierSection('day', this)">☀️ Day Shift</button>
+      <button type="button" class="nav-tile" data-csection="night" onclick="openCashierSection('night', this)">🌙 Night Shift</button>
+      <button type="button" class="nav-tile" data-csection="mistakes" onclick="openCashierSection('mistakes', this)">⚠️ Mistakes</button>
+    </div>
+
+    <section id="csection-orders" class="cashier-panel active">
+      <div class="card">
+        <h2 class="section-heading">🧾 Orders Awaiting Payment (From Kitchen)</h2>
+        <p class="section-sub">Toggle Bluetooth On/Off, scan/select printer, and print receipts immediately.</p>
+
+        <div class="bt-box">
+          <div class="bt-header">
+            <div>
+              <strong>🖨️ Cashier Bluetooth Printer</strong>
+              <span id="cashierBtBadge" class="bt-status">BT OFF</span>
+            </div>
+            <div class="bt-controls">
+              <button type="button" class="bt-btn bt-toggle-on" onclick="setBtPower('cashier', true)">BT On</button>
+              <button type="button" class="bt-btn bt-toggle-off" onclick="setBtPower('cashier', false)">BT Off</button>
+              <button type="button" class="bt-btn bt-scan" onclick="scanBluetoothDevices('cashier')">Scan / Available Devices</button>
+            </div>
+          </div>
+          <label for="cashierBtSelect" style="margin-bottom:4px;">Available Bluetooth Printers</label>
+          <select id="cashierBtSelect" style="margin-bottom:0;" onchange="selectBtDevice('cashier', this.value)">
+            <option value="">-- Turn BT On and Scan for Printer --</option>
+          </select>
+        </div>
+
+        <input type="text" class="search-input" id="searchCashierOrders" placeholder="Search awaiting payment orders..." oninput="renderCashierOrders()">
+        <div id="cashierPendingOrdersList" class="list-stack"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-heading">⏳ To Be Paid Later (Credit / Unpaid Orders)</h2>
+        <p class="section-sub">Automatically removed once marked Paid in Cash or Till.</p>
+        <input type="text" class="search-input" id="searchCashierCredit" placeholder="Search to-be-paid orders..." oninput="renderCashierCreditOrders()">
+        <div id="cashierCreditOrdersList" class="list-stack"></div>
+      </div>
+    </section>
+
+    <section id="csection-lacking" class="cashier-panel">
+      <div class="card">
+        <h2 class="section-heading">📉 Items Lacking</h2>
+        <p class="section-sub">Key in items that aren't available and send to Main Admin.</p>
+        <form id="cashierLackingForm">
+          <label for="lackItemName">Item Not Available (Required)</label>
+          <input type="text" id="lackItemName" placeholder="e.g. Cooking oil, beef, sugar" required>
+
+          <label for="lackItemNote">Details / Urgency (Optional)</label>
+          <input type="text" id="lackItemNote" placeholder="e.g. Only 1 litre left / finished">
+
+          <button type="submit" class="btn-orange">📤 Send Lacking Item to Main Admin</button>
+        </form>
+        <input type="text" class="search-input" id="searchCashierLacking" placeholder="Search sent lacking items..." oninput="renderCashierLackingSent()" style="margin-top:14px;">
+        <div id="cashierLackingSentList" class="list-stack"></div>
+      </div>
+    </section>
+
+    <section id="csection-feedback" class="cashier-panel">
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-num" id="cStatTotal">0</div>
+          <div class="stat-label">Total</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="cStatPending" style="color:#e07a1f;">0</div>
+          <div class="stat-label">Pending</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="cStatActed" style="color:#27ae60;">0</div>
+          <div class="stat-label">Acted Upon</div>
+        </div>
+      </div>
+
+      <div class="filter-row">
+        <div class="filter-bar" style="margin-bottom: 0;">
+          <button type="button" class="tab-btn active" onclick="setFilter('all', this, 'cashier')">All</button>
+          <button type="button" class="tab-btn" onclick="setFilter('Pending', this, 'cashier')">Pending</button>
+          <button type="button" class="tab-btn" onclick="setFilter('Acted Upon', this, 'cashier')">Acted Upon</button>
+        </div>
+        <input type="text" id="cFbSearch" placeholder="Search feedback..." oninput="renderCashierFeedback()" style="width: 220px; margin-bottom: 0; padding: 8px 12px; font-size: 13px;">
+      </div>
+
+      <div id="cashierFbListArea"></div>
+    </section>
+
+    <section id="csection-day" class="cashier-panel">
+      <div class="card">
+        <h2 class="section-heading">☀️ Day Shift — Valuations &amp; Expenses</h2>
+        <p class="section-sub">Cashier name is required. Enter Opening &amp; Closing Till and Cash amounts, record expenses, and send to Main Admin.</p>
+
+        <div class="form-grid-2">
+          <div>
+            <label for="dayDate">Shift Date</label>
+            <input type="date" id="dayDate">
+          </div>
+          <div>
+            <label for="dayCashierName">Cashier Name (Required)</label>
+            <input type="text" id="dayCashierName" placeholder="Enter cashier's name" required oninput="saveCashierDrafts()">
+          </div>
+        </div>
+
+        <div class="val-box">
+          <h3>Opening Valuation (Day)</h3>
+          <div class="form-grid-2">
+            <div>
+              <label for="dayOpenTill">Opening Till Amount</label>
+              <input type="number" id="dayOpenTill" step="0.01" min="0" value="0" oninput="updateShiftTotals('day')">
+            </div>
+            <div>
+              <label for="dayOpenCash">Opening Cash Amount</label>
+              <input type="number" id="dayOpenCash" step="0.01" min="0" value="0" oninput="updateShiftTotals('day')">
+            </div>
+          </div>
+          <div class="val-total-bar">
+            <span>Opening Valuation Total (Till + Cash)</span>
+            <span class="num" id="dayOpenTotal">0.00</span>
+          </div>
+        </div>
+
+        <div class="val-box">
+          <h3>Closing Valuation (Day)</h3>
+          <div class="form-grid-2">
+            <div>
+              <label for="dayCloseTill">Closing Till Amount</label>
+              <input type="number" id="dayCloseTill" step="0.01" min="0" value="0" oninput="updateShiftTotals('day')">
+            </div>
+            <div>
+              <label for="dayCloseCash">Closing Cash Amount</label>
+              <input type="number" id="dayCloseCash" step="0.01" min="0" value="0" oninput="updateShiftTotals('day')">
+            </div>
+          </div>
+          <div class="val-total-bar">
+            <span>Closing Valuation Total (Till + Cash)</span>
+            <span class="num" id="dayCloseTotal">0.00</span>
+          </div>
+        </div>
+
+        <div class="val-box">
+          <h3>Day Shift Expenses</h3>
+          <div class="form-grid-2">
+            <div>
+              <label for="dayExpItem">Expense Description</label>
+              <input type="text" id="dayExpItem" placeholder="e.g. Milk, charcoal, packaging">
+            </div>
+            <div>
+              <label for="dayExpAmount">Expense Amount</label>
+              <input type="number" id="dayExpAmount" step="0.01" min="0.01" placeholder="e.g. 500">
+            </div>
+          </div>
+
+          <label>Payment Status:</label>
+          <div class="source-pills">
+            <button type="button" class="source-btn selected" id="dayPaidBtn" onclick="setExpensePaymentStatus('day', false)">Paid</button>
+            <button type="button" class="source-btn" id="dayNotPaidBtn" onclick="setExpensePaymentStatus('day', true)">Not Paid</button>
+          </div>
+
+          <div id="dayPaidSourceWrap">
+            <label>Money Used From (Required for Paid — Click One):</label>
+            <div class="source-pills" id="daySourcePills">
+              <button type="button" class="source-btn" onclick="selectExpenseSource('day', 'Lilian', this)">Lilian</button>
+              <button type="button" class="source-btn" onclick="selectExpenseSource('day', 'Cash', this)">Cash</button>
+              <button type="button" class="source-btn" onclick="selectExpenseSource('day', 'Till', this)">Till</button>
+            </div>
+          </div>
+
+          <div class="unpaid-detail-box" id="dayUnpaidBox">
+            <div class="form-grid-2">
+              <div>
+                <label for="dayNotPaidBy">Not Paid By Who</label>
+                <input type="text" id="dayNotPaidBy" placeholder="Who did not pay / responsible person">
+              </div>
+              <div>
+                <label for="dayNotPaidWhy">Why Not Paid</label>
+                <input type="text" id="dayNotPaidWhy" placeholder="Reason why it was not paid">
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="btn-dark" onclick="addShiftExpense('day')">+ Add Day Expense</button>
+          <div id="dayExpenseList" class="list-stack"></div>
+        </div>
+
+        <button type="button" class="btn-orange" onclick="sendShiftToMainAdmin('day')">📤 Send Day Shift Report to Main Admin</button>
+      </div>
+    </section>
+
+    <section id="csection-night" class="cashier-panel">
+      <div class="card">
+        <h2 class="section-heading">🌙 Night Shift — Valuations &amp; Expenses</h2>
+        <p class="section-sub">Cashier name is required. Enter Opening &amp; Closing Till and Cash amounts, record expenses, and send to Main Admin.</p>
+
+        <div class="form-grid-2">
+          <div>
+            <label for="nightDate">Shift Date</label>
+            <input type="date" id="nightDate">
+          </div>
+          <div>
+            <label for="nightCashierName">Cashier Name (Required)</label>
+            <input type="text" id="nightCashierName" placeholder="Enter cashier's name" required oninput="saveCashierDrafts()">
+          </div>
+        </div>
+
+        <div class="val-box">
+          <h3>Opening Valuation (Night)</h3>
+          <div class="form-grid-2">
+            <div>
+              <label for="nightOpenTill">Opening Till Amount</label>
+              <input type="number" id="nightOpenTill" step="0.01" min="0" value="0" oninput="updateShiftTotals('night')">
+            </div>
+            <div>
+              <label for="nightOpenCash">Opening Cash Amount</label>
+              <input type="number" id="nightOpenCash" step="0.01" min="0" value="0" oninput="updateShiftTotals('night')">
+            </div>
+          </div>
+          <div class="val-total-bar">
+            <span>Opening Valuation Total (Till + Cash)</span>
+            <span class="num" id="nightOpenTotal">0.00</span>
+          </div>
+        </div>
+
+        <div class="val-box">
+          <h3>Closing Valuation (Night)</h3>
+          <div class="form-grid-2">
+            <div>
+              <label for="nightCloseTill">Closing Till Amount</label>
+              <input type="number" id="nightCloseTill" step="0.01" min="0" value="0" oninput="updateShiftTotals('night')">
+            </div>
+            <div>
+              <label for="nightCloseCash">Closing Cash Amount</label>
+              <input type="number" id="nightCloseCash" step="0.01" min="0" value="0" oninput="updateShiftTotals('night')">
+            </div>
+          </div>
+          <div class="val-total-bar">
+            <span>Closing Valuation Total (Till + Cash)</span>
+            <span class="num" id="nightCloseTotal">0.00</span>
+          </div>
+        </div>
+
+        <div class="val-box">
+          <h3>Night Shift Expenses</h3>
+          <div class="form-grid-2">
+            <div>
+              <label for="nightExpItem">Expense Description</label>
+              <input type="text" id="nightExpItem" placeholder="e.g. Gas refill, water, cleaning">
+            </div>
+            <div>
+              <label for="nightExpAmount">Expense Amount</label>
+              <input type="number" id="nightExpAmount" step="0.01" min="0.01" placeholder="e.g. 1200">
+            </div>
+          </div>
+
+          <label>Payment Status:</label>
+          <div class="source-pills">
+            <button type="button" class="source-btn selected" id="nightPaidBtn" onclick="setExpensePaymentStatus('night', false)">Paid</button>
+            <button type="button" class="source-btn" id="nightNotPaidBtn" onclick="setExpensePaymentStatus('night', true)">Not Paid</button>
+          </div>
+
+          <div id="nightPaidSourceWrap">
+            <label>Money Used From (Required for Paid — Click One):</label>
+            <div class="source-pills" id="nightSourcePills">
+              <button type="button" class="source-btn" onclick="selectExpenseSource('night', 'Lilian', this)">Lilian</button>
+              <button type="button" class="source-btn" onclick="selectExpenseSource('night', 'Cash', this)">Cash</button>
+              <button type="button" class="source-btn" onclick="selectExpenseSource('night', 'Till', this)">Till</button>
+            </div>
+          </div>
+
+          <div class="unpaid-detail-box" id="nightUnpaidBox">
+            <div class="form-grid-2">
+              <div>
+                <label for="nightNotPaidBy">Not Paid By Who</label>
+                <input type="text" id="nightNotPaidBy" placeholder="Who did not pay / responsible person">
+              </div>
+              <div>
+                <label for="nightNotPaidWhy">Why Not Paid</label>
+                <input type="text" id="nightNotPaidWhy" placeholder="Reason why it was not paid">
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="btn-dark" onclick="addShiftExpense('night')">+ Add Night Expense</button>
+          <div id="nightExpenseList" class="list-stack"></div>
+        </div>
+
+        <button type="button" class="btn-orange" onclick="sendShiftToMainAdmin('night')">📤 Send Night Shift Report to Main Admin</button>
+      </div>
+    </section>
+
+    <section id="csection-mistakes" class="cashier-panel">
+      <div class="card">
+        <h2 class="section-heading">⚠️ Mistakes &amp; Accidents (Day &amp; Night)</h2>
+        <p class="section-sub">Record mistakes or accidents for Day or Night shift. Goes strictly to the Main Admin Mistakes tab.</p>
+
+        <div class="form-grid-2">
+          <div>
+            <label for="incShift">Shift</label>
+            <select id="incShift">
+              <option value="Day Shift">☀️ Day Shift</option>
+              <option value="Night Shift">🌙 Night Shift</option>
+            </select>
+          </div>
+          <div>
+            <label for="incDate">Date</label>
+            <input type="date" id="incDate">
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div>
+            <label for="incPerson">Who Did It (Required)</label>
+            <input type="text" id="incPerson" placeholder="Name of staff / person responsible" required>
+          </div>
+          <div>
+            <label for="incReportedBy">Cashier Reporting (Required)</label>
+            <input type="text" id="incReportedBy" placeholder="Cashier's name" required>
+          </div>
+        </div>
+
+        <label for="incDesc">Mistake / Accident Description (Required)</label>
+        <input type="text" id="incDesc" placeholder="e.g. Spilled cooking oil / broken glassware / wrong order">
+
+        <label>Is It Chargeable?</label>
+        <div class="source-pills">
+          <button type="button" class="source-btn selected" id="incChargeYesBtn" onclick="setIncidentChargeable(true)">Chargeable</button>
+          <button type="button" class="source-btn" id="incChargeNoBtn" onclick="setIncidentChargeable(false)">Not Chargeable</button>
+        </div>
+
+        <div id="incChargeAmountArea">
+          <label>Charge Amount Option:</label>
+          <div class="source-pills">
+            <button type="button" class="source-btn selected" id="incAmountModeBtn" onclick="setIncidentAmountMode('amount')">Enter Amount</button>
+            <button type="button" class="source-btn" id="incLilianModeBtn" onclick="setIncidentAmountMode('lilian')">To Be Decided by Lilian</button>
+          </div>
+
+          <div id="incAmountInputWrap">
+            <label for="incAmount">Charge Amount</label>
+            <input type="number" id="incAmount" step="0.01" min="0.01" placeholder="e.g. 600">
+          </div>
+        </div>
+
+        <button type="button" class="btn-orange" onclick="sendMistakeToMainAdmin()">📤 Send Mistake / Accident Report to Main Admin</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- KITCHEN DASHBOARD (Username: alfresco kitchen) -->
+  <div class="dash-wrap" id="kitchenBox">
+    <div class="welcome-banner kitchen-theme">
+      <div>
+        <h1>Kitchen Station 👨‍🍳</h1>
+        <p>Al-Fresco Deli Dishes — Incoming Orders, Preparation &amp; Printer</p>
+      </div>
+      <div class="dash-actions">
+        <button type="button" class="sound-btn" onclick="stopAllAlarms()">🔇 Stop Alert</button>
+        <a href="index.html" style="color:#f5a65b; font-weight:700; text-decoration:none; font-size:13px;">← Site</a>
+        <button type="button" class="logout-btn" onclick="logoutAdmin()">Logout</button>
+      </div>
+    </div>
+
+    <div class="dash-nav kitchen-nav" role="tablist" aria-label="Kitchen sections">
+      <button type="button" class="nav-tile active" data-ksection="queue" onclick="openKitchenSection('queue', this)">🔥 Active Orders</button>
+      <button type="button" class="nav-tile" data-ksection="notserved" onclick="openKitchenSection('notserved', this)">🚫 Not Served Log</button>
+    </div>
+
+    <section id="ksection-queue" class="kitchen-panel active">
+      <div class="card">
+        <h2 class="section-heading">🔥 Orders Sent for Preparation</h2>
+        <p class="section-sub">Click Served to print immediately via Bluetooth and auto-remove, or Not Served to log reason.</p>
+
+        <div class="bt-box">
+          <div class="bt-header">
+            <div>
+              <strong>🖨️ Kitchen Bluetooth Printer</strong>
+              <span id="kitchenBtBadge" class="bt-status">BT OFF</span>
+            </div>
+            <div class="bt-controls">
+              <button type="button" class="bt-btn bt-toggle-on" onclick="setBtPower('kitchen', true)">BT On</button>
+              <button type="button" class="bt-btn bt-toggle-off" onclick="setBtPower('kitchen', false)">BT Off</button>
+              <button type="button" class="bt-btn bt-scan" onclick="scanBluetoothDevices('kitchen')">Scan / Available Devices</button>
+            </div>
+          </div>
+          <label for="kitchenBtSelect" style="margin-bottom:4px;">Available Bluetooth Printers</label>
+          <select id="kitchenBtSelect" style="margin-bottom:0;" onchange="selectBtDevice('kitchen', this.value)">
+            <option value="">-- Turn BT On and Scan for Printer --</option>
+          </select>
+        </div>
+
+        <input type="text" class="search-input" id="searchKitchenOrders" placeholder="Search incoming kitchen orders..." oninput="renderKitchenOrders()">
+        <div id="kitchenOrdersList" class="list-stack"></div>
+      </div>
+    </section>
+
+    <section id="ksection-notserved" class="kitchen-panel">
+      <div class="card">
+        <h2 class="section-heading">🚫 Not Served Orders (Permanent Record)</h2>
+        <p class="section-sub">Saved with date, day, and time. Kitchen staff cannot delete entries from this list.</p>
+        <input type="text" class="search-input" id="searchKitchenNotServed" placeholder="Search not-served history..." oninput="renderKitchenNotServed()">
+        <div id="kitchenNotServedList" class="list-stack"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- SERVICE TEAM DASHBOARD (Username: alfresco service) -->
+  <div class="dash-wrap" id="serviceBox">
+    <div class="welcome-banner service-theme">
+      <div>
+        <h1>Service Desk 🍽️</h1>
+        <p>Al-Fresco Deli Dishes — Take Orders &amp; Send to Kitchen</p>
+      </div>
+      <div class="dash-actions">
+        <a href="index.html" style="color:#93c5fd; font-weight:700; text-decoration:none; font-size:13px;">← Site</a>
+        <button type="button" class="logout-btn" onclick="logoutAdmin()">Logout</button>
+      </div>
+    </div>
+
+    <div class="dash-nav service-nav" role="tablist" aria-label="Service sections">
+      <button type="button" class="nav-tile active" data-ssection="new-order" onclick="openServiceSection('new-order', this)">📝 New Order</button>
+      <button type="button" class="nav-tile" data-ssection="sent-orders" onclick="openServiceSection('sent-orders', this)">📤 Sent Orders Status</button>
+    </div>
+
+    <section id="ssection-new-order" class="service-panel active">
+      <div class="card">
+        <h2 class="section-heading">📝 Record a New Order</h2>
+        <p class="section-sub">Enter table number or takeaway, food ordered, total amount, and who took the service, then send to kitchen.</p>
+
+        <form id="serviceOrderForm">
+          <div class="form-grid-2">
+            <div>
+              <label for="srvTableOrTakeaway">Table Number or Takeaway (Required)</label>
+              <input type="text" id="srvTableOrTakeaway" placeholder="e.g. Table 4 or Takeaway" required>
+            </div>
+            <div>
+              <label for="srvTakenBy">Service Taken By (Required)</label>
+              <input type="text" id="srvTakenBy" placeholder="e.g. Brian / Amina" required>
+            </div>
+          </div>
+
+          <label for="srvFood">Food Ordered (Required)</label>
+          <textarea id="srvFood" rows="3" placeholder="e.g. 2x Beef Pilau, 1x Fresh Mango Juice, 1x Chips Masala" required></textarea>
+
+          <label for="srvAmount">Amount Total (Required)</label>
+          <input type="number" id="srvAmount" step="0.01" min="0.01" placeholder="e.g. 1850" required>
+
+          <button type="submit" class="btn-orange">🍽️ Send to Kitchen for Preparation</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="ssection-sent-orders" class="service-panel">
+      <div class="card">
+        <h2 class="section-heading">📤 Sent Orders Status</h2>
+        <p class="section-sub">Track orders currently in kitchen, served to cashier, or marked not served.</p>
+        <input type="text" class="search-input" id="searchServiceOrders" placeholder="Search sent orders..." oninput="renderServiceOrders()">
+        <div id="serviceOrdersList" class="list-stack"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const SUPPLIERS_KEY = "alfresco_deli_suppliers";
+    const DEBTS_KEY = "alfresco_deli_debts";
+    const CASHIER_UPDATES_KEY = "alfresco_deli_cashier_updates";
+    const CASHIER_DRAFT_KEY = "alfresco_deli_cashier_drafts";
+    const MISTAKES_KEY = "alfresco_deli_mistakes";
+    const ORDERS_KEY = "alfresco_deli_orders";
+    const NOT_SERVED_KEY = "alfresco_deli_not_served";
+    const CREDIT_ORDERS_KEY = "alfresco_deli_credit_orders";
+    const ARCHIVE_KEY = "alfresco_deli_archive";
+    const LACKING_KEY = "alfresco_deli_lacking_items";
+    const PROMPT_QUEUE_KEY = "alfresco_deli_prompt_queue";
+    const PROMPT_RESPONSES_KEY = "alfresco_deli_prompt_responses";
+    const BT_STATE_KEY = "alfresco_deli_bt_state";
+
+    const NOT_SERVED_REASONS = [
+      "Delayed cooking",
+      "Food was not ready",
+      "Food was not available",
+      "Customer was in a hurry",
+      "Other"
+    ];
+
+    const STOCK_CHECKLIST_ITEMS = [
+      "Dola for ugali",
+      "Dola for chapati/maandazi",
+      "Tomatoes",
+      "Onions",
+      "Dhania",
+      "Potatoes",
+      "Soda",
+      "Water",
+      "Beef",
+      "Sukuma wiki",
+      "Cabbage",
+      "Hoho",
+      "Chilli",
+      "Salt",
+      "Sugar",
+      "Milk",
+      "Eggs",
+      "Cooking oil"
+    ];
+
+    let currentFilter = "all";
+    let cashierFilter = "all";
+    let incidentChargeable = true;
+    let incidentAmountMode = "amount";
+    let bleCharacteristicCache = { kitchen: null, cashier: null };
+    let alarmLoopTimer = null;
+    let activePromptId = null;
+
+    const btState = JSON.parse(localStorage.getItem(BT_STATE_KEY) || "null") || {
+      kitchen: { on: false, devices: [], selected: "" },
+      cashier: { on: false, devices: [], selected: "" }
+    };
+
+    const shiftState = {
+      day: { source: "", notPaid: false, expenses: [] },
+      night: { source: "", notPaid: false, expenses: [] }
+    };
+
+    function saveBtState() {
+      localStorage.setItem(BT_STATE_KEY, JSON.stringify(btState));
+    }
+
+    /* DISTINCT ALARM SOUNDS */
+    function playDistinctAlert(type) {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const start = ctx.currentTime;
+
+        const patterns = {
+          kitchen: { wave: "sawtooth", notes: [660, 880, 660, 990, 660, 880], dur: 0.24, gap: 0.05, gain: 0.34 },
+          cashier: { wave: "triangle", notes: [523.25, 783.99, 1046.5, 783.99, 1046.5], dur: 0.28, gap: 0.06, gain: 0.36 },
+          prompt:  { wave: "square", notes: [440, 554.37, 659.25, 880, 659.25, 554.37], dur: 0.26, gap: 0.07, gain: 0.28 },
+          lacking: { wave: "sawtooth", notes: [987.77, 740, 987.77, 740, 1174.66, 740], dur: 0.25, gap: 0.05, gain: 0.36 }
+        };
+
+        const p = patterns[type] || patterns.kitchen;
+        p.notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = p.wave;
+          const t0 = start + idx * (p.dur + p.gap);
+          osc.frequency.setValueAtTime(freq, t0);
+          gain.gain.setValueAtTime(0.001, t0);
+          gain.gain.exponentialRampToValueAtTime(p.gain, t0 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, t0 + p.dur);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t0);
+          osc.stop(t0 + p.dur + 0.02);
+        });
+      } catch {}
+    }
+
+    function syncContinuousLackingAlarm() {
+      const lacking = JSON.parse(localStorage.getItem(LACKING_KEY) || "[]");
+      const hasUnworked = lacking.some(item => item.status !== "Being Worked On");
+
+      if (hasUnworked && !alarmLoopTimer) {
+        playDistinctAlert("lacking");
+        alarmLoopTimer = setInterval(() => {
+          const current = JSON.parse(localStorage.getItem(LACKING_KEY) || "[]");
+          if (!current.some(item => item.status !== "Being Worked On")) {
+            stopAllAlarms();
+            return;
+          }
+          playDistinctAlert("lacking");
+        }, 2300);
+      } else if (!hasUnworked && alarmLoopTimer) {
+        clearInterval(alarmLoopTimer);
+        alarmLoopTimer = null;
+      }
+    }
+
+    function stopAllAlarms() {
+      if (alarmLoopTimer) {
+        clearInterval(alarmLoopTimer);
+        alarmLoopTimer = null;
+      }
+    }
+
+    /* LOGIN & NAVIGATION */
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const u = document.getElementById("user").value.trim().toLowerCase();
+      const p = document.getElementById("pass").value.trim();
+
+      hideAllDashboards();
+      document.getElementById("errMsg").style.display = "none";
+
+      if (u === "alfrescodeli" && p === "alfrescodeli2026") {
+        document.getElementById("loginBox").style.display = "none";
+        document.getElementById("dashBox").style.display = "block";
+        if (!document.getElementById("debtAsAt").value) {
+          document.getElementById("debtAsAt").value = new Date().toISOString().split("T")[0];
+        }
+        renderAllMainAdmin();
+        openSection("live-flow");
+        syncContinuousLackingAlarm();
+      } else if (u === "alfresco cashier" && p === "alfrescodeli") {
+        document.getElementById("loginBox").style.display = "none";
+        document.getElementById("cashierBox").style.display = "block";
+        initCashierPortal();
+        openCashierSection("orders");
+        checkPendingCashierPrompt();
+      } else if (u === "alfresco kitchen" && p === "alfrescodeli") {
+        document.getElementById("loginBox").style.display = "none";
+        document.getElementById("kitchenBox").style.display = "block";
+        initKitchenPortal();
+        openKitchenSection("queue");
+      } else if (u === "alfresco service" && p === "alfrescodeli") {
+        document.getElementById("loginBox").style.display = "none";
+        document.getElementById("serviceBox").style.display = "block";
+        renderServiceOrders();
+        openServiceSection("new-order");
+      } else {
+        document.getElementById("errMsg").style.display = "block";
+      }
+    });
+
+    function hideAllDashboards() {
+      ["dashBox", "cashierBox", "kitchenBox", "serviceBox"].forEach(id => {
+        document.getElementById(id).style.display = "none";
+      });
+    }
+
+    function logoutAdmin() {
+      stopAllAlarms();
+      hideAllDashboards();
+      document.getElementById("loginBox").style.display = "block";
+      document.getElementById("loginForm").reset();
+      document.getElementById("errMsg").style.display = "none";
+    }
+
+    function openSection(sectionName, btnEl) {
+      document.querySelectorAll(".workspace-panel").forEach(panel => panel.classList.remove("active"));
+      const targetPanel = document.getElementById("section-" + sectionName);
+      if (targetPanel) targetPanel.classList.add("active");
+
+      document.querySelectorAll("#dashBox .nav-tile").forEach(tile => {
+        tile.classList.toggle("active", tile.getAttribute("data-section") === sectionName);
+      });
+      if (btnEl) btnEl.classList.add("active");
+
+      if (sectionName === "live-flow") { renderAdminLiveFlow(); renderAdminNotServed(); }
+      if (sectionName === "cashier-updates") renderCashierUpdates();
+      if (sectionName === "feedback") renderFeedback();
+      if (sectionName === "mistakes") renderAdminMistakes();
+      if (sectionName === "prompt-update") renderPromptResponses();
+      if (sectionName === "lacking-items") renderLackingItems();
+      if (sectionName === "archive") renderArchive();
+    }
+
+    function openCashierSection(sectionName, btnEl) {
+      document.querySelectorAll(".cashier-panel").forEach(panel => panel.classList.remove("active"));
+      const targetPanel = document.getElementById("csection-" + sectionName);
+      if (targetPanel) targetPanel.classList.add("active");
+
+      document.querySelectorAll("#cashierBox .nav-tile").forEach(tile => {
+        tile.classList.toggle("active", tile.getAttribute("data-csection") === sectionName);
+      });
+      if (btnEl) btnEl.classList.add("active");
+
+      if (sectionName === "orders") { renderCashierOrders(); renderCashierCreditOrders(); }
+      if (sectionName === "lacking") renderCashierLackingSent();
+      if (sectionName === "feedback") renderCashierFeedback();
+    }
+
+    function openKitchenSection(sectionName, btnEl) {
+      document.querySelectorAll(".kitchen-panel").forEach(panel => panel.classList.remove("active"));
+      const targetPanel = document.getElementById("ksection-" + sectionName);
+      if (targetPanel) targetPanel.classList.add("active");
+
+      document.querySelectorAll("#kitchenBox .nav-tile").forEach(tile => {
+        tile.classList.toggle("active", tile.getAttribute("data-ksection") === sectionName);
+      });
+      if (btnEl) btnEl.classList.add("active");
+
+      if (sectionName === "queue") renderKitchenOrders();
+      if (sectionName === "notserved") renderKitchenNotServed();
+    }
+
+    function openServiceSection(sectionName, btnEl) {
+      document.querySelectorAll(".service-panel").forEach(panel => panel.classList.remove("active"));
+      const targetPanel = document.getElementById("ssection-" + sectionName);
+      if (targetPanel) targetPanel.classList.add("active");
+
+      document.querySelectorAll("#serviceBox .nav-tile").forEach(tile => {
+        tile.classList.toggle("active", tile.getAttribute("data-ssection") === sectionName);
+      });
+      if (btnEl) btnEl.classList.add("active");
+
+      if (sectionName === "sent-orders") renderServiceOrders();
+    }
+
+    function renderAllMainAdmin() {
+      renderSuppliers();
+      renderDebts();
+      renderFeedback();
+      renderCashierUpdates();
+      renderAdminMistakes();
+      renderAdminLiveFlow();
+      renderAdminNotServed();
+      renderPromptResponses();
+      renderLackingItems();
+      renderArchive();
+    }
+
+    /* ARCHIVE SYSTEM */
+    function getArchive() {
+      return JSON.parse(localStorage.getItem(ARCHIVE_KEY) || "null") || {
+        mistakes: [],
+        cashierUpdates: [],
+        orders: [],
+        notServed: [],
+        feedback: [],
+        lacking: [],
+        suppliers: [],
+        debts: []
+      };
+    }
+
+    function saveArchive(arch) {
+      localStorage.setItem(ARCHIVE_KEY, JSON.stringify(arch));
+    }
+
+    function archiveItem(category, id) {
+      const arch = getArchive();
+      const map = {
+        mistakes: { key: MISTAKES_KEY, render: renderAdminMistakes },
+        cashierUpdates: { key: CASHIER_UPDATES_KEY, render: renderCashierUpdates },
+        orders: { key: ORDERS_KEY, render: renderAdminLiveFlow },
+        notServed: { key: NOT_SERVED_KEY, render: renderAdminNotServed },
+        feedback: { key: "alfresco_deli_feedback", render: renderFeedback },
+        lacking: { key: LACKING_KEY, render: renderLackingItems },
+        suppliers: { key: SUPPLIERS_KEY, render: renderSuppliers },
+        debts: { key: DEBTS_KEY, render: renderDebts }
+      };
+      const cfg = map[category];
+      if (!cfg) return;
+
+      const list = JSON.parse(localStorage.getItem(cfg.key) || "[]");
+      const found = list.find(x => x.id === id);
+      if (!found) return;
+
+      arch[category].unshift({ ...found, archivedAt: new Date().toLocaleString() });
+      saveArchive(arch);
+
+      const remaining = list.filter(x => x.id !== id);
+      localStorage.setItem(cfg.key, JSON.stringify(remaining));
+
+      cfg.render();
+      if (category === "feedback") renderCashierFeedback();
+      if (category === "lacking") { renderCashierLackingSent(); syncContinuousLackingAlarm(); }
+      renderArchive();
+    }
+
+    function renderArchive() {
+      const arch = getArchive();
+      const q = (document.getElementById("searchArchive")?.value || "").trim().toLowerCase();
+
+      const buckets = [
+        { id: "archive-mistakes", items: arch.mistakes, label: m => `${m.shift || ""} · ${m.person || ""} (${m.date || ""}) — ${m.text || m.desc || ""}` },
+        { id: "archive-cashier-updates", items: arch.cashierUpdates, label: u => `${u.shift || ""} · ${u.date || ""} — ${u.text || ""}` },
+        { id: "archive-orders", items: arch.orders, label: o => `${o.spot || ""} · ${formatMoney(o.amount)} · ${o.food || ""} (${o.statusText || ""})` },
+        { id: "archive-not-served", items: arch.notServed, label: n => `${n.spot || ""} · ${n.food || ""} · Reason: ${n.reason || ""} (${n.loggedAt || ""})` },
+        { id: "archive-feedback", items: arch.feedback, label: f => `${f.spot || "Guest"} · Service: ${f.service}, Food: ${f.food}, Overall: ${f.overall} ${f.comment || ""}` },
+        { id: "archive-lacking", items: arch.lacking, label: l => `${l.item || ""} (${l.note || ""}) · ${l.status || ""}` },
+        { id: "archive-suppliers", items: arch.suppliers, label: s => `${s.name || ""} — Stock: ${s.stock || ""} ${s.contact || ""}` },
+        { id: "archive-debts", items: arch.debts, label: d => `${d.party || ""} · Original: ${formatMoney(d.initialAmount)} · Paid: ${formatMoney(d.paidAmount)}` }
+      ];
+
+      buckets.forEach(b => {
+        const el = document.getElementById(b.id);
+        if (!el) return;
+        const filtered = (b.items || []).filter(item => !q || b.label(item).toLowerCase().includes(q));
+        if (filtered.length === 0) {
+          el.innerHTML = '<div class="row-meta">No archived items in this category.</div>';
+          return;
+        }
+        el.innerHTML = filtered.map(item => `
+          <div class="row-card">
+            <div>
+              <div class="row-meta" style="color:#222; font-weight:700;">${escapeHtml(b.label(item))}</div>
+              <div class="row-meta">Archived: ${escapeHtml(item.archivedAt || "")}</div>
+            </div>
+          </div>
+        `).join("");
+      });
+    }
+
+    /* BLUETOOTH & IMMEDIATE RECEIPT PRINTING */
+    function renderBtUi(role) {
+      const state = btState[role];
+      const badge = document.getElementById(role + "BtBadge");
+      const select = document.getElementById(role + "BtSelect");
+      if (!badge || !select) return;
+
+      badge.textContent = state.on ? "BT ON" : "BT OFF";
+      badge.classList.toggle("on", state.on);
+
+      if (!state.on) {
+        select.innerHTML = '<option value="">-- Turn BT On to scan/connect printer --</option>';
+        return;
+      }
+
+      if (!state.devices || state.devices.length === 0) {
+        select.innerHTML = '<option value="">-- Click Scan / Available Devices --</option>';
+        return;
+      }
+
+      select.innerHTML = ['<option value="">-- Select Connected / Available Printer --</option>']
+        .concat(state.devices.map(d => `<option value="${escapeHtml(d)}" ${state.selected === d ? "selected" : ""}>${escapeHtml(d)}</option>`))
+        .join("");
+    }
+
+    function setBtPower(role, turnOn) {
+      btState[role].on = turnOn;
+      if (!turnOn) {
+        btState[role].selected = "";
+        bleCharacteristicCache[role] = null;
+      }
+      saveBtState();
+      renderBtUi(role);
+    }
+
+    async function scanBluetoothDevices(role) {
+      if (!btState[role].on) {
+        btState[role].on = true;
+      }
+
+      if (!navigator.bluetooth || typeof navigator.bluetooth.requestDevice !== "function") {
+        saveBtState();
+        renderBtUi(role);
+        alert("Web Bluetooth scanning is not supported in this browser/context. Use a Chromium browser over HTTPS/localhost, or pair your printer via your device/OS print service.");
+        return;
+      }
+
+      try {
+        const device = await navigator.bluetooth.requestDevice({
+          acceptAllDevices: true
+        });
+        const label = device.name ? device.name : `Bluetooth Printer (${device.id.slice(0, 8)})`;
+        if (!btState[role].devices.includes(label)) {
+          btState[role].devices.unshift(label);
+        }
+        btState[role].selected = label;
+
+        if (device.gatt) {
+          const server = await device.gatt.connect();
+          const services = await server.getPrimaryServices();
+          for (const srv of services) {
+            const chars = await srv.getCharacteristics();
+            const writable = chars.find(c => c.properties.write || c.properties.writeWithoutResponse);
+            if (writable) {
+              bleCharacteristicCache[role] = writable;
+              break;
+            }
+          }
+        }
+
+        saveBtState();
+        renderBtUi(role);
+      } catch (err) {
+        saveBtState();
+        renderBtUi(role);
+        if (err && err.name !== "NotFoundError") {
+          alert("Bluetooth scan did not connect: " + (err.message || "Check Bluetooth power & permissions."));
+        }
+      }
+    }
+
+    function selectBtDevice(role, val) {
+      btState[role].selected = val;
+      saveBtState();
+    }
+
+    async function printReceiptImmediate(role, bodyText, isCustomerWelcome) {
+      document.getElementById("receiptBodyText").textContent = bodyText;
+      document.getElementById("receiptFooterWelcome").style.display = isCustomerWelcome ? "block" : "none";
+
+      const char = bleCharacteristicCache[role];
+      if (btState[role]?.on && char) {
+        try {
+          const plain =
+            "AL-FRESCO DELI DISHES\n" +
+            bodyText +
+            (isCustomerWelcome ? "\nWelcome back to Al-Fresco Deli Dishes!" : "") +
+            "\n\n\n";
+          const encoder = new TextEncoder();
+          const data = encoder.encode(plain);
+          const chunkSize = 120;
+          for (let i = 0; i < data.length; i += chunkSize) {
+            await char.writeValue(data.slice(i, i + chunkSize));
+          }
+          return;
+        } catch {}
+      }
+
+      window.print();
+    }
+
+    /* SERVICE TEAM ORDERS */
+    document.getElementById("serviceOrderForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const spot = document.getElementById("srvTableOrTakeaway").value.trim();
+      const takenBy = document.getElementById("srvTakenBy").value.trim();
+      const food = document.getElementById("srvFood").value.trim();
+      const amount = parseFloat(document.getElementById("srvAmount").value);
+
+      if (!spot || !takenBy || !food || isNaN(amount) || amount <= 0) {
+        alert("Please fill in Table/Takeaway, Service Taken By, Food Ordered, and a valid Total Amount.");
+        return;
+      }
+
+      const order = {
+        id: Date.now(),
+        spot,
+        takenBy,
+        food,
+        amount: Number(amount.toFixed(2)),
+        sentAt: new Date().toLocaleString(),
+        stage: "kitchen",
+        statusText: "Sent to Kitchen for Preparation",
+        paymentMethod: "",
+        paidAt: ""
+      };
+
+      const orders = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]");
+      orders.unshift(order);
+      localStorage.setItem(ORDERS_KEY, JSON.stringify(orders));
+
+      this.reset();
+      renderServiceOrders();
+      renderAdminLiveFlow();
+      playDistinctAlert("kitchen");
+      alert("Order sent to Kitchen for preparation!");
+    });
+
+    function renderServiceOrders() {
+      const orders = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]");
+      const notServed = JSON.parse(localStorage.getItem(NOT_SERVED_KEY) || "[]");
+      const container = document.getElementById("serviceOrdersList");
+      const q = (document.getElementById("searchServiceOrders")?.value || "").trim().toLowerCase();
+      if (!container) return;
+
+      const combined = [
+        ...orders.map(o => ({
+          title: `${o.spot} — ${formatMoney(o.amount)}`,
+          meta: `Food: ${o.food} · Taken By: ${o.takenBy} · Sent: ${o.sentAt}`,
+          badge: o.statusText
+        })),
+        ...notServed.map(n => ({
+          title: `${n.spot} — ${formatMoney(n.amount)} (Not Served)`,
+          meta: `Food: ${n.food} · Taken By: ${n.takenBy} · Reason: ${n.reason} (${n.loggedAt})`,
+          badge: "Not Served"
+        }))
+      ].filter(x => !q || `${x.title} ${x.meta} ${x.badge}`.toLowerCase().includes(q));
+
+      if (combined.length === 0) {
+        container.innerHTML = '<div class="row-meta" style="text-align:center; padding:14px;">No matching orders found.</div>';
+        return;
+      }
+
+      container.innerHTML = combined.map(item => `
+        <div class="row-card">
+          <div>
+            <div class="row-title">${escapeHtml(item.title)}</div>
+            <div class="row-meta">${escapeHtml(item.meta)}</div>
+            <span class="pill-info">${escapeHtml(item.badge)}</span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    /* KITCHEN WORKFLOW */
+    function initKitchenPortal() {
+      renderBtUi("kitchen");
+      renderKitchenOrders();
+      renderKitchenNotServed();
+      const orders = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]").filter(o => o.stage === "kitchen");
+      if (orders.length > 0) playDistinctAlert("kitchen");
+    }
+
+    function renderKitchenOrders() {
+      const q = (document.getElementById("searchKitchenOrders")?.value || "").trim().toLowerCase();
+      const orders = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]")
+        .filter(o => o.stage === "kitchen")
+        .filter(o => !q || `${o.spot} ${o.food} ${o.takenBy} ${o.amount}`.toLowerCase().includes(q));
+
+      const container = document.getElementById("kitchenOrdersList");
+      if (!container) return;
+
+      if (orders.length === 0) {
+        container.innerHTML = '<div class="row-meta" style="text-align:center; padding:16px;">No active orders waiting in kitchen right now.</div>';
+        return;
+      }
+
+      container.innerHTML = orders.map(o => {
+        const reasonOpts = NOT_SERVED_REASONS.map(r => `<option value="${escapeHtml(r)}">${escapeHtml(r)}</option>`).join("");
+        return `
+          <div class="order-card">
+            <div class="row-title">${escapeHtml(o.spot)} · Total: ${formatMoney(o.amount)}</div>
+            <div class="row-meta"><strong>Food:</strong> ${escapeHtml(o.food)}</div>
+            <div class="row-meta"><strong>Service Taken By:</strong> ${escapeHtml(o.takenBy)} · Sent: ${escapeHtml(o.sentAt)}</div>
+            <div style="margin-top:10px; display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+              <button type="button" class="btn-green" onclick="markOrderServed(${o.id})">✓ Served &amp; Print</button>
+              <select id="reasonSel_${o.id}" style="width:auto; min-width:190px; margin-bottom:0; padding:8px 10px; font-size:13px;" onchange="toggleCustomReason(${o.id}, this.value)">
+                ${reasonOpts}
+              </select>
+              <input type="text" id="customReason_${o.id}" placeholder="Specify other reason..." style="display:none; width:auto; min-width:180px; margin-bottom:0; padding:8px 10px; font-size:13px;">
+              <button type="button" class="btn-red" onclick="markOrderNotServed(${o.id})">✕ Not Served</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function toggleCustomReason(id, val) {
+      const inp = document.getElementById("customReason_" + id);
+      if (inp) inp.style.display = val === "Other" ? "inline-block" : "none";
+    }
+
+    async function markOrderServed(id) {
+      const allOrders = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]");
+      const target = allOrders.find(o => o.id === id);
+      if (!target) return;
+
+      const receiptText =
+`Table / Order: ${target.spot}
+Food: ${target.food}
+Amount Total: ${formatMoney(target.amount)}`;
+
+      target.stage = "awaiting_payment";
+      target.statusText = "Served by Kitchen — Awaiting Payment at Cashier";
+      target.servedAt = new Date().toLocaleString();
+
+      localStorage.setItem(ORDERS_KEY, JSON.stringify(allOrders));
+
+      await printReceiptImmediate("kitchen", receiptText, false);
+      renderKitchenOrders();
+      renderCashierOrders();
+      renderAdminLiveFlow();
+      playDistinctAlert("cashier");
+    }
+
+    function markOrderNotServed(id) {
+      const allOrders = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]");
+      const target = allOrders.find(o => o.id === id);
+      if (!target) return;
+
+      const selVal = document.getElementById("reasonSel_" + id)?.value || "Other";
+      const customVal = (document.getElementById("customReason_" + id)?.value || "").trim();
+      const reason = selVal === "Other" ? (customVal || "Other") : selVal;
+
+      const now = new Date();
+      const dayName = now.toLocaleDateString(undefined, { weekday: "long" });
+      const dateStr = now.toISOString().split("T")[0];
+      const timeStr = now.toLocaleTimeString();
+
+      const notServedEntry = {
+        id: Date.now(),
+        spot: target.spot,
+        food: target.food,
+        amount: target.amount,
+        takenBy: target.takenBy,
+        reason,
+        date: dateStr,
+        day: dayName,
+        time: timeStr,
+        loggedAt: `${dateStr} (${dayName}) ${timeStr}`
+      };
+
+      const notServedList = JSON.parse(localStorage.getItem(NOT_SERVED_KEY) || "[]");
+      notServedList.unshift(notServedEntry);
+      localStorage.setItem(NOT_SERVED_KEY, JSON.stringify(notServedList));
+
+      const updatedOrders = allOrders.filter(o => o.id !== id);
+      localStorage.setItem(ORDERS_KEY, JSON.stringify(updatedOrders));
+
+      renderKitchenOrders();
+      renderKitchenNotServed();
+      renderAdminLiveFlow();
+      renderAdminNotServed();
+    }
+
+    function renderKitchenNotServed() {
+      const q = (document.getElementById("searchKitchenNotServed")?.value || "").trim().toLowerCase();
+      const list = JSON.parse(localStorage.getItem(NOT_SERVED_KEY) || "[]")
+        .filter(n => !q || `${n.spot} ${n.food} ${n.reason} ${n.loggedAt}`.toLowerCase().includes(q));
+      const container = document.getElementById("kitchenNotServedList");
+      if (!container) return;
+
+      if (list.length === 0) {
+        container.innerHTML = '<div class="row-meta" style="text-align:center; padding:14px;">No not-served orders recorded.</div>';
+        return;
+      }
+
+      container.innerHTML = list.map(n => `
+        <div class="order-card not-served">
+          <div class="row-title">${escapeHtml(n.spot)} — ${formatMoney(n.amount)}</div>
+          <div class="row-meta"><strong>Food:</strong> ${escapeHtml(n.food)} · <strong>Service By:</strong> ${escapeHtml(n.takenBy)}</div>
+          <div class="row-meta"><strong>Reason:</strong> ${escapeHtml(n.reason)}</div>
+          <span class="pill-unpaid">Date: ${escapeHtml(n.date)} · Day: ${escapeHtml(n.day)} · Time: ${escapeHtml(n.time)}</span>
+        </div>
+      `).join("");
+    }
+
+    /* CASHIER ORDERS & PAYMENT WORKFLOW */
+    function initCashierPortal() {
+      const today = new Date().toISOString().split("T")[0];
+      if (!document.getElementById("dayDate").value) document.getElementById("dayDate").value = today;
+      if (!document.getElementById("nightDate").value) document.getElementById("nightDate").value = today;
+      if (!document.getElementById("incDate").value) document.getElementById("incDate").value = today;
+
+      buildPromptStockChecklist();
+      renderBtUi("cashier");
+      renderCashierOrders();
+      renderCashierCreditOrders();
+      renderCashierLackingSent();
+
+      const awaiting = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]").filter(o => o.stage === "awaiting_payment");
+      if (awaiting.length > 0) playDistinctAlert("cashier");
+
+      const drafts = JSON.parse(localStorage.getItem(CASHIER_DRAFT_KEY) || "null");
+      if (drafts) {
+        ["day", "night"].forEach(shift => {
+          if (drafts[shift]) {
+            document.getElementById(shift + "OpenTill").value = drafts[shift].openTill ?? 0;
+            document.getElementById(shift + "OpenCash").value = drafts[shift].openCash ?? 0;
+            document.getElementById(shift + "CloseTill").value = drafts[shift].closeTill ?? 0;
+            document.getElementById(shift + "CloseCash").value = drafts[shift].closeCash ?? 0;
+            document.getElementById(shift + "CashierName").value = drafts[shift].cashierName || "";
+            shiftState[shift].expenses = Array.isArray(drafts[shift].expenses) ? drafts[shift].expenses : [];
+          }
+        });
+      }
+
+      updateShiftTotals("day");
+      updateShiftTotals("night");
+      renderShiftExpenses("day");
+      renderShiftExpenses("night");
+      renderCashierFeedback();
+    }
+
+    function renderCashierOrders() {
+      const q = (document.getElementById("searchCashierOrders")?.value || "").trim().toLowerCase();
+      const orders = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]")
+        .filter(o => o.stage === "awaiting_payment")
+        .filter(o => !q || `${o.spot} ${o.food} ${o.amount}`.toLowerCase().includes(q));
+      const container = document.getElementById("cashierPendingOrdersList");
+      if (!container) return;
+
+      if (orders.length === 0) {
+        container.innerHTML = '<div class="row-meta" style="text-align:center; padding:16px;">No orders awaiting payment right now.</div>';
+        return;
+      }
+
+      container.innerHTML = orders.map(o => `
+        <div class="order-card ready-pay">
+          <div class="row-title">${escapeHtml(o.spot)} · Amount to Pay: ${formatMoney(o.amount)}</div>
+          <div class="row-meta"><strong>Food Eaten:</strong> ${escapeHtml(o.food)}</div>
+          <div class="row-meta">Served: ${escapeHtml(o.servedAt || o.sentAt)} · Service By: ${escapeHtml(o.takenBy)}</div>
+
+          <div style="margin-top:10px; display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+            <select id="payMethod_${o.id}" style="width:auto; min-width:150px; margin-bottom:0; padding:8px 10px; font-size:13px;">
+              <option value="Cash">Paid in Cash</option>
+              <option value="Till">Paid via Till</option>
+            </select>
+            <button type="button" class="btn-green" onclick="settleKitchenOrderPaid(${o.id})">✓ Paid &amp; Print Receipt</button>
+          </div>
+
+          <div class="unpaid-detail-box show" style="margin-top:12px; margin-bottom:0;">
+            <div class="row-meta" style="font-weight:700; color:#b02a1e; margin-bottom:8px;">If Order Is To Be Paid Later:</div>
+            <div class="form-grid-2">
+              <div>
+                <input type="text" id="creditWho_${o.id}" placeholder="Who will pay (Required)" style="margin-bottom:8px;">
+              </div>
+              <div>
+                <input type="text" id="creditContact_${o.id}" placeholder="Contact of person to pay (Required)" style="margin-bottom:8px;">
+              </div>
+            </div>
+            <button type="button" class="btn-red" onclick="moveOrderToCredit(${o.id})">Save as To Be Paid Later</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    async function settleKitchenOrderPaid(id) {
+      const method = document.getElementById("payMethod_" + id)?.value || "Cash";
+      const allOrders = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]");
+      const target = allOrders.find(o => o.id === id);
+      if (!target) return;
+
+      target.stage = "paid";
+      target.statusText = `Paid (${method})`;
+      target.paymentMethod = method;
+      target.paidAt = new Date().toLocaleString();
+      localStorage.setItem(ORDERS_KEY, JSON.stringify(allOrders));
+
+      const receiptBody =
+`Food Eaten: ${target.food}
+Amount Paid: ${formatMoney(target.amount)} (${method})`;
+
+      await printReceiptImmediate("cashier", receiptBody, true);
+      renderCashierOrders();
+      renderAdminLiveFlow();
+    }
+
+    function moveOrderToCredit(id) {
+      const who = (document.getElementById("creditWho_" + id)?.value || "").trim();
+      const contact = (document.getElementById("creditContact_" + id)?.value || "").trim();
+      if (!who || !contact) {
+        alert("Please enter both Who Will Pay and the Contact of the person to pay.");
+        return;
+      }
+
+      const allOrders = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]");
+      const target = allOrders.find(o => o.id === id);
+      if (!target) return;
+
+      target.stage = "to_be_paid";
+      target.statusText = `To Be Paid Later · Payer: ${who} (${contact})`;
+      target.payerName = who;
+      target.payerContact = contact;
+      localStorage.setItem(ORDERS_KEY, JSON.stringify(allOrders));
+
+      const creditList = JSON.parse(localStorage.getItem(CREDIT_ORDERS_KEY) || "[]");
+      creditList.unshift({
+        id: target.id,
+        spot: target.spot,
+        food: target.food,
+        amount: target.amount,
+        payerName: who,
+        payerContact: contact,
+        savedAt: new Date().toLocaleString()
+      });
+      localStorage.setItem(CREDIT_ORDERS_KEY, JSON.stringify(creditList));
+
+      renderCashierOrders();
+      renderCashierCreditOrders();
+      renderAdminLiveFlow();
+    }
+
+    function renderCashierCreditOrders() {
+      const q = (document.getElementById("searchCashierCredit")?.value || "").trim().toLowerCase();
+      const list = JSON.parse(localStorage.getItem(CREDIT_ORDERS_KEY) || "[]")
+        .filter(c => !q || `${c.spot} ${c.food} ${c.payerName} ${c.payerContact}`.toLowerCase().includes(q));
+      const container = document.getElementById("cashierCreditOrdersList");
+      if (!container) return;
+
+      if (list.length === 0) {
+        container.innerHTML = '<div class="row-meta" style="text-align:center; padding:14px;">No orders pending payment later.</div>';
+        return;
+      }
+
+      container.innerHTML = list.map(c => `
+        <div class="order-card not-served">
+          <div class="row-title">${escapeHtml(c.spot)} — ${formatMoney(c.amount)}</div>
+          <div class="row-meta"><strong>Food Eaten:</strong> ${escapeHtml(c.food)}</div>
+          <div class="row-meta"><strong>Payer:</strong> ${escapeHtml(c.payerName)} · <strong>Contact:</strong> ${escapeHtml(c.payerContact)}</div>
+          <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <select id="clearMethod_${c.id}" style="width:auto; min-width:150px; margin-bottom:0; padding:8px 10px; font-size:13px;">
+              <option value="Cash">Paid in Cash</option>
+              <option value="Till">Paid via Till</option>
+            </select>
+            <button type="button" class="btn-green" onclick="clearCreditOrderPaid(${c.id})">✓ Clear &amp; Mark Paid (Auto-Delete)</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    async function clearCreditOrderPaid(id) {
+      const method = document.getElementById("clearMethod_" + id)?.value;
+      if (!method) {
+        alert("Select whether paid in Cash or Till.");
+        return;
+      }
+
+      const creditList = JSON.parse(localStorage.getItem(CREDIT_ORDERS_KEY) || "[]");
+      const item = creditList.find(c => c.id === id);
+      const remainingCredit = creditList.filter(c => c.id !== id);
+      localStorage.setItem(CREDIT_ORDERS_KEY, JSON.stringify(remainingCredit));
+
+      const allOrders = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]");
+      allOrders.forEach(o => {
+        if (o.id === id) {
+          o.stage = "paid";
+          o.paymentMethod = method;
+          o.paidAt = new Date().toLocaleString();
+          o.statusText = `Paid (${method}) — Cleared from To-Be-Paid`;
+        }
+      });
+      localStorage.setItem(ORDERS_KEY, JSON.stringify(allOrders));
+
+      if (item) {
+        const receiptBody =
+`Food Eaten: ${item.food}
+Amount Paid: ${formatMoney(item.amount)} (${method})`;
+        await printReceiptImmediate("cashier", receiptBody, true);
+      }
+
+      renderCashierCreditOrders();
+      renderAdminLiveFlow();
+    }
+
+    /* PROMPT UPDATE (MAIN ADMIN -> CASHIER POP-UP) */
+    function sendPromptUpdateToCashier() {
+      const note = (document.getElementById("adminPromptNote")?.value || "").trim();
+      const queue = JSON.parse(localStorage.getItem(PROMPT_QUEUE_KEY) || "[]");
+      queue.push({
+        id: Date.now(),
+        note: note || "Admin random check prompt",
+        sentAt: new Date().toLocaleString()
+      });
+      localStorage.setItem(PROMPT_QUEUE_KEY, JSON.stringify(queue));
+      document.getElementById("adminPromptNote").value = "";
+      alert("Prompt update sent to Cashier!");
+    }
+
+    function checkPendingCashierPrompt() {
+      if (document.getElementById("cashierBox").style.display !== "block") return;
+      const queue = JSON.parse(localStorage.getItem(PROMPT_QUEUE_KEY) || "[]");
+      if (queue.length === 0) return;
+
+      const nextPrompt = queue[0];
+      activePromptId = nextPrompt.id;
+      document.getElementById("promptModalMeta").textContent = `${nextPrompt.note} · Sent: ${nextPrompt.sentAt}`;
+      buildPromptStockChecklist();
+      document.getElementById("cashierPromptModal").classList.add("open");
+      playDistinctAlert("prompt");
+    }
+
+    function buildPromptStockChecklist() {
+      const box = document.getElementById("prStockChecklist");
+      if (!box) return;
+      box.innerHTML = STOCK_CHECKLIST_ITEMS.map((item, idx) => `
+        <label class="stock-check-item" for="prStock_${idx}">
+          <input type="checkbox" id="prStock_${idx}" value="${escapeHtml(item)}">
+          <span>${escapeHtml(item)}</span>
+        </label>
+      `).join("");
+    }
+
+    function togglePromptMissingStock() {
+      const val = document.getElementById("prStockState").value;
+      document.getElementById("prMissingStockBox").style.display =
+        val === "No, some stock is missing" ? "block" : "none";
+    }
+
+    document.getElementById("cashierPromptForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const cash = parseFloat(document.getElementById("prCash").value);
+      const till = parseFloat(document.getElementById("prTill").value);
+      const businessWell = document.getElementById("prBusinessWell").value;
+      const stockState = document.getElementById("prStockState").value;
+      const otherStock = (document.getElementById("prStockOther").value || "").trim();
+
+      const selectedStock = Array.from(document.querySelectorAll("#prStockChecklist input[type='checkbox']:checked"))
+        .map(cb => cb.value);
+      if (otherStock) selectedStock.push(`Other: ${otherStock}`);
+
+      const submittedAt = new Date().toLocaleString();
+      const text =
+`[PROMPT UPDATE RESPONSE] — ${submittedAt}
+Cash: ${formatMoney(cash)} | Till: ${formatMoney(till)}
+Business Going On Well: ${businessWell}
+Stock Status: ${stockState}${selectedStock.length > 0 ? `\nMissing Stock: ${selectedStock.join(", ")}` : ""}`;
+
+      const responses = JSON.parse(localStorage.getItem(PROMPT_RESPONSES_KEY) || "[]");
+      responses.unshift({
+        id: Date.now(),
+        submittedAt,
+        text
+      });
+      localStorage.setItem(PROMPT_RESPONSES_KEY, JSON.stringify(responses));
+
+      const updates = JSON.parse(localStorage.getItem(CASHIER_UPDATES_KEY) || "[]");
+      updates.unshift({
+        id: Date.now() + 1,
+        shift: "PROMPT UPDATE",
+        date: new Date().toISOString().split("T")[0],
+        cashierName: "Cashier",
+        sentAt: submittedAt,
+        text
+      });
+      localStorage.setItem(CASHIER_UPDATES_KEY, JSON.stringify(updates));
+
+      const queue = JSON.parse(localStorage.getItem(PROMPT_QUEUE_KEY) || "[]").filter(p => p.id !== activePromptId);
+      localStorage.setItem(PROMPT_QUEUE_KEY, JSON.stringify(queue));
+      activePromptId = null;
+
+      this.reset();
+      document.getElementById("prMissingStockBox").style.display = "none";
+      document.getElementById("cashierPromptModal").classList.remove("open");
+
+      renderPromptResponses();
+      renderCashierUpdates();
+      checkPendingCashierPrompt();
+    });
+
+    function renderPromptResponses() {
+      const q = (document.getElementById("searchPromptResponses")?.value || "").trim().toLowerCase();
+      const list = JSON.parse(localStorage.getItem(PROMPT_RESPONSES_KEY) || "[]")
+        .filter(r => !q || `${r.text} ${r.submittedAt}`.toLowerCase().includes(q));
+      const container = document.getElementById("promptResponsesList");
+      if (!container) return;
+
+      if (list.length === 0) {
+        container.innerHTML = '<div class="row-meta" style="text-align:center; padding:12px;">No prompt responses submitted yet.</div>';
+        return;
+      }
+
+      container.innerHTML = list.map(r => `
+        <div class="update-text-box">
+          <div class="row-meta">Submitted: ${escapeHtml(r.submittedAt)}</div>
+          <pre class="update-text-pre">${escapeHtml(r.text)}</pre>
+        </div>
+      `).join("");
+    }
+
+    /* ITEMS LACKING (CASHIER -> MAIN ADMIN + CONTINUOUS ALARM UNTIL BEING WORKED ON) */
+    document.getElementById("cashierLackingForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const item = document.getElementById("lackItemName").value.trim();
+      const note = document.getElementById("lackItemNote").value.trim();
+      if (!item) return;
+
+      const list = JSON.parse(localStorage.getItem(LACKING_KEY) || "[]");
+      list.unshift({
+        id: Date.now(),
+        item,
+        note,
+        sentAt: new Date().toLocaleString(),
+        status: "Pending Attention"
+      });
+      localStorage.setItem(LACKING_KEY, JSON.stringify(list));
+
+      this.reset();
+      renderCashierLackingSent();
+      renderLackingItems();
+      syncContinuousLackingAlarm();
+      alert("Lacking item sent to Main Admin!");
+    });
+
+    function renderCashierLackingSent() {
+      const q = (document.getElementById("searchCashierLacking")?.value || "").trim().toLowerCase();
+      const list = JSON.parse(localStorage.getItem(LACKING_KEY) || "[]")
+        .filter(x => !q || `${x.item} ${x.note} ${x.status}`.toLowerCase().includes(q));
+      const container = document.getElementById("cashierLackingSentList");
+      if (!container) return;
+
+      if (list.length === 0) {
+        container.innerHTML = '<div class="row-meta" style="text-align:center; padding:12px;">No lacking items reported.</div>';
+        return;
+      }
+
+      container.innerHTML = list.map(x => `
+        <div class="row-card">
+          <div>
+            <div class="row-title">${escapeHtml(x.item)}</div>
+            ${x.note ? `<div class="row-meta">${escapeHtml(x.note)}</div>` : ""}
+            <span class="${x.status === "Being Worked On" ? "pill-paid" : "pill-unpaid"}">${escapeHtml(x.status)}</span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderLackingItems() {
+      const q = (document.getElementById("searchLackingItems")?.value || "").trim().toLowerCase();
+      const list = JSON.parse(localStorage.getItem(LACKING_KEY) || "[]")
+        .filter(x => !q || `${x.item} ${x.note} ${x.status}`.toLowerCase().includes(q));
+      const container = document.getElementById("adminLackingList");
+      if (!container) return;
+
+      if (list.length === 0) {
+        container.innerHTML = '<div class="row-meta" style="text-align:center; padding:14px;">No lacking items reported.</div>';
+        return;
+      }
+
+      container.innerHTML = list.map(x => {
+        const working = x.status === "Being Worked On";
+        return `
+          <div class="order-card ${working ? "ready-pay" : "not-served"}">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap;">
+              <div>
+                <div class="row-title">${escapeHtml(x.item)}</div>
+                ${x.note ? `<div class="row-meta">${escapeHtml(x.note)}</div>` : ""}
+                <div class="row-meta">Reported: ${escapeHtml(x.sentAt)}</div>
+                <span class="${working ? "pill-paid" : "pill-unpaid"}">${escapeHtml(x.status)}</span>
+              </div>
+              <div>
+                ${!working ? `<button type="button" class="btn-green" onclick="markLackingBeingWorkedOn(${x.id})">Being Worked On</button>` : ""}
+                <button type="button" class="btn-archive" onclick="archiveItem('lacking', ${x.id})">Archive</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function markLackingBeingWorkedOn(id) {
+      const list = JSON.parse(localStorage.getItem(LACKING_KEY) || "[]");
+      list.forEach(item => {
+        if (item.id === id) item.status = "Being Worked On";
+      });
+      localStorage.setItem(LACKING_KEY, JSON.stringify(list));
+      renderLackingItems();
+      renderCashierLackingSent();
+      syncContinuousLackingAlarm();
+    }
+
+    /* MAIN ADMIN LIVE VIEWS */
+    function renderAdminLiveFlow() {
+      const q = (document.getElementById("searchLiveOrders")?.value || "").trim().toLowerCase();
+      const orders = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]")
+        .filter(o => !q || `${o.spot} ${o.food} ${o.takenBy} ${o.statusText} ${o.amount}`.toLowerCase().includes(q));
+      const container = document.getElementById("adminLiveOrdersList");
+      if (!container) return;
+
+      if (orders.length === 0) {
+        container.innerHTML = '<div class="row-meta" style="text-align:center; padding:16px;">No orders recorded by service or kitchen yet.</div>';
+        return;
+      }
+
+      container.innerHTML = orders.map(o => `
+        <div class="update-text-box kitchen-box">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:wrap;">
+            <div>
+              <div class="row-title">${escapeHtml(o.spot)} — ${formatMoney(o.amount)}</div>
+              <div class="row-meta"><strong>Food:</strong> ${escapeHtml(o.food)} · <strong>Service By:</strong> ${escapeHtml(o.takenBy)}</div>
+              <span class="pill-info">${escapeHtml(o.statusText || o.stage)}</span>
+              ${o.paidAt ? `<span class="pill-paid">Settled: ${escapeHtml(o.paidAt)}</span>` : ""}
+            </div>
+            <button type="button" class="btn-archive" onclick="archiveItem('orders', ${o.id})">Archive</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderAdminNotServed() {
+      const q = (document.getElementById("searchAdminNotServed")?.value || "").trim().toLowerCase();
+      const list = JSON.parse(localStorage.getItem(NOT_SERVED_KEY) || "[]")
+        .filter(n => !q || `${n.spot} ${n.food} ${n.reason} ${n.loggedAt}`.toLowerCase().includes(q));
+      const container = document.getElementById("adminNotServedList");
+      if (!container) return;
+
+      if (list.length === 0) {
+        container.innerHTML = '<div class="row-meta" style="text-align:center; padding:14px;">No not-served orders logged.</div>';
+        return;
+      }
+
+      container.innerHTML = list.map(n => `
+        <div class="update-text-box incident-box">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:wrap;">
+            <div>
+              <div class="row-title">${escapeHtml(n.spot)} — ${formatMoney(n.amount)}</div>
+              <div class="row-meta"><strong>Food:</strong> ${escapeHtml(n.food)} · <strong>Reason:</strong> ${escapeHtml(n.reason)}</div>
+              <div class="row-meta"><strong>Logged:</strong> ${escapeHtml(n.loggedAt)}</div>
+            </div>
+            <button type="button" class="btn-archive" onclick="archiveItem('notServed', ${n.id})">Archive</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    /* SHIFT REPORTS, MISTAKES, SUPPLIERS, DEBTS, CALCULATOR, FEEDBACK */
+    function saveCashierDrafts() {
+      const data = {};
+      ["day", "night"].forEach(shift => {
+        data[shift] = {
+          cashierName: document.getElementById(shift + "CashierName").value.trim(),
+          openTill: parseFloat(document.getElementById(shift + "OpenTill").value) || 0,
+          openCash: parseFloat(document.getElementById(shift + "OpenCash").value) || 0,
+          closeTill: parseFloat(document.getElementById(shift + "CloseTill").value) || 0,
+          closeCash: parseFloat(document.getElementById(shift + "CloseCash").value) || 0,
+          expenses: shiftState[shift].expenses
+        };
+      });
+      localStorage.setItem(CASHIER_DRAFT_KEY, JSON.stringify(data));
+    }
+
+    function updateShiftTotals(shift) {
+      const openTill = parseFloat(document.getElementById(shift + "OpenTill").value) || 0;
+      const openCash = parseFloat(document.getElementById(shift + "OpenCash").value) || 0;
+      const closeTill = parseFloat(document.getElementById(shift + "CloseTill").value) || 0;
+      const closeCash = parseFloat(document.getElementById(shift + "CloseCash").value) || 0;
+
+      document.getElementById(shift + "OpenTotal").textContent = formatMoney(openTill + openCash);
+      document.getElementById(shift + "CloseTotal").textContent = formatMoney(closeTill + closeCash);
+      saveCashierDrafts();
+    }
+
+    function selectExpenseSource(shift, source, btnEl) {
+      shiftState[shift].source = source;
+      const wrap = document.getElementById(shift + "SourcePills");
+      wrap.querySelectorAll(".source-btn").forEach(b => b.classList.remove("selected"));
+      btnEl.classList.add("selected");
+    }
+
+    function setExpensePaymentStatus(shift, isNotPaid) {
+      shiftState[shift].notPaid = isNotPaid;
+      const paidBtn = document.getElementById(shift + "PaidBtn");
+      const notPaidBtn = document.getElementById(shift + "NotPaidBtn");
+      const box = document.getElementById(shift + "UnpaidBox");
+      const sourceWrap = document.getElementById(shift + "PaidSourceWrap");
+
+      if (isNotPaid) {
+        paidBtn.classList.remove("selected");
+        notPaidBtn.classList.add("unpaid-selected");
+        box.classList.add("show");
+        sourceWrap.style.display = "none";
+        shiftState[shift].source = "";
+        document.getElementById(shift + "SourcePills").querySelectorAll(".source-btn").forEach(b => b.classList.remove("selected"));
+      } else {
+        notPaidBtn.classList.remove("unpaid-selected");
+        paidBtn.classList.add("selected");
+        box.classList.remove("show");
+        sourceWrap.style.display = "block";
+      }
+    }
+
+    function addShiftExpense(shift) {
+      const descEl = document.getElementById(shift + "ExpItem");
+      const amtEl = document.getElementById(shift + "ExpAmount");
+      const desc = descEl.value.trim();
+      const amount = parseFloat(amtEl.value);
+      const source = shiftState[shift].source;
+      const isNotPaid = shiftState[shift].notPaid;
+
+      const notPaidByEl = document.getElementById(shift + "NotPaidBy");
+      const notPaidWhyEl = document.getElementById(shift + "NotPaidWhy");
+      const notPaidBy = notPaidByEl.value.trim();
+      const notPaidWhy = notPaidWhyEl.value.trim();
+
+      if (!desc) { alert("Please enter the expense description."); return; }
+      if (isNaN(amount) || amount <= 0) { alert("Please enter a valid expense amount."); return; }
+      if (!isNotPaid && !source) { alert("Please click whether the money used was from Lilian, Cash, or Till."); return; }
+      if (isNotPaid && (!notPaidBy || !notPaidWhy)) {
+        alert("Because Not Paid is selected, please fill in both 'Not Paid By Who' and 'Why Not Paid'.");
+        return;
+      }
+
+      shiftState[shift].expenses.push({
+        id: Date.now() + Math.random(),
+        desc,
+        amount: Number(amount.toFixed(2)),
+        source: isNotPaid ? "" : source,
+        notPaid: isNotPaid,
+        notPaidBy: isNotPaid ? notPaidBy : "",
+        notPaidWhy: isNotPaid ? notPaidWhy : ""
+      });
+
+      descEl.value = "";
+      amtEl.value = "";
+      notPaidByEl.value = "";
+      notPaidWhyEl.value = "";
+      shiftState[shift].source = "";
+      document.getElementById(shift + "SourcePills").querySelectorAll(".source-btn").forEach(b => b.classList.remove("selected"));
+      setExpensePaymentStatus(shift, false);
+
+      saveCashierDrafts();
+      renderShiftExpenses(shift);
+    }
+
+    function renderShiftExpenses(shift) {
+      const container = document.getElementById(shift + "ExpenseList");
+      const list = shiftState[shift].expenses;
+
+      if (list.length === 0) {
+        container.innerHTML = '<div class="row-meta" style="text-align:center; padding:8px;">No expenses recorded for this shift yet.</div>';
+        return;
+      }
+
+      const totalExp = list.reduce((sum, item) => sum + item.amount, 0);
+      container.innerHTML = list.map(item => `
+        <div class="row-card">
+          <div>
+            <div class="row-title">${escapeHtml(item.desc)} — ${formatMoney(item.amount)}</div>
+            ${item.notPaid
+              ? `<span class="pill-unpaid">Not Paid · By: ${escapeHtml(item.notPaidBy)} (${escapeHtml(item.notPaidWhy)})</span>`
+              : `<span class="pill-info">Source: ${escapeHtml(item.source)}</span><span class="pill-paid">Paid</span>`
+            }
+          </div>
+        </div>
+      `).join("") + `
+        <div class="val-total-bar" style="margin-top:6px;">
+          <span>Total ${shift === "day" ? "Day" : "Night"} Expenses</span>
+          <span class="num">${formatMoney(totalExp)}</span>
+        </div>
+      `;
+    }
+
+    function clearShiftForm(shift) {
+      document.getElementById(shift + "CashierName").value = "";
+      document.getElementById(shift + "OpenTill").value = "0";
+      document.getElementById(shift + "OpenCash").value = "0";
+      document.getElementById(shift + "CloseTill").value = "0";
+      document.getElementById(shift + "CloseCash").value = "0";
+      document.getElementById(shift + "ExpItem").value = "";
+      document.getElementById(shift + "ExpAmount").value = "";
+      document.getElementById(shift + "NotPaidBy").value = "";
+      document.getElementById(shift + "NotPaidWhy").value = "";
+
+      shiftState[shift].source = "";
+      shiftState[shift].expenses = [];
+      document.getElementById(shift + "SourcePills").querySelectorAll(".source-btn").forEach(b => b.classList.remove("selected"));
+      setExpensePaymentStatus(shift, false);
+
+      updateShiftTotals(shift);
+      renderShiftExpenses(shift);
+      saveCashierDrafts();
+    }
+
+    function sendShiftToMainAdmin(shift) {
+      const cashierName = document.getElementById(shift + "CashierName").value.trim();
+      if (!cashierName) {
+        alert("Please write the cashier's name before sending the shift report.");
+        document.getElementById(shift + "CashierName").focus();
+        return;
+      }
+
+      const shiftLabel = shift === "day" ? "DAY SHIFT" : "NIGHT SHIFT";
+      const dateVal = document.getElementById(shift + "Date").value || new Date().toISOString().split("T")[0];
+
+      const openTill = parseFloat(document.getElementById(shift + "OpenTill").value) || 0;
+      const openCash = parseFloat(document.getElementById(shift + "OpenCash").value) || 0;
+      const openTotal = openTill + openCash;
+
+      const closeTill = parseFloat(document.getElementById(shift + "CloseTill").value) || 0;
+      const closeCash = parseFloat(document.getElementById(shift + "CloseCash").value) || 0;
+      const closeTotal = closeTill + closeCash;
+
+      const expenses = shiftState[shift].expenses;
+      const totalExp = expenses.reduce((sum, e) => sum + e.amount, 0);
+
+      let expLines = "  None recorded";
+      if (expenses.length > 0) {
+        expLines = expenses.map((e, i) => {
+          const statusPart = e.notPaid
+            ? `NOT PAID | By: ${e.notPaidBy} | Why: ${e.notPaidWhy}`
+            : `PAID [From: ${e.source}]`;
+          return `  ${i + 1}. ${e.desc}: ${formatMoney(e.amount)} (${statusPart})`;
+        }).join("\n");
+      }
+
+      const reportText =
+`[${shiftLabel} UPDATE] — Date: ${dateVal}
+Cashier: ${cashierName} | Sent: ${new Date().toLocaleString()}
+
+OPENING VALUATION:
+  Till: ${formatMoney(openTill)} | Cash: ${formatMoney(openCash)} | Total: ${formatMoney(openTotal)}
+
+CLOSING VALUATION:
+  Till: ${formatMoney(closeTill)} | Cash: ${formatMoney(closeCash)} | Total: ${formatMoney(closeTotal)}
+
+EXPENSES (Total: ${formatMoney(totalExp)}):
+${expLines}`;
+
+      const updates = JSON.parse(localStorage.getItem(CASHIER_UPDATES_KEY) || "[]");
+      updates.unshift({
+        id: Date.now(),
+        shift: shiftLabel,
+        date: dateVal,
+        cashierName,
+        sentAt: new Date().toLocaleString(),
+        text: reportText
+      });
+      localStorage.setItem(CASHIER_UPDATES_KEY, JSON.stringify(updates));
+
+      clearShiftForm(shift);
+      alert(`${shiftLabel} report from ${cashierName} has been sent to Main Admin and cleared for a new report.`);
+    }
+
+    function renderCashierUpdates() {
+      const q = (document.getElementById("searchCashierUpdates")?.value || "").trim().toLowerCase();
+      const updates = JSON.parse(localStorage.getItem(CASHIER_UPDATES_KEY) || "[]")
+        .filter(u => !q || `${u.shift} ${u.date} ${u.cashierName} ${u.text}`.toLowerCase().includes(q));
+      const container = document.getElementById("cashierUpdatesList");
+      if (!container) return;
+
+      if (updates.length === 0) {
+        container.innerHTML = '<div class="row-meta" style="text-align:center; padding:18px;">No updates sent from the Cashier portal yet.</div>';
+        return;
+      }
+
+      container.innerHTML = updates.map(u => `
+        <div class="update-text-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <div>
+              <span class="badge acted-badge">${escapeHtml(u.shift)}</span>
+              <strong style="margin-left:6px;">${escapeHtml(u.date)}</strong>
+              <span style="font-size:12px; color:#777; margin-left:6px;">(${escapeHtml(u.sentAt)})</span>
+            </div>
+            <div>
+              <button type="button" class="btn-archive" style="margin-top:0;" onclick="archiveItem('cashierUpdates', ${u.id})">Archive</button>
+              <button type="button" class="small-btn del-btn" style="margin-top:0;" onclick="deleteCashierUpdate(${u.id})">Delete</button>
+            </div>
+          </div>
+          <pre class="update-text-pre">${escapeHtml(u.text)}</pre>
+        </div>
+      `).join("");
+    }
+
+    function deleteCashierUpdate(id) {
+      if (!confirm("Delete this cashier update?")) return;
+      const updates = JSON.parse(localStorage.getItem(CASHIER_UPDATES_KEY) || "[]").filter(u => u.id !== id);
+      localStorage.setItem(CASHIER_UPDATES_KEY, JSON.stringify(updates));
+      renderCashierUpdates();
+    }
+
+    function downloadCashierUpdates() {
+      const updates = JSON.parse(localStorage.getItem(CASHIER_UPDATES_KEY) || "[]");
+      if (updates.length === 0) { alert("No cashier updates to download yet."); return; }
+      let txt = "AL-FRESCO DELI DISHES — CASHIER SHIFT UPDATES\n";
+      txt += "==============================================\n\n";
+      updates.forEach((u, i) => {
+        txt += `${i + 1}. ${u.text}\n`;
+        txt += "----------------------------------------------\n";
+      });
+      const blob = new Blob([txt], { type: "text/plain" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "Al-Fresco-Deli-Cashier-Updates.txt";
+      a.click();
+    }
+
+    function setIncidentChargeable(isChargeable) {
+      incidentChargeable = isChargeable;
+      document.getElementById("incChargeYesBtn").classList.toggle("selected", isChargeable);
+      document.getElementById("incChargeNoBtn").classList.toggle("selected", !isChargeable);
+      document.getElementById("incChargeAmountArea").style.display = isChargeable ? "block" : "none";
+    }
+
+    function setIncidentAmountMode(mode) {
+      incidentAmountMode = mode;
+      const isAmount = mode === "amount";
+      document.getElementById("incAmountModeBtn").classList.toggle("selected", isAmount);
+      document.getElementById("incLilianModeBtn").classList.toggle("selected", !isAmount);
+      document.getElementById("incAmountInputWrap").style.display = isAmount ? "block" : "none";
+    }
+
+    function sendMistakeToMainAdmin() {
+      const shift = document.getElementById("incShift").value;
+      const dateVal = document.getElementById("incDate").value || new Date().toISOString().split("T")[0];
+      const person = document.getElementById("incPerson").value.trim();
+      const reportedBy = document.getElementById("incReportedBy").value.trim();
+      const desc = document.getElementById("incDesc").value.trim();
+
+      if (!person) { alert("Please enter who did the mistake or accident."); return; }
+      if (!reportedBy) { alert("Please enter the cashier's name."); return; }
+      if (!desc) { alert("Please describe the mistake or accident."); return; }
+
+      let chargeSummary = "Not Chargeable";
+      let chargeAmount = null;
+      let decideByLilian = false;
+
+      if (incidentChargeable) {
+        if (incidentAmountMode === "lilian") {
+          decideByLilian = true;
+          chargeSummary = "Chargeable — To Be Decided by Lilian";
+        } else {
+          const amt = parseFloat(document.getElementById("incAmount").value);
+          if (isNaN(amt) || amt <= 0) {
+            alert("Please enter a valid charge amount or click 'To Be Decided by Lilian'.");
+            return;
+          }
+          chargeAmount = Number(amt.toFixed(2));
+          chargeSummary = `Chargeable — Amount: ${formatMoney(chargeAmount)}`;
+        }
+      }
+
+      const sentAt = new Date().toLocaleString();
+      const text =
+`[${shift.toUpperCase()} — MISTAKE / ACCIDENT] Date: ${dateVal}
+Who Did It: ${person} | Reported By Cashier: ${reportedBy} | Sent: ${sentAt}
+Details: ${desc}
+Status: ${chargeSummary}`;
+
+      const mistakes = JSON.parse(localStorage.getItem(MISTAKES_KEY) || "[]");
+      mistakes.unshift({
+        id: Date.now(),
+        shift,
+        date: dateVal,
+        person,
+        reportedBy,
+        desc,
+        chargeable: incidentChargeable,
+        chargeAmount,
+        decideByLilian,
+        chargeSummary,
+        sentAt,
+        text
+      });
+      localStorage.setItem(MISTAKES_KEY, JSON.stringify(mistakes));
+
+      document.getElementById("incPerson").value = "";
+      document.getElementById("incReportedBy").value = "";
+      document.getElementById("incDesc").value = "";
+      document.getElementById("incAmount").value = "";
+      setIncidentChargeable(true);
+      setIncidentAmountMode("amount");
+
+      alert("Mistake/accident report sent to Main Admin Mistakes tab!");
+    }
+
+    function clearPaidMistake(id) {
+      if (!confirm("Confirm this person has paid and delete this mistake/accident history?")) return;
+      const list = JSON.parse(localStorage.getItem(MISTAKES_KEY) || "[]").filter(m => m.id !== id);
+      localStorage.setItem(MISTAKES_KEY, JSON.stringify(list));
+      renderAdminMistakes();
+    }
+
+    function renderAdminMistakes() {
+      const q = (document.getElementById("searchAdminMistakes")?.value || "").trim().toLowerCase();
+      const list = JSON.parse(localStorage.getItem(MISTAKES_KEY) || "[]")
+        .filter(m => !q || `${m.shift} ${m.person} ${m.desc} ${m.text}`.toLowerCase().includes(q));
+      const container = document.getElementById("adminMistakesList");
+      if (!container) return;
+
+      if (list.length === 0) {
+        container.innerHTML = '<div class="row-meta" style="text-align:center; padding:18px;">No active mistake or accident records.</div>';
+        return;
+      }
+
+      container.innerHTML = list.map(m => `
+        <div class="update-text-box incident-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <div>
+              <span class="badge pending">${escapeHtml(m.shift)}</span>
+              <strong style="margin-left:6px;">${escapeHtml(m.person)}</strong>
+              <span style="font-size:12px; color:#777; margin-left:6px;">(${escapeHtml(m.date)})</span>
+            </div>
+            <div>
+              ${m.chargeable
+                ? `<button type="button" class="small-btn act-btn" style="margin-top:0;" onclick="clearPaidMistake(${m.id})">Paid &amp; Clear</button>`
+                : `<button type="button" class="small-btn del-btn" style="margin-top:0;" onclick="clearPaidMistake(${m.id})">Clear Record</button>`
+              }
+              <button type="button" class="btn-archive" style="margin-top:0;" onclick="archiveItem('mistakes', ${m.id})">Archive</button>
+            </div>
+          </div>
+          <pre class="update-text-pre">${escapeHtml(m.text)}</pre>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("supplierForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const name = document.getElementById("supName").value.trim();
+      const stock = document.getElementById("supStock").value.trim();
+      const contact = document.getElementById("supContact").value.trim();
+      if (!name || !stock) return;
+
+      const list = JSON.parse(localStorage.getItem(SUPPLIERS_KEY) || "[]");
+      list.unshift({ id: Date.now(), name, stock, contact });
+      localStorage.setItem(SUPPLIERS_KEY, JSON.stringify(list));
+      this.reset();
+      renderSuppliers();
+    });
+
+    function deleteSupplier(id) {
+      if (!confirm("Remove this supplier from your saved list?")) return;
+      const list = JSON.parse(localStorage.getItem(SUPPLIERS_KEY) || "[]").filter(s => s.id !== id);
+      localStorage.setItem(SUPPLIERS_KEY, JSON.stringify(list));
+      renderSuppliers();
+    }
+
+    function renderSuppliers() {
+      const q = (document.getElementById("searchSuppliers")?.value || "").trim().toLowerCase();
+      const list = JSON.parse(localStorage.getItem(SUPPLIERS_KEY) || "[]")
+        .filter(s => !q || `${s.name} ${s.stock} ${s.contact || ""}`.toLowerCase().includes(q));
+      const container = document.getElementById("supplierList");
+      const datalist = document.getElementById("supplierDatalist");
+      if (!container || !datalist) return;
+
+      const allSup = JSON.parse(localStorage.getItem(SUPPLIERS_KEY) || "[]");
+      datalist.innerHTML = allSup.map(s => `<option value="${escapeHtml(s.name)}"></option>`).join("");
+
+      if (list.length === 0) {
+        container.innerHTML = '<div class="row-meta" style="text-align:center; padding:10px;">No stock suppliers saved yet.</div>';
+        return;
+      }
+
+      container.innerHTML = list.map(s => `
+        <div class="row-card">
+          <div>
+            <div class="row-title">${escapeHtml(s.name)}</div>
+            <div class="row-meta">Stock: <strong>${escapeHtml(s.stock)}</strong>${s.contact ? ` · ${escapeHtml(s.contact)}` : ""}</div>
+          </div>
+          <div>
+            <button type="button" class="btn-archive" onclick="archiveItem('suppliers', ${s.id})">Archive</button>
+            <button type="button" class="small-btn del-btn" style="margin-top:0;" onclick="deleteSupplier(${s.id})">Delete</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("debtForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const party = document.getElementById("debtParty").value.trim();
+      const amount = parseFloat(document.getElementById("debtAmount").value);
+      const asAt = document.getElementById("debtAsAt").value;
+      const note = document.getElementById("debtNote").value.trim();
+      if (!party || isNaN(amount) || amount <= 0 || !asAt) return;
+
+      const list = JSON.parse(localStorage.getItem(DEBTS_KEY) || "[]");
+      list.unshift({
+        id: Date.now(),
+        party,
+        initialAmount: Number(amount.toFixed(2)),
+        paidAmount: 0,
+        asAt,
+        note,
+        lastUpdated: new Date().toLocaleDateString()
+      });
+      localStorage.setItem(DEBTS_KEY, JSON.stringify(list));
+      this.reset();
+      document.getElementById("debtAsAt").value = new Date().toISOString().split("T")[0];
+      renderDebts();
+    });
+
+    function recordPayment(id) {
+      const list = JSON.parse(localStorage.getItem(DEBTS_KEY) || "[]");
+      const item = list.find(d => d.id === id);
+      if (!item) return;
+
+      const remaining = Math.max(0, Number((item.initialAmount - item.paidAmount).toFixed(2)));
+      const input = prompt(`Remaining balance for ${item.party}: ${formatMoney(remaining)}\nEnter amount paid now:`);
+      if (input === null) return;
+
+      const paidNow = parseFloat(input);
+      if (isNaN(paidNow) || paidNow <= 0) {
+        alert("Please enter a valid positive payment amount.");
+        return;
+      }
+
+      item.paidAmount = Number((item.paidAmount + paidNow).toFixed(2));
+      item.lastUpdated = new Date().toLocaleDateString();
+      localStorage.setItem(DEBTS_KEY, JSON.stringify(list));
+      renderDebts();
+    }
+
+    function deleteDebt(id) {
+      if (!confirm("Delete this debt record?")) return;
+      const list = JSON.parse(localStorage.getItem(DEBTS_KEY) || "[]").filter(d => d.id !== id);
+      localStorage.setItem(DEBTS_KEY, JSON.stringify(list));
+      renderDebts();
+    }
+
+    function renderDebts() {
+      const q = (document.getElementById("searchDebts")?.value || "").trim().toLowerCase();
+      const allList = JSON.parse(localStorage.getItem(DEBTS_KEY) || "[]");
+      const container = document.getElementById("debtList");
+      if (!container) return;
+
+      let totalRemaining = 0;
+      let totalPaidAll = 0;
+      let activeCount = 0;
+
+      allList.forEach(d => {
+        const rem = Math.max(0, Number((d.initialAmount - d.paidAmount).toFixed(2)));
+        totalRemaining += rem;
+        totalPaidAll += Number(d.paidAmount || 0);
+        if (rem > 0) activeCount++;
+      });
+
+      document.getElementById("totalOwedAmount").textContent = formatMoney(totalRemaining);
+      document.getElementById("totalOwedBreakdown").innerHTML =
+        `Unpaid / Remaining records: <strong>${activeCount}</strong><br>Total paid so far: <strong>${formatMoney(totalPaidAll)}</strong>`;
+
+      const list = allList.filter(d => !q || `${d.party} ${d.note || ""} ${d.asAt || ""}`.toLowerCase().includes(q));
+      if (list.length === 0) {
+        container.innerHTML = '<div class="row-meta" style="text-align:center; padding:10px;">No debt records entered yet.</div>';
+        return;
+      }
+
+      container.innerHTML = list.map(d => {
+        const paid = Number(d.paidAmount || 0);
+        const rem = Math.max(0, Number((d.initialAmount - paid).toFixed(2)));
+        return `
+          <div class="row-card">
+            <div>
+              <div class="row-title">${escapeHtml(d.party)} <span style="font-weight:600; color:#777; font-size:13px;">(As at: ${escapeHtml(d.asAt)})</span></div>
+              <div class="row-meta">
+                Original: <strong>${formatMoney(d.initialAmount)}</strong> ·
+                Paid: <strong style="color:#1e7e34;">${formatMoney(paid)}</strong> ·
+                Balance: <strong style="color:${rem > 0 ? "#c96914" : "#1e7e34"};">${formatMoney(rem)}</strong>
+              </div>
+              ${d.note ? `<div class="row-meta">Note: ${escapeHtml(d.note)}</div>` : ""}
+              <span class="pill-info">${rem > 0 ? `Balance: ${formatMoney(rem)}` : "Cleared / Settled"}</span>
+              <span class="pill-paid">Paid: ${formatMoney(paid)}</span>
+            </div>
+            <div>
+              ${rem > 0 ? `<button type="button" class="small-btn pay-btn" onclick="recordPayment(${d.id})">Record Payment</button>` : ""}
+              <button type="button" class="btn-archive" onclick="archiveItem('debts', ${d.id})">Archive</button>
+              <button type="button" class="small-btn del-btn" onclick="deleteDebt(${d.id})">Delete</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    let calcResetNext = false;
+
+    function calcInput(val) {
+      const screen = document.getElementById("calcScreen");
+      if (screen.value === "Error") screen.value = "0";
+      if (calcResetNext && /[0-9.]/.test(val)) {
+        screen.value = val === "." ? "0." : val;
+        calcResetNext = false;
+        return;
+      }
+      calcResetNext = false;
+      if (screen.value === "0" && /[0-9(]/.test(val)) {
+        screen.value = val;
+      } else {
+        screen.value += val;
+      }
+    }
+
+    function calcClear() {
+      document.getElementById("calcScreen").value = "0";
+      calcResetNext = false;
+    }
+
+    function calcBack() {
+      const screen = document.getElementById("calcScreen");
+      if (screen.value === "Error" || screen.value.length <= 1) {
+        screen.value = "0";
+      } else {
+        screen.value = screen.value.slice(0, -1);
+      }
+    }
+
+    function calcSolve() {
+      const screen = document.getElementById("calcScreen");
+      const expr = screen.value.trim();
+      if (!/^[0-9+\-*/().\s]+$/.test(expr)) {
+        screen.value = "Error";
+        calcResetNext = true;
+        return;
+      }
+      try {
+        const result = Function('"use strict"; return (' + expr + ')')();
+        if (typeof result !== "number" || !isFinite(result)) {
+          screen.value = "Error";
+        } else {
+          screen.value = String(Math.round(result * 1000000) / 1000000);
+        }
+      } catch {
+        screen.value = "Error";
+      }
+      calcResetNext = true;
+    }
+
+    function setFilter(status, btn, role) {
+      if (role === "cashier") {
+        cashierFilter = status;
+        document.querySelectorAll("#csection-feedback .tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderCashierFeedback();
+      } else {
+        currentFilter = status;
+        document.querySelectorAll("#section-feedback .tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderFeedback();
+      }
+    }
+
+    function buildFeedbackCards(list, filterStatus, searchText, role) {
+      const isCashier = role === "cashier";
+      const filtered = list.filter(item => {
+        const matchesStatus = filterStatus === "all" || item.status === filterStatus;
+        const hay = `${item.spot || ""} ${item.comment || ""} ${item.service || ""} ${item.food || ""} ${item.overall || ""} ${item.actionNote || ""} ${item.actedBy || ""}`.toLowerCase();
+        const matchesQuery = !searchText || hay.includes(searchText);
+        return matchesStatus && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        return '<div class="card" style="text-align:center; color:#777;">No feedback records in this view.</div>';
+      }
+
+      return filtered.map(item => {
+        const isActed = item.status === "Acted Upon";
+        const actorLabel = item.actedBy ? escapeHtml(item.actedBy) : "Cashier";
+        return `
+          <div class="fb-item ${isActed ? "acted" : ""}">
+            <span class="badge ${isActed ? "acted-badge" : "pending"}">${item.status}</span>
+            <div style="font-size:13px; color:#777; margin-bottom:6px;">${item.date}</div>
+            <div class="meta-tag">📍 ${item.spot || "Anonymous Guest"}</div>
+            <div class="ratings-pill">
+              <strong>Service:</strong> ${item.service} &nbsp;·&nbsp;
+              <strong>Food:</strong> ${item.food} &nbsp;·&nbsp;
+              <strong>Overall:</strong> ${item.overall}
+            </div>
+            ${item.comment ? `<p style="margin-top:10px; font-style:italic; color:#333;">"${item.comment}"</p>` : ""}
+            ${item.actionNote ? `<p style="margin-top:10px; color:#1e7e34; font-size:14px;"><strong>✓ Action Taken${item.actedBy ? ` (by ${actorLabel})` : ""}:</strong> ${item.actionNote}</p>` : ""}
+            <div>
+              ${!isActed ? `<button type="button" class="small-btn act-btn" onclick="markActed(${item.id}, '${role}')">Mark Acted Upon</button>` : ""}
+              ${!isCashier ? `<button type="button" class="btn-archive" onclick="archiveItem('feedback', ${item.id})">Archive</button>` : ""}
+              ${!isCashier ? `<button type="button" class="small-btn del-btn" onclick="removeFb(${item.id})">Delete</button>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderFeedback() {
+      const list = JSON.parse(localStorage.getItem("alfresco_deli_feedback") || "[]");
+      const query = (document.getElementById("fbSearch")?.value || "").trim().toLowerCase();
+
+      document.getElementById("statTotal").textContent = list.length;
+      document.getElementById("statPending").textContent = list.filter(x => x.status === "Pending").length;
+      document.getElementById("statActed").textContent = list.filter(x => x.status === "Acted Upon").length;
+
+      document.getElementById("listArea").innerHTML = buildFeedbackCards(list, currentFilter, query, "main");
+    }
+
+    function renderCashierFeedback() {
+      const list = JSON.parse(localStorage.getItem("alfresco_deli_feedback") || "[]");
+      const query = (document.getElementById("cFbSearch")?.value || "").trim().toLowerCase();
+
+      document.getElementById("cStatTotal").textContent = list.length;
+      document.getElementById("cStatPending").textContent = list.filter(x => x.status === "Pending").length;
+      document.getElementById("cStatActed").textContent = list.filter(x => x.status === "Acted Upon").length;
+
+      document.getElementById("cashierFbListArea").innerHTML = buildFeedbackCards(list, cashierFilter, query, "cashier");
+    }
+
+    function markActed(id, role) {
+      const note = prompt("What action did you take?");
+      if (note === null) return;
+
+      let actor = "";
+      if (role === "cashier") {
+        const typedName = (
+          document.getElementById("dayCashierName")?.value.trim() ||
+          document.getElementById("nightCashierName")?.value.trim() ||
+          document.getElementById("incReportedBy")?.value.trim() ||
+          ""
+        );
+        actor = typedName ? `Cashier (${typedName})` : "Cashier";
+      }
+
+      const list = JSON.parse(localStorage.getItem("alfresco_deli_feedback") || "[]");
+      for (let i = 0; i < list.length; i++) {
+        if (list[i].id === id) {
+          list[i].status = "Acted Upon";
+          list[i].actionNote = note.trim() || "Acted upon.";
+          if (actor) list[i].actedBy = actor;
+        }
+      }
+      localStorage.setItem("alfresco_deli_feedback", JSON.stringify(list));
+      renderFeedback();
+      renderCashierFeedback();
+    }
+
+    function removeFb(id) {
+      if (!confirm("Delete this feedback entry?")) return;
+      const list = JSON.parse(localStorage.getItem("alfresco_deli_feedback") || "[]").filter(x => x.id !== id);
+      localStorage.setItem("alfresco_deli_feedback", JSON.stringify(list));
+      renderFeedback();
+      renderCashierFeedback();
+    }
+
+    function downloadLog() {
+      const list = JSON.parse(localStorage.getItem("alfresco_deli_feedback") || "[]");
+      if (list.length === 0) { alert("No feedback records to download yet."); return; }
+      let txt = "AL-FRESCO DELI DISHES — CUSTOMER FEEDBACK LOG\n";
+      txt += "==============================================\n\n";
+      list.forEach((item, i) => {
+        txt += `${i + 1}. [${item.status.toUpperCase()}] ${item.date}\n`;
+        txt += `   Guest: ${item.spot || "Anonymous Guest"}\n`;
+        txt += `   Service: ${item.service} | Food: ${item.food} | Overall: ${item.overall}\n`;
+        if (item.comment) txt += `   Comment: ${item.comment}\n`;
+        if (item.actionNote) txt += `   Action Taken${item.actedBy ? ` (${item.actedBy})` : ""}: ${item.actionNote}\n`;
+        txt += "----------------------------------------------\n";
+      });
+      const blob = new Blob([txt], { type: "text/plain" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "Al-Fresco-Deli-Dishes-Feedback.txt";
+      a.click();
+    }
+
+    function formatMoney(num) {
+      return Number(num || 0).toLocaleString(undefined, {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    /* CROSS-TAB LIVE SYNC & ALERTS */
+    window.addEventListener("storage", function(e) {
+      if (e.key === ORDERS_KEY) {
+        if (document.getElementById("kitchenBox").style.display === "block") {
+          const kOrders = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]").filter(o => o.stage === "kitchen");
+          if (kOrders.length > 0) playDistinctAlert("kitchen");
+        }
+        if (document.getElementById("cashierBox").style.display === "block") {
+          const cOrders = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]").filter(o => o.stage === "awaiting_payment");
+          if (cOrders.length > 0) playDistinctAlert("cashier");
+        }
+        renderKitchenOrders();
+        renderCashierOrders();
+        renderServiceOrders();
+        renderAdminLiveFlow();
+      }
+      if (e.key === PROMPT_QUEUE_KEY) {
+        checkPendingCashierPrompt();
+      }
+      if (e.key === PROMPT_RESPONSES_KEY) {
+        renderPromptResponses();
+      }
+      if (e.key === LACKING_KEY) {
+        renderLackingItems();
+        renderCashierLackingSent();
+        if (document.getElementById("dashBox").style.display === "block") {
+          syncContinuousLackingAlarm();
+        }
+      }
+      if (e.key === NOT_SERVED_KEY) {
+        renderKitchenNotServed();
+        renderAdminNotServed();
+        renderServiceOrders();
+      }
+      if (e.key === CREDIT_ORDERS_KEY) {
+        renderCashierCreditOrders();
+        renderAdminLiveFlow();
+      }
+      if (e.key === MISTAKES_KEY) {
+        renderAdminMistakes();
+      }
+      if (e.key === CASHIER_UPDATES_KEY) {
+        renderCashierUpdates();
+      }
+      if (e.key === ARCHIVE_KEY) {
+        renderArchive();
+      }
+    });
+    if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("./sw.js").catch(() => {});
+}
+  </script>
+
+</body>
+</html>

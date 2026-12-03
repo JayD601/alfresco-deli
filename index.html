@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Al-Fresco Deli Dishes</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: #fdfaf5;
+      color: #262626;
+      line-height: 1.5;
+    }
+    h1, h2, h3, .brand-name { font-family: 'Fredoka', sans-serif; }
+
+    .topbar {
+      background: #ffffff;
+      padding: 16px 20px;
+      border-bottom: 1px solid #f0e8dc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+    }
+    .brand-row { display: flex; align-items: center; gap: 10px; }
+    .brand-name { font-size: 24px; font-weight: 700; color: #222; }
+    .tagline { font-size: 13px; color: #777; }
+    .top-actions { display: flex; align-items: center; gap: 16px; margin-top: 4px; }
+    .btn-orange {
+      background: #e07a1f;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 11px 22px;
+      border-radius: 10px;
+      display: inline-block;
+      border: none;
+      cursor: pointer;
+      font-size: 15px;
+    }
+    .btn-orange:hover { background: #c96914; }
+    .admin-link { color: #555; text-decoration: none; font-weight: 600; font-size: 14px; }
+
+    .container { max-width: 520px; margin: 0 auto; padding: 36px 18px; text-align: center; }
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #e07a1f;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .hero-title { font-size: 40px; line-height: 1.15; color: #222; margin-bottom: 14px; }
+    .hero-title span { color: #e07a1f; display: block; }
+    .hero-sub { color: #666; font-size: 16px; margin-bottom: 24px; }
+    .btn-outline {
+      display: inline-block;
+      margin-top: 12px;
+      background: #fff;
+      color: #333;
+      text-decoration: none;
+      padding: 11px 20px;
+      border-radius: 10px;
+      border: 1px solid #e6ddd0;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 28px 22px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+      border: 1px solid #f3ece2;
+      margin-bottom: 22px;
+    }
+    .circle-icon {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: #f3ece2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 18px;
+      font-size: 54px;
+    }
+    .card-title { font-size: 20px; color: #222; margin-bottom: 8px; }
+    .card-sub { color: #777; font-size: 14px; }
+    .big-emoji { font-size: 38px; margin-bottom: 10px; display: block; }
+
+    .dark-card {
+      background: #231f1a;
+      color: #fff;
+      border-radius: 22px;
+      padding: 32px 22px;
+      text-align: left;
+      margin: 26px 0;
+    }
+    .dark-card .eyebrow { text-align: left; }
+    .dark-card h2 { font-size: 30px; line-height: 1.2; margin-bottom: 12px; }
+    .dark-card p { color: #d6cfc7; font-size: 15px; margin-bottom: 22px; }
+
+    footer {
+      background: #1b1815;
+      color: #bdb5ac;
+      text-align: center;
+      padding: 32px 18px;
+      margin-top: 24px;
+    }
+    footer .brand-name { color: #fff; font-size: 20px; margin-bottom: 6px; }
+    footer .small { font-size: 13px; color: #8f877e; margin-top: 12px; }
+    footer a { color: #bdb5ac; text-decoration: none; margin-left: 8px; }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand-row">
+      <span style="font-size:28px;">🍳</span>
+      <span class="brand-name">Al-Fresco Deli Dishes</span>
+    </div>
+    <div class="tagline">Good food. Good vibes. Your voice matters.</div>
+    <div class="top-actions">
+      <a href="feedback.html" class="btn-orange">Give Feedback</a>
+      <a href="admin.html" class="admin-link">Admin</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="eyebrow">AL-FRESCO DELI DISHES</div>
+    <h1 class="hero-title">Your experience <span>matters.</span></h1>
+    <p class="hero-sub">Tell us what you loved, what could have been better, and how we can make your next visit even better.</p>
+    <a href="feedback.html" class="btn-orange">Give Feedback →</a><br>
+    <a href="#why-feedback" class="btn-outline">Why your feedback matters</a>
+
+    <div id="why-feedback" class="card" style="margin-top: 34px;">
+      <div class="circle-icon">🍳</div>
+      <h2 class="card-title">Good food deserves good feedback.</h2>
+      <p class="card-sub">Food · Service · Experience</p>
+    </div>
+
+    <div style="margin-top: 36px; margin-bottom: 22px;">
+      <div class="eyebrow">YOUR EXPERIENCE</div>
+      <h2 style="font-size: 32px; line-height: 1.2; color: #222; margin-bottom: 10px;">Three things we really want to know.</h2>
+      <p class="card-sub">Keep it simple. Your feedback only takes a moment.</p>
+    </div>
+
+    <div class="card">
+      <span class="big-emoji">😊</span>
+      <h3 class="card-title">Service</h3>
+      <p class="card-sub">How were you treated and assisted by our staff?</p>
+    </div>
+
+    <div class="card">
+      <span class="big-emoji">🍔</span>
+      <h3 class="card-title">Food</h3>
+      <p class="card-sub">Tell us about the taste, quality, presentation and overall food experience.</p>
+    </div>
+
+    <div class="card">
+      <span class="big-emoji">⭐</span>
+      <h3 class="card-title">Overall Experience</h3>
+      <p class="card-sub">How would you rate your visit to Al-Fresco Deli Dishes overall?</p>
+    </div>
+
+    <div class="card" style="margin-top: 28px;">
+      <span class="big-emoji">🔒</span>
+      <div class="eyebrow">YOUR PRIVACY</div>
+      <h2 class="card-title" style="font-size: 24px;">Be honest. Be heard.</h2>
+      <p class="card-sub">You don't need to provide your name, phone number or other personal information. Your feedback goes directly to the Al-Fresco Deli Dishes management team.</p>
+    </div>
+
+    <div class="dark-card">
+      <div class="eyebrow">HAVE SOMETHING TO SAY?</div>
+      <h2>Help us make Al-Fresco better.</h2>
+      <p>Compliment us. Criticise us. Give us an idea. Every response helps us improve.</p>
+      <a href="feedback.html" class="btn-orange">Give Anonymous Feedback →</a>
+    </div>
+  </main>
+
+  <footer>
+    <div><span style="font-size:20px;">🍳</span> <span class="brand-name">Al-Fresco Deli Dishes</span></div>
+    <div style="font-size:13px;">Food · Service · Community</div>
+    <div class="small">© 2026 Al-Fresco Deli Dishes · <a href="admin.html">Admin</a></div>
+  </footer>
+
+</body>
+</html>

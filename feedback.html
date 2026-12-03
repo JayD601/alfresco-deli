@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feedback - Al-Fresco Deli Dishes</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: #fdfaf5;
+      color: #262626;
+      padding: 28px 16px 40px;
+    }
+    h1, h2, h3 { font-family: 'Fredoka', sans-serif; }
+    .container { max-width: 520px; margin: 0 auto; }
+    .top-banner { text-align: center; margin-bottom: 24px; }
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #e07a1f;
+      font-weight: 700;
+      margin: 10px 0 8px;
+    }
+    .title { font-size: 32px; color: #222; margin-bottom: 8px; }
+    .subtitle { color: #666; font-size: 15px; }
+
+    .card {
+      background: #fff;
+      border-radius: 22px;
+      padding: 24px 20px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+      border: 1px solid #f3ece2;
+      margin-bottom: 20px;
+    }
+    .q-header { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+    .q-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #faeee0;
+      color: #e07a1f;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .q-title { font-size: 20px; color: #222; }
+    .q-desc { color: #777; font-size: 14px; margin-bottom: 16px; }
+
+    .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .opt-btn {
+      background: #fff;
+      border: 1.5px solid #ece4d8;
+      border-radius: 16px;
+      padding: 18px 10px;
+      text-align: center;
+      cursor: pointer;
+      font-family: 'Nunito', sans-serif;
+      font-size: 15px;
+      color: #333;
+      transition: all 0.15s ease;
+    }
+    .opt-btn span.emoji { display: block; font-size: 34px; margin-bottom: 8px; }
+    .opt-btn.selected {
+      border-color: #e07a1f;
+      background: #fff7ed;
+      font-weight: 700;
+    }
+
+    input[type="text"], textarea {
+      width: 100%;
+      border: 1.5px solid #ece4d8;
+      border-radius: 14px;
+      padding: 13px 14px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 16px;
+      margin-top: 8px;
+    }
+    input[type="text"]:focus, textarea:focus { outline: none; border-color: #e07a1f; }
+    textarea { resize: vertical; min-height: 100px; }
+
+    .submit-btn {
+      width: 100%;
+      background: #e07a1f;
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 15px;
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+    .submit-btn:hover { background: #c96914; }
+    .back-link {
+      display: block;
+      text-align: center;
+      margin-top: 20px;
+      color: #666;
+      text-decoration: none;
+      font-size: 14px;
+    }
+    .done-msg {
+      background: #eafaf1;
+      color: #1e7e34;
+      border: 1px solid #b7e4c7;
+      padding: 14px;
+      border-radius: 14px;
+      text-align: center;
+      font-weight: 700;
+      margin-top: 14px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="top-banner">
+      <div style="font-size: 38px;">🍽️</div>
+      <div class="eyebrow">AL-FRESCO DELI DISHES</div>
+      <h1 class="title">Tell Us About Your Visit</h1>
+      <p class="subtitle">Your feedback helps us make every visit better. It only takes a few seconds.</p>
+    </div>
+
+    <form id="visitForm">
+      <div class="card">
+        <div class="q-header">
+          <div class="q-num">1</div>
+          <h2 class="q-title">How was the service?</h2>
+        </div>
+        <p class="q-desc">Tell us how our staff treated and assisted you.</p>
+        <div class="options-grid" data-field="service">
+          <button type="button" class="opt-btn" data-val="Excellent"><span class="emoji">😍</span>Excellent</button>
+          <button type="button" class="opt-btn" data-val="Good"><span class="emoji">😊</span>Good</button>
+          <button type="button" class="opt-btn" data-val="Average"><span class="emoji">😐</span>Average</button>
+          <button type="button" class="opt-btn" data-val="Poor"><span class="emoji">☹️</span>Poor</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="q-header">
+          <div class="q-num">2</div>
+          <h2 class="q-title">How was the food?</h2>
+        </div>
+        <p class="q-desc">Tell us about the taste, quality, presentation and overall food experience.</p>
+        <div class="options-grid" data-field="food">
+          <button type="button" class="opt-btn" data-val="Excellent"><span class="emoji">🤩</span>Excellent</button>
+          <button type="button" class="opt-btn" data-val="Good"><span class="emoji">😋</span>Good</button>
+          <button type="button" class="opt-btn" data-val="Average"><span class="emoji">😐</span>Average</button>
+          <button type="button" class="opt-btn" data-val="Poor"><span class="emoji">☹️</span>Poor</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="q-header">
+          <div class="q-num">3</div>
+          <h2 class="q-title">How was your overall experience?</h2>
+        </div>
+        <p class="q-desc">Thinking about your entire visit, how would you rate it?</p>
+        <div class="options-grid" data-field="overall">
+          <button type="button" class="opt-btn" data-val="Excellent"><span class="emoji">🥰</span>Excellent</button>
+          <button type="button" class="opt-btn" data-val="Good"><span class="emoji">🙂</span>Good</button>
+          <button type="button" class="opt-btn" data-val="Average"><span class="emoji">😐</span>Average</button>
+          <button type="button" class="opt-btn" data-val="Poor"><span class="emoji">😔</span>Poor</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="q-title">Anything else you'd like us to know?</h2>
+        <p class="q-desc" style="margin-bottom:8px;">Optional. You can leave this blank.</p>
+        <input type="text" id="visitSpot" placeholder="Table number or Takeaway (optional)">
+        <textarea id="extraNote" placeholder="Tell us anything else about your experience..."></textarea>
+      </div>
+
+      <button type="submit" class="submit-btn">Send Feedback</button>
+      <div id="doneMsg" class="done-msg">Thank you! Your feedback has been saved for Al-Fresco Deli Dishes management.</div>
+    </form>
+
+    <a href="index.html" class="back-link">← Back to Al-Fresco Deli Dishes</a>
+  </div>
+
+  <script>
+    const ratings = { service: "", food: "", overall: "" };
+
+    document.querySelectorAll(".options-grid").forEach(grid => {
+      const field = grid.getAttribute("data-field");
+      grid.querySelectorAll(".opt-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          grid.querySelectorAll(".opt-btn").forEach(b => b.classList.remove("selected"));
+          btn.classList.add("selected");
+          ratings[field] = btn.getAttribute("data-val");
+        });
+      });
+    });
+
+    document.getElementById("visitForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      if (!ratings.service || !ratings.food || !ratings.overall) {
+        alert("Please select an option for Service, Food, and Overall Experience.");
+        return;
+      }
+
+      const entry = {
+        id: Date.now(),
+        service: ratings.service,
+        food: ratings.food,
+        overall: ratings.overall,
+        spot: document.getElementById("visitSpot").value.trim() || "Anonymous Guest",
+        comment: document.getElementById("extraNote").value.trim(),
+        date: new Date().toLocaleString(),
+        status: "Pending",
+        actionNote: ""
+      };
+
+      const saved = JSON.parse(localStorage.getItem("alfresco_deli_feedback") || "[]");
+      saved.unshift(entry);
+      localStorage.setItem("alfresco_deli_feedback", JSON.stringify(saved));
+
+      document.getElementById("visitForm").reset();
+      document.querySelectorAll(".opt-btn").forEach(b => b.classList.remove("selected"));
+      ratings.service = "";
+      ratings.food = "";
+      ratings.overall = "";
+      document.getElementById("doneMsg").style.display = "block";
+    });
+  </script>
+
+</body>
+</html>
