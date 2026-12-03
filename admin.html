@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Admin Portal - Al-Fresco Deli Dishes</title>
   <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#e07a1f">
+  <meta name="theme-color" content="#e07a1f">
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -14,14 +14,14 @@
       background: linear-gradient(180deg, #fdfaf5 0%, #faefe2 100%);
       min-height: 100vh;
       color: #262626;
-      padding: 28px 16px 48px;
+      padding: 24px 16px 48px;
     }
     h1, h2, h3 { font-family: 'Fredoka', sans-serif; }
     .login-wrap { max-width: 440px; margin: 24px auto; }
     .card {
       background: #fff;
       border-radius: 22px;
-      padding: 28px 22px;
+      padding: 26px 22px;
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.05);
       border: 1px solid #f3ece2;
       margin-bottom: 18px;
@@ -113,13 +113,14 @@
     .footer-note { text-align: center; font-size: 13px; color: #888; margin-top: 20px; }
     .back-link { display: block; text-align: center; margin-top: 14px; color: #e07a1f; text-decoration: none; font-size: 14px; }
 
-    .dash-wrap { max-width: 900px; margin: 0 auto; display: none; }
+    /* DASHBOARD SHELL & COLLAPSIBLE SIDE PANEL */
+    .dash-wrap { max-width: 1180px; margin: 0 auto; display: none; }
     .welcome-banner {
       background: #231f1a;
       color: #fff;
       border-radius: 20px;
-      padding: 20px 22px;
-      margin-bottom: 14px;
+      padding: 18px 22px;
+      margin-bottom: 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -129,7 +130,20 @@
     .welcome-banner.cashier-theme { background: #1d352e; }
     .welcome-banner.kitchen-theme { background: #3b1f12; }
     .welcome-banner.service-theme { background: #1a2d42; }
-    .welcome-banner h1 { font-size: 26px; color: #fff; margin-bottom: 2px; }
+    .banner-left { display: flex; align-items: center; gap: 12px; }
+    .sidebar-toggle-btn {
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.28);
+      border-radius: 12px;
+      padding: 9px 13px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 14px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .sidebar-toggle-btn:hover { background: rgba(255,255,255,0.26); }
+    .welcome-banner h1 { font-size: 25px; color: #fff; margin-bottom: 2px; }
     .welcome-banner p { color: #d6cfc7; font-size: 13px; }
     .dash-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .export-btn {
@@ -163,47 +177,101 @@
       cursor: pointer;
     }
 
-    .dash-nav {
+    .dash-body {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-bottom: 18px;
+      grid-template-columns: 245px 1fr;
+      gap: 18px;
+      align-items: start;
+      transition: grid-template-columns 0.22s ease;
     }
-    .dash-nav.cashier-nav { grid-template-columns: repeat(3, 1fr); }
-    .dash-nav.kitchen-nav { grid-template-columns: repeat(2, 1fr); }
-    .dash-nav.service-nav { grid-template-columns: repeat(2, 1fr); }
-    @media (max-width: 700px) {
-      .dash-nav, .dash-nav.cashier-nav { grid-template-columns: repeat(2, 1fr); }
+    .dash-body.sidebar-collapsed {
+      grid-template-columns: 0px 1fr;
+      gap: 0px;
     }
-    @media (max-width: 520px) {
-      .dash-nav, .dash-nav.cashier-nav, .dash-nav.kitchen-nav, .dash-nav.service-nav {
-        grid-template-columns: 1fr;
-      }
-    }
-    .nav-tile {
+    .side-panel {
       background: #fff;
       border: 1.5px solid #ece4d8;
-      border-radius: 16px;
-      padding: 12px 10px;
-      text-align: center;
+      border-radius: 20px;
+      padding: 14px 12px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.04);
+      position: sticky;
+      top: 16px;
+      overflow: hidden;
+      transition: opacity 0.2s ease, padding 0.2s ease, border-width 0.2s ease;
+    }
+    .dash-body.sidebar-collapsed .side-panel {
+      opacity: 0;
+      padding: 0;
+      border-width: 0;
+      pointer-events: none;
+    }
+    .side-panel-title {
       font-family: 'Fredoka', sans-serif;
-      font-size: 13px;
+      font-size: 12px;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: #8a7e72;
+      padding: 4px 8px 10px;
+      border-bottom: 1px solid #f3ece2;
+      margin-bottom: 8px;
+      white-space: nowrap;
+    }
+    .dash-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .nav-tile {
+      width: 100%;
+      background: #fdfaf5;
+      border: 1.5px solid #ece4d8;
+      border-radius: 14px;
+      padding: 11px 12px;
+      text-align: left;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 13.5px;
       color: #333;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
       transition: all 0.15s ease;
+      white-space: nowrap;
     }
-    .nav-tile:hover { border-color: #e07a1f; }
+    .nav-tile:hover { border-color: #e07a1f; background: #fff7ee; }
     .nav-tile.active { background: #e07a1f; color: #fff; border-color: #e07a1f; }
     .cashier-nav .nav-tile.active { background: #278063; border-color: #278063; }
     .kitchen-nav .nav-tile.active { background: #c9521e; border-color: #c9521e; }
     .service-nav .nav-tile.active { background: #2563eb; border-color: #2563eb; }
+    .dash-main { min-width: 0; }
+
+    @media (max-width: 820px) {
+      .dash-body,
+      .dash-body.sidebar-collapsed {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+      .side-panel {
+        position: static;
+        opacity: 1;
+        padding: 12px;
+        border-width: 1.5px;
+        pointer-events: auto;
+      }
+      .dash-body.sidebar-collapsed .side-panel {
+        display: none;
+      }
+      .dash-nav {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+      }
+    }
+    @media (max-width: 520px) {
+      .dash-nav { grid-template-columns: 1fr; }
+    }
 
     .section-heading { font-size: 21px; color: #222; margin-bottom: 6px; }
     .section-sub { font-size: 13px; color: #777; margin-bottom: 16px; }
     .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     @media (max-width: 640px) { .form-grid-2 { grid-template-columns: 1fr; } }
-
     .stock-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -228,7 +296,6 @@
       margin-bottom: 0;
       cursor: pointer;
     }
-
     .bt-box {
       background: #fdfaf5;
       border: 1.5px solid #e5d8c5;
@@ -265,7 +332,6 @@
     .bt-toggle-on { background: #278063; color: #fff; }
     .bt-toggle-off { background: #555; color: #fff; }
     .bt-scan { background: #e07a1f; color: #fff; }
-
     .val-box {
       background: #fdfaf5;
       border: 1.5px solid #efe5d5;
@@ -290,7 +356,6 @@
       font-size: 20px;
       color: #f5a65b;
     }
-
     .source-pills { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
     .source-btn {
       flex: 1;
@@ -316,7 +381,6 @@
       display: none;
     }
     .unpaid-detail-box.show { display: block; }
-
     .list-stack { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
     .row-card {
       background: #fdfaf5;
@@ -373,7 +437,6 @@
       margin-top: 6px;
       margin-left: 6px;
     }
-
     .update-text-box {
       background: #fdfaf5;
       border: 1.5px solid #ece2d2;
@@ -396,7 +459,6 @@
       padding: 12px 14px;
       margin-top: 10px;
     }
-
     .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
     .stat-box {
       background: #fff;
@@ -408,7 +470,6 @@
     }
     .stat-num { font-family: 'Fredoka', sans-serif; font-size: 26px; font-weight: 700; color: #222; }
     .stat-label { font-size: 12px; color: #777; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
-
     .filter-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
     .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; }
     .tab-btn {
@@ -423,7 +484,6 @@
       font-family: 'Nunito', sans-serif;
     }
     .tab-btn.active { background: #e07a1f; color: #fff; border-color: #e07a1f; }
-
     .fb-item {
       background: #fff;
       border-radius: 18px;
@@ -449,7 +509,6 @@
     .act-btn { background: #27ae60; color: #fff; }
     .pay-btn { background: #e07a1f; color: #fff; }
     .del-btn { background: #e74c3c; color: #fff; }
-
     .calc-box { max-width: 340px; margin: 0 auto; }
     .calc-screen {
       width: 100%;
@@ -478,7 +537,6 @@
     .calc-key.op { background: #fff3e6; color: #c96914; }
     .calc-key.eq { background: #e07a1f; color: #fff; border-color: #e07a1f; }
     .calc-key.clr { background: #fdecea; color: #c0392b; }
-
     .total-owed-banner {
       background: #231f1a;
       color: #fff;
@@ -519,7 +577,7 @@
       box-shadow: 0 20px 50px rgba(0,0,0,0.3);
     }
 
-    /* Clean Receipt Surface (No buttons/UI chrome inside receipt) */
+    /* Clean Receipt Surface */
     #receiptPrintLayer { display: none; }
     .receipt-paper {
       width: 100%;
@@ -565,7 +623,7 @@
 </head>
 <body>
 
-  <!-- CLEAN RECEIPT LAYER (ONLY REQUIRED RECEIPT DETAILS) -->
+  <!-- CLEAN RECEIPT LAYER -->
   <div id="receiptPrintLayer">
     <div class="receipt-paper">
       <div class="receipt-hotel">AL-FRESCO DELI DISHES</div>
@@ -579,7 +637,6 @@
     <div class="prompt-card">
       <h2 class="section-heading" id="promptModalTitle">📣 Admin Prompt Update</h2>
       <p class="section-sub" id="promptModalMeta">Please complete this check from Main Admin.</p>
-
       <form id="cashierPromptForm">
         <div class="form-grid-2">
           <div>
@@ -591,7 +648,6 @@
             <input type="number" id="prTill" step="0.01" min="0" required placeholder="e.g. 4200">
           </div>
         </div>
-
         <label for="prBusinessWell">Is Business Going On Well? (Required)</label>
         <select id="prBusinessWell" required>
           <option value="">-- Select --</option>
@@ -599,22 +655,18 @@
           <option value="Fair / Moderate">Fair / Moderate</option>
           <option value="No, slow / challenges">No, slow / challenges</option>
         </select>
-
         <label for="prStockState">Is Stock Available? (Required)</label>
         <select id="prStockState" required onchange="togglePromptMissingStock()">
           <option value="">-- Select --</option>
           <option value="Yes, all stock is available">Yes, all stock is available</option>
           <option value="No, some stock is missing">No, some stock is missing</option>
         </select>
-
         <div id="prMissingStockBox" style="display:none;">
           <label>Select Stock That Is Not There:</label>
           <div class="stock-grid" id="prStockChecklist"></div>
-
           <label for="prStockOther">Other Stock Not Available (Optional)</label>
           <input type="text" id="prStockOther" placeholder="Type any other item not available">
         </div>
-
         <button type="submit" class="btn-orange">Submit Prompt Update to Admin</button>
       </form>
     </div>
@@ -627,18 +679,14 @@
       <div class="eyebrow">AL-FRESCO DELI DISHES</div>
       <h1 class="title">Staff <span>Portal</span></h1>
       <p class="sub">Authorized personnel only</p>
-
       <form id="loginForm">
         <label for="user">Username</label>
         <input type="text" id="user" placeholder="Enter username" required>
-
         <label for="pass">Password</label>
         <input type="password" id="pass" placeholder="Enter password" required>
-
         <button type="submit" class="btn-orange">Login to Dashboard</button>
         <p id="errMsg" style="color:#c0392b; text-align:center; margin-top:12px; font-weight:700; display:none;">Invalid username or password.</p>
       </form>
-
       <div class="footer-note">🔒 Secure management &amp; kitchen/service area</div>
       <a href="index.html" class="back-link">← Back to Al-Fresco Deli Dishes</a>
     </div>
@@ -647,9 +695,12 @@
   <!-- MAIN ADMIN DASHBOARD (Username: alfrescodeli) -->
   <div class="dash-wrap" id="dashBox">
     <div class="welcome-banner">
-      <div>
-        <h1>Hey Lilian 👋</h1>
-        <p>Al-Fresco Deli Dishes — Main Management Hub</p>
+      <div class="banner-left">
+        <button type="button" class="sidebar-toggle-btn" onclick="toggleSidebar('admin')">☰ Menu</button>
+        <div>
+          <h1>Hey Lilian 👋</h1>
+          <p>Al-Fresco Deli Dishes — Main Management Hub</p>
+        </div>
       </div>
       <div class="dash-actions">
         <button type="button" class="sound-btn" onclick="stopAllAlarms()">🔇 Stop Alarm</button>
@@ -659,259 +710,244 @@
       </div>
     </div>
 
-    <div class="dash-nav" role="tablist" aria-label="Main admin sections">
-      <button type="button" class="nav-tile active" data-section="live-flow" onclick="openSection('live-flow', this)">🍽️ Orders &amp; Kitchen</button>
-      <button type="button" class="nav-tile" data-section="feedback" onclick="openSection('feedback', this)">💬 Feedback</button>
-      <button type="button" class="nav-tile" data-section="cashier-updates" onclick="openSection('cashier-updates', this)">📋 Cashier Updates</button>
-      <button type="button" class="nav-tile" data-section="mistakes" onclick="openSection('mistakes', this)">⚠️ Mistakes</button>
-      <button type="button" class="nav-tile" data-section="prompt-update" onclick="openSection('prompt-update', this)">📣 Prompt Update</button>
-      <button type="button" class="nav-tile" data-section="lacking-items" onclick="openSection('lacking-items', this)">📉 Items Lacking</button>
-      <button type="button" class="nav-tile" data-section="suppliers" onclick="openSection('suppliers', this)">🚚 Suppliers</button>
-      <button type="button" class="nav-tile" data-section="debts" onclick="openSection('debts', this)">💳 Debts</button>
-      <button type="button" class="nav-tile" data-section="calculator" onclick="openSection('calculator', this)">🧮 Calculator</button>
-      <button type="button" class="nav-tile" data-section="archive" onclick="openSection('archive', this)">📦 Archive</button>
-    </div>
-
-    <div>
-      <section id="section-live-flow" class="workspace-panel active">
-        <div class="card">
-          <h2 class="section-heading">🍽️ Service, Kitchen &amp; Cashier Live Activity</h2>
-          <p class="section-sub">All orders, kitchen actions, and cashier payments appear here.</p>
-          <input type="text" class="search-input" id="searchLiveOrders" placeholder="Search orders by table, food, staff, or status..." oninput="renderAdminLiveFlow()">
-          <div id="adminLiveOrdersList" class="list-stack"></div>
+    <div class="dash-body" id="adminBodyLayout">
+      <aside class="side-panel" aria-label="Main admin side navigation">
+        <div class="side-panel-title">Admin Navigation</div>
+        <div class="dash-nav" role="tablist" aria-label="Main admin sections">
+          <button type="button" class="nav-tile active" data-section="live-flow" onclick="openSection('live-flow', this)">🍽️ Orders &amp; Kitchen</button>
+          <button type="button" class="nav-tile" data-section="feedback" onclick="openSection('feedback', this)">💬 Feedback</button>
+          <button type="button" class="nav-tile" data-section="cashier-updates" onclick="openSection('cashier-updates', this)">📋 Cashier Updates</button>
+          <button type="button" class="nav-tile" data-section="mistakes" onclick="openSection('mistakes', this)">⚠️ Mistakes</button>
+          <button type="button" class="nav-tile" data-section="prompt-update" onclick="openSection('prompt-update', this)">📣 Prompt Update</button>
+          <button type="button" class="nav-tile" data-section="lacking-items" onclick="openSection('lacking-items', this)">📉 Items Lacking</button>
+          <button type="button" class="nav-tile" data-section="suppliers" onclick="openSection('suppliers', this)">🚚 Suppliers</button>
+          <button type="button" class="nav-tile" data-section="debts" onclick="openSection('debts', this)">💳 Debts</button>
+          <button type="button" class="nav-tile" data-section="calculator" onclick="openSection('calculator', this)">🧮 Calculator</button>
+          <button type="button" class="nav-tile" data-section="archive" onclick="openSection('archive', this)">📦 Archive</button>
         </div>
+      </aside>
 
-        <div class="card">
-          <h2 class="section-heading">🚫 Kitchen Not-Served Log</h2>
-          <p class="section-sub">Orders marked Not Served by kitchen staff with date, day, and time.</p>
-          <input type="text" class="search-input" id="searchAdminNotServed" placeholder="Search not-served orders..." oninput="renderAdminNotServed()">
-          <div id="adminNotServedList" class="list-stack"></div>
-        </div>
-      </section>
-
-      <section id="section-feedback" class="workspace-panel">
-        <div class="stats-grid">
-          <div class="stat-box">
-            <div class="stat-num" id="statTotal">0</div>
-            <div class="stat-label">Total</div>
+      <div class="dash-main">
+        <section id="section-live-flow" class="workspace-panel active">
+          <div class="card">
+            <h2 class="section-heading">🍽️ Service, Kitchen &amp; Cashier Live Activity</h2>
+            <p class="section-sub">All orders, kitchen actions, and cashier payments appear here.</p>
+            <input type="text" class="search-input" id="searchLiveOrders" placeholder="Search orders by table, food, staff, or status..." oninput="renderAdminLiveFlow()">
+            <div id="adminLiveOrdersList" class="list-stack"></div>
           </div>
-          <div class="stat-box">
-            <div class="stat-num" id="statPending" style="color:#e07a1f;">0</div>
-            <div class="stat-label">Pending</div>
+          <div class="card">
+            <h2 class="section-heading">🚫 Kitchen Not-Served Log</h2>
+            <p class="section-sub">Orders marked Not Served by kitchen staff with date, day, and time.</p>
+            <input type="text" class="search-input" id="searchAdminNotServed" placeholder="Search not-served orders..." oninput="renderAdminNotServed()">
+            <div id="adminNotServedList" class="list-stack"></div>
           </div>
-          <div class="stat-box">
-            <div class="stat-num" id="statActed" style="color:#27ae60;">0</div>
-            <div class="stat-label">Acted Upon</div>
+        </section>
+
+        <section id="section-feedback" class="workspace-panel">
+          <div class="stats-grid">
+            <div class="stat-box">
+              <div class="stat-num" id="statTotal">0</div>
+              <div class="stat-label">Total</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num" id="statPending" style="color:#e07a1f;">0</div>
+              <div class="stat-label">Pending</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num" id="statActed" style="color:#27ae60;">0</div>
+              <div class="stat-label">Acted Upon</div>
+            </div>
           </div>
-        </div>
-
-        <div class="filter-row">
-          <div class="filter-bar" style="margin-bottom: 0;">
-            <button type="button" class="tab-btn active" onclick="setFilter('all', this, 'main')">All</button>
-            <button type="button" class="tab-btn" onclick="setFilter('Pending', this, 'main')">Pending</button>
-            <button type="button" class="tab-btn" onclick="setFilter('Acted Upon', this, 'main')">Acted Upon</button>
+          <div class="filter-row">
+            <div class="filter-bar" style="margin-bottom: 0;">
+              <button type="button" class="tab-btn active" onclick="setFilter('all', this, 'main')">All</button>
+              <button type="button" class="tab-btn" onclick="setFilter('Pending', this, 'main')">Pending</button>
+              <button type="button" class="tab-btn" onclick="setFilter('Acted Upon', this, 'main')">Acted Upon</button>
+            </div>
+            <input type="text" id="fbSearch" placeholder="Search guest, spot, or note..." oninput="renderFeedback()" style="width: 220px; margin-bottom: 0; padding: 8px 12px; font-size: 13px;">
           </div>
-          <input type="text" id="fbSearch" placeholder="Search guest, spot, or note..." oninput="renderFeedback()" style="width: 220px; margin-bottom: 0; padding: 8px 12px; font-size: 13px;">
-        </div>
+          <div id="listArea"></div>
+        </section>
 
-        <div id="listArea"></div>
-      </section>
+        <section id="section-cashier-updates" class="workspace-panel">
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+              <div>
+                <h2 class="section-heading">📋 Cashier Updates</h2>
+                <p class="section-sub" style="margin-bottom:0;">Day &amp; Night shift valuations, expenses, and cashier prompt responses.</p>
+              </div>
+              <button type="button" class="export-btn" onclick="downloadCashierUpdates()">Download Updates (.txt)</button>
+            </div>
+            <input type="text" class="search-input" id="searchCashierUpdates" placeholder="Search cashier updates..." oninput="renderCashierUpdates()">
+            <div id="cashierUpdatesList" style="margin-top:10px;"></div>
+          </div>
+        </section>
 
-      <section id="section-cashier-updates" class="workspace-panel">
-        <div class="card">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+        <section id="section-mistakes" class="workspace-panel">
+          <div class="card">
+            <h2 class="section-heading">⚠️ Mistakes &amp; Accidents Reports</h2>
+            <p class="section-sub">Mistakes &amp; accidents sent by cashiers (routed exclusively here).</p>
+            <input type="text" class="search-input" id="searchAdminMistakes" placeholder="Search mistakes or accidents..." oninput="renderAdminMistakes()">
+            <div id="adminMistakesList" style="margin-top:10px;"></div>
+          </div>
+        </section>
+
+        <section id="section-prompt-update" class="workspace-panel">
+          <div class="card">
+            <h2 class="section-heading">📣 Prompt Update</h2>
+            <p class="section-sub">Send a prompt check to the Cashier desk at any time. It triggers a distinct long alert and pops up on Cashier's screen.</p>
+            <label for="adminPromptNote">Prompt Note / Check Question (Optional)</label>
+            <input type="text" id="adminPromptNote" placeholder="e.g. Mid-day cash, till, and stock check">
+            <button type="button" class="btn-orange" onclick="sendPromptUpdateToCashier()">📣 Send Prompt Update to Cashier</button>
+            <h3 style="margin-top:22px; margin-bottom:8px;">Submitted Cashier Prompt Responses</h3>
+            <input type="text" class="search-input" id="searchPromptResponses" placeholder="Search prompt responses..." oninput="renderPromptResponses()">
+            <div id="promptResponsesList" class="list-stack"></div>
+          </div>
+        </section>
+
+        <section id="section-lacking-items" class="workspace-panel">
+          <div class="card">
+            <h2 class="section-heading">📉 Items Lacking</h2>
+            <p class="section-sub">A loud, long alarm rings continuously until you click <strong>Being Worked On</strong> for an item.</p>
+            <input type="text" class="search-input" id="searchLackingItems" placeholder="Search lacking items..." oninput="renderLackingItems()">
+            <div id="adminLackingList" class="list-stack"></div>
+          </div>
+        </section>
+
+        <section id="section-suppliers" class="workspace-panel">
+          <div class="card">
+            <h2 class="section-heading">🚚 Stock Suppliers</h2>
+            <p class="section-sub">Add suppliers when onboarding stock and remove or archive suppliers as needed.</p>
+            <form id="supplierForm">
+              <div class="form-grid-2">
+                <div>
+                  <label for="supName">Supplier Name</label>
+                  <input type="text" id="supName" placeholder="e.g. Lakeview Fresh Produce" required>
+                </div>
+                <div>
+                  <label for="supStock">Stock Supplied</label>
+                  <input type="text" id="supStock" placeholder="e.g. Poultry, veggies, oils" required>
+                </div>
+              </div>
+              <label for="supContact">Phone / Notes (optional)</label>
+              <input type="text" id="supContact" placeholder="e.g. 0712... or delivery days">
+              <button type="submit" class="btn-orange">+ Add Supplier</button>
+            </form>
+            <input type="text" class="search-input" id="searchSuppliers" placeholder="Search suppliers..." oninput="renderSuppliers()" style="margin-top:14px;">
+            <div id="supplierList" class="list-stack"></div>
+          </div>
+        </section>
+
+        <section id="section-debts" class="workspace-panel">
+          <div class="card">
+            <h2 class="section-heading">💳 Debts &amp; Supplier Payments</h2>
+            <p class="section-sub">Record debts, log payments, and track remaining balances.</p>
+            <form id="debtForm">
+              <div class="form-grid-2">
+                <div>
+                  <label for="debtParty">Owed By / Supplier Name</label>
+                  <input type="text" id="debtParty" list="supplierDatalist" placeholder="Who owes or supplier name" required>
+                  <datalist id="supplierDatalist"></datalist>
+                </div>
+                <div>
+                  <label for="debtAmount">Total Debt Amount</label>
+                  <input type="number" id="debtAmount" step="0.01" min="0.01" placeholder="e.g. 15000" required>
+                </div>
+              </div>
+              <div class="form-grid-2">
+                <div>
+                  <label for="debtAsAt">As At When (Date)</label>
+                  <input type="date" id="debtAsAt" required>
+                </div>
+                <div>
+                  <label for="debtNote">Reason / Stock Note (optional)</label>
+                  <input type="text" id="debtNote" placeholder="e.g. Weekly ingredients invoice">
+                </div>
+              </div>
+              <button type="submit" class="btn-orange">+ Record Debt</button>
+            </form>
+            <input type="text" class="search-input" id="searchDebts" placeholder="Search debts..." oninput="renderDebts()" style="margin-top:14px;">
+            <div id="debtList" class="list-stack"></div>
+          </div>
+          <div class="total-owed-banner" id="totalOwedBox">
             <div>
-              <h2 class="section-heading">📋 Cashier Updates</h2>
-              <p class="section-sub" style="margin-bottom:0;">Day &amp; Night shift valuations, expenses, and cashier prompt responses.</p>
+              <div class="label">Total Currently Owed</div>
+              <div class="amount" id="totalOwedAmount">0.00</div>
             </div>
-            <button type="button" class="export-btn" onclick="downloadCashierUpdates()">Download Updates (.txt)</button>
-          </div>
-          <input type="text" class="search-input" id="searchCashierUpdates" placeholder="Search cashier updates..." oninput="renderCashierUpdates()">
-          <div id="cashierUpdatesList" style="margin-top:10px;"></div>
-        </div>
-      </section>
-
-      <section id="section-mistakes" class="workspace-panel">
-        <div class="card">
-          <h2 class="section-heading">⚠️ Mistakes &amp; Accidents Reports</h2>
-          <p class="section-sub">Mistakes &amp; accidents sent by cashiers (routed exclusively here).</p>
-          <input type="text" class="search-input" id="searchAdminMistakes" placeholder="Search mistakes or accidents..." oninput="renderAdminMistakes()">
-          <div id="adminMistakesList" style="margin-top:10px;"></div>
-        </div>
-      </section>
-
-      <section id="section-prompt-update" class="workspace-panel">
-        <div class="card">
-          <h2 class="section-heading">📣 Prompt Update</h2>
-          <p class="section-sub">Send a prompt check to the Cashier desk at any time. It triggers a distinct long alert and pops up on Cashier's screen.</p>
-          <label for="adminPromptNote">Prompt Note / Check Question (Optional)</label>
-          <input type="text" id="adminPromptNote" placeholder="e.g. Mid-day cash, till, and stock check">
-          <button type="button" class="btn-orange" onclick="sendPromptUpdateToCashier()">📣 Send Prompt Update to Cashier</button>
-
-          <h3 style="margin-top:22px; margin-bottom:8px;">Submitted Cashier Prompt Responses</h3>
-          <input type="text" class="search-input" id="searchPromptResponses" placeholder="Search prompt responses..." oninput="renderPromptResponses()">
-          <div id="promptResponsesList" class="list-stack"></div>
-        </div>
-      </section>
-
-      <section id="section-lacking-items" class="workspace-panel">
-        <div class="card">
-          <h2 class="section-heading">📉 Items Lacking</h2>
-          <p class="section-sub">A loud, long alarm rings continuously until you click <strong>Being Worked On</strong> for an item.</p>
-          <input type="text" class="search-input" id="searchLackingItems" placeholder="Search lacking items..." oninput="renderLackingItems()">
-          <div id="adminLackingList" class="list-stack"></div>
-        </div>
-      </section>
-
-      <section id="section-suppliers" class="workspace-panel">
-        <div class="card">
-          <h2 class="section-heading">🚚 Stock Suppliers</h2>
-          <p class="section-sub">Add suppliers when onboarding stock and remove or archive suppliers as needed.</p>
-
-          <form id="supplierForm">
-            <div class="form-grid-2">
-              <div>
-                <label for="supName">Supplier Name</label>
-                <input type="text" id="supName" placeholder="e.g. Lakeview Fresh Produce" required>
-              </div>
-              <div>
-                <label for="supStock">Stock Supplied</label>
-                <input type="text" id="supStock" placeholder="e.g. Poultry, veggies, oils" required>
-              </div>
-            </div>
-            <label for="supContact">Phone / Notes (optional)</label>
-            <input type="text" id="supContact" placeholder="e.g. 0712... or delivery days">
-            <button type="submit" class="btn-orange">+ Add Supplier</button>
-          </form>
-
-          <input type="text" class="search-input" id="searchSuppliers" placeholder="Search suppliers..." oninput="renderSuppliers()" style="margin-top:14px;">
-          <div id="supplierList" class="list-stack"></div>
-        </div>
-      </section>
-
-      <section id="section-debts" class="workspace-panel">
-        <div class="card">
-          <h2 class="section-heading">💳 Debts &amp; Supplier Payments</h2>
-          <p class="section-sub">Record debts, log payments, and track remaining balances.</p>
-
-          <form id="debtForm">
-            <div class="form-grid-2">
-              <div>
-                <label for="debtParty">Owed By / Supplier Name</label>
-                <input type="text" id="debtParty" list="supplierDatalist" placeholder="Who owes or supplier name" required>
-                <datalist id="supplierDatalist"></datalist>
-              </div>
-              <div>
-                <label for="debtAmount">Total Debt Amount</label>
-                <input type="number" id="debtAmount" step="0.01" min="0.01" placeholder="e.g. 15000" required>
-              </div>
-            </div>
-
-            <div class="form-grid-2">
-              <div>
-                <label for="debtAsAt">As At When (Date)</label>
-                <input type="date" id="debtAsAt" required>
-              </div>
-              <div>
-                <label for="debtNote">Reason / Stock Note (optional)</label>
-                <input type="text" id="debtNote" placeholder="e.g. Weekly ingredients invoice">
-              </div>
-            </div>
-
-            <button type="submit" class="btn-orange">+ Record Debt</button>
-          </form>
-
-          <input type="text" class="search-input" id="searchDebts" placeholder="Search debts..." oninput="renderDebts()" style="margin-top:14px;">
-          <div id="debtList" class="list-stack"></div>
-        </div>
-
-        <div class="total-owed-banner" id="totalOwedBox">
-          <div>
-            <div class="label">Total Currently Owed</div>
-            <div class="amount" id="totalOwedAmount">0.00</div>
-          </div>
-          <div class="sub-breakdown" id="totalOwedBreakdown">
-            Unpaid / Remaining records: <strong>0</strong><br>Total paid so far: <strong>0.00</strong>
-          </div>
-        </div>
-      </section>
-
-      <section id="section-calculator" class="workspace-panel">
-        <div class="card">
-          <h2 class="section-heading">🧮 Manager Calculator</h2>
-          <p class="section-sub">Calculate stock totals, payment splits, or balances anytime.</p>
-          <div class="calc-box">
-            <input type="text" id="calcScreen" class="calc-screen" value="0" readonly>
-            <div class="calc-keys">
-              <button type="button" class="calc-key clr" onclick="calcClear()">C</button>
-              <button type="button" class="calc-key op" onclick="calcInput('(')">(</button>
-              <button type="button" class="calc-key op" onclick="calcInput(')')">)</button>
-              <button type="button" class="calc-key op" onclick="calcInput('/')">÷</button>
-
-              <button type="button" class="calc-key" onclick="calcInput('7')">7</button>
-              <button type="button" class="calc-key" onclick="calcInput('8')">8</button>
-              <button type="button" class="calc-key" onclick="calcInput('9')">9</button>
-              <button type="button" class="calc-key op" onclick="calcInput('*')">×</button>
-
-              <button type="button" class="calc-key" onclick="calcInput('4')">4</button>
-              <button type="button" class="calc-key" onclick="calcInput('5')">5</button>
-              <button type="button" class="calc-key" onclick="calcInput('6')">6</button>
-              <button type="button" class="calc-key op" onclick="calcInput('-')">−</button>
-
-              <button type="button" class="calc-key" onclick="calcInput('1')">1</button>
-              <button type="button" class="calc-key" onclick="calcInput('2')">2</button>
-              <button type="button" class="calc-key" onclick="calcInput('3')">3</button>
-              <button type="button" class="calc-key op" onclick="calcInput('+')">+</button>
-
-              <button type="button" class="calc-key" onclick="calcInput('0')">0</button>
-              <button type="button" class="calc-key" onclick="calcInput('.')">.</button>
-              <button type="button" class="calc-key clr" onclick="calcBack()">⌫</button>
-              <button type="button" class="calc-key eq" onclick="calcSolve()">=</button>
+            <div class="sub-breakdown" id="totalOwedBreakdown">
+              Unpaid / Remaining records: <strong>0</strong><br>Total paid so far: <strong>0.00</strong>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section id="section-archive" class="workspace-panel">
-        <div class="card">
-          <h2 class="section-heading">📦 Archive</h2>
-          <p class="section-sub">Archived items organized by category.</p>
-          <input type="text" class="search-input" id="searchArchive" placeholder="Search archived items across categories..." oninput="renderArchive()">
+        <section id="section-calculator" class="workspace-panel">
+          <div class="card">
+            <h2 class="section-heading">🧮 Manager Calculator</h2>
+            <p class="section-sub">Calculate stock totals, payment splits, or balances anytime.</p>
+            <div class="calc-box">
+              <input type="text" id="calcScreen" class="calc-screen" value="0" readonly>
+              <div class="calc-keys">
+                <button type="button" class="calc-key clr" onclick="calcClear()">C</button>
+                <button type="button" class="calc-key op" onclick="calcInput('(')">(</button>
+                <button type="button" class="calc-key op" onclick="calcInput(')')">)</button>
+                <button type="button" class="calc-key op" onclick="calcInput('/')">÷</button>
+                <button type="button" class="calc-key" onclick="calcInput('7')">7</button>
+                <button type="button" class="calc-key" onclick="calcInput('8')">8</button>
+                <button type="button" class="calc-key" onclick="calcInput('9')">9</button>
+                <button type="button" class="calc-key op" onclick="calcInput('*')">×</button>
+                <button type="button" class="calc-key" onclick="calcInput('4')">4</button>
+                <button type="button" class="calc-key" onclick="calcInput('5')">5</button>
+                <button type="button" class="calc-key" onclick="calcInput('6')">6</button>
+                <button type="button" class="calc-key op" onclick="calcInput('-')">−</button>
+                <button type="button" class="calc-key" onclick="calcInput('1')">1</button>
+                <button type="button" class="calc-key" onclick="calcInput('2')">2</button>
+                <button type="button" class="calc-key" onclick="calcInput('3')">3</button>
+                <button type="button" class="calc-key op" onclick="calcInput('+')">+</button>
+                <button type="button" class="calc-key" onclick="calcInput('0')">0</button>
+                <button type="button" class="calc-key" onclick="calcInput('.')">.</button>
+                <button type="button" class="calc-key clr" onclick="calcBack()">⌫</button>
+                <button type="button" class="calc-key eq" onclick="calcSolve()">=</button>
+              </div>
+            </div>
+          </div>
+        </section>
 
-          <h3 style="margin-top:14px;">⚠️ Mistakes &amp; Accidents Archive</h3>
-          <div id="archive-mistakes" class="list-stack"></div>
-
-          <h3 style="margin-top:18px;">📋 Cashier Updates Archive</h3>
-          <div id="archive-cashier-updates" class="list-stack"></div>
-
-          <h3 style="margin-top:18px;">🍽️ Orders &amp; Kitchen Archive</h3>
-          <div id="archive-orders" class="list-stack"></div>
-
-          <h3 style="margin-top:18px;">🚫 Not Served Archive</h3>
-          <div id="archive-not-served" class="list-stack"></div>
-
-          <h3 style="margin-top:18px;">💬 Feedback Archive</h3>
-          <div id="archive-feedback" class="list-stack"></div>
-
-          <h3 style="margin-top:18px;">📉 Items Lacking Archive</h3>
-          <div id="archive-lacking" class="list-stack"></div>
-
-          <h3 style="margin-top:18px;">🚚 Suppliers Archive</h3>
-          <div id="archive-suppliers" class="list-stack"></div>
-
-          <h3 style="margin-top:18px;">💳 Debts Archive</h3>
-          <div id="archive-debts" class="list-stack"></div>
-        </div>
-      </section>
+        <section id="section-archive" class="workspace-panel">
+          <div class="card">
+            <h2 class="section-heading">📦 Archive</h2>
+            <p class="section-sub">Archived items organized by category.</p>
+            <input type="text" class="search-input" id="searchArchive" placeholder="Search archived items across categories..." oninput="renderArchive()">
+            <h3 style="margin-top:14px;">⚠️ Mistakes &amp; Accidents Archive</h3>
+            <div id="archive-mistakes" class="list-stack"></div>
+            <h3 style="margin-top:18px;">📋 Cashier Updates Archive</h3>
+            <div id="archive-cashier-updates" class="list-stack"></div>
+            <h3 style="margin-top:18px;">🍽️ Orders &amp; Kitchen Archive</h3>
+            <div id="archive-orders" class="list-stack"></div>
+            <h3 style="margin-top:18px;">🚫 Not Served Archive</h3>
+            <div id="archive-not-served" class="list-stack"></div>
+            <h3 style="margin-top:18px;">💬 Feedback Archive</h3>
+            <div id="archive-feedback" class="list-stack"></div>
+            <h3 style="margin-top:18px;">📉 Items Lacking Archive</h3>
+            <div id="archive-lacking" class="list-stack"></div>
+            <h3 style="margin-top:18px;">🚚 Suppliers Archive</h3>
+            <div id="archive-suppliers" class="list-stack"></div>
+            <h3 style="margin-top:18px;">💳 Debts Archive</h3>
+            <div id="archive-debts" class="list-stack"></div>
+          </div>
+        </section>
+      </div>
     </div>
   </div>
 
   <!-- CASHIER ADMIN DASHBOARD (Username: alfresco cashier) -->
   <div class="dash-wrap" id="cashierBox">
     <div class="welcome-banner cashier-theme">
-      <div>
-        <h1>Cashier Desk 🧾</h1>
-        <p>Al-Fresco Deli Dishes — Orders, Lacking Items, Shifts, Mistakes &amp; Feedback</p>
+      <div class="banner-left">
+        <button type="button" class="sidebar-toggle-btn" onclick="toggleSidebar('cashier')">☰ Menu</button>
+        <div>
+          <h1>Cashier Desk 🧾</h1>
+          <p>Al-Fresco Deli Dishes — Orders, Lacking Items, Shifts, Mistakes &amp; Feedback</p>
+        </div>
       </div>
       <div class="dash-actions">
         <button type="button" class="sound-btn" onclick="stopAllAlarms()">🔇 Stop Alert</button>
@@ -920,361 +956,339 @@
       </div>
     </div>
 
-    <div class="dash-nav cashier-nav" role="tablist" aria-label="Cashier dashboard sections">
-      <button type="button" class="nav-tile active" data-csection="orders" onclick="openCashierSection('orders', this)">🧾 Kitchen Orders</button>
-      <button type="button" class="nav-tile" data-csection="lacking" onclick="openCashierSection('lacking', this)">📉 Items Lacking</button>
-      <button type="button" class="nav-tile" data-csection="feedback" onclick="openCashierSection('feedback', this)">💬 Feedback</button>
-      <button type="button" class="nav-tile" data-csection="day" onclick="openCashierSection('day', this)">☀️ Day Shift</button>
-      <button type="button" class="nav-tile" data-csection="night" onclick="openCashierSection('night', this)">🌙 Night Shift</button>
-      <button type="button" class="nav-tile" data-csection="mistakes" onclick="openCashierSection('mistakes', this)">⚠️ Mistakes</button>
+    <div class="dash-body" id="cashierBodyLayout">
+      <aside class="side-panel" aria-label="Cashier side navigation">
+        <div class="side-panel-title">Cashier Navigation</div>
+        <div class="dash-nav cashier-nav" role="tablist" aria-label="Cashier dashboard sections">
+          <button type="button" class="nav-tile active" data-csection="orders" onclick="openCashierSection('orders', this)">🧾 Kitchen Orders</button>
+          <button type="button" class="nav-tile" data-csection="lacking" onclick="openCashierSection('lacking', this)">📉 Items Lacking</button>
+          <button type="button" class="nav-tile" data-csection="feedback" onclick="openCashierSection('feedback', this)">💬 Feedback</button>
+          <button type="button" class="nav-tile" data-csection="day" onclick="openCashierSection('day', this)">☀️ Day Shift</button>
+          <button type="button" class="nav-tile" data-csection="night" onclick="openCashierSection('night', this)">🌙 Night Shift</button>
+          <button type="button" class="nav-tile" data-csection="mistakes" onclick="openCashierSection('mistakes', this)">⚠️ Mistakes</button>
+        </div>
+      </aside>
+
+      <div class="dash-main">
+        <section id="csection-orders" class="cashier-panel active">
+          <div class="card">
+            <h2 class="section-heading">🧾 Orders Awaiting Payment (From Kitchen)</h2>
+            <p class="section-sub">Toggle Bluetooth On/Off, scan/select printer, and print receipts immediately.</p>
+            <div class="bt-box">
+              <div class="bt-header">
+                <div>
+                  <strong>🖨️ Cashier Bluetooth Printer</strong>
+                  <span id="cashierBtBadge" class="bt-status">BT OFF</span>
+                </div>
+                <div class="bt-controls">
+                  <button type="button" class="bt-btn bt-toggle-on" onclick="setBtPower('cashier', true)">BT On</button>
+                  <button type="button" class="bt-btn bt-toggle-off" onclick="setBtPower('cashier', false)">BT Off</button>
+                  <button type="button" class="bt-btn bt-scan" onclick="scanBluetoothDevices('cashier')">Scan / Available Devices</button>
+                </div>
+              </div>
+              <label for="cashierBtSelect" style="margin-bottom:4px;">Available Bluetooth Printers</label>
+              <select id="cashierBtSelect" style="margin-bottom:0;" onchange="selectBtDevice('cashier', this.value)">
+                <option value="">-- Turn BT On and Scan for Printer --</option>
+              </select>
+            </div>
+            <input type="text" class="search-input" id="searchCashierOrders" placeholder="Search awaiting payment orders..." oninput="renderCashierOrders()">
+            <div id="cashierPendingOrdersList" class="list-stack"></div>
+          </div>
+          <div class="card">
+            <h2 class="section-heading">⏳ To Be Paid Later (Credit / Unpaid Orders)</h2>
+            <p class="section-sub">Automatically removed once marked Paid in Cash or Till.</p>
+            <input type="text" class="search-input" id="searchCashierCredit" placeholder="Search to-be-paid orders..." oninput="renderCashierCreditOrders()">
+            <div id="cashierCreditOrdersList" class="list-stack"></div>
+          </div>
+        </section>
+
+        <section id="csection-lacking" class="cashier-panel">
+          <div class="card">
+            <h2 class="section-heading">📉 Items Lacking</h2>
+            <p class="section-sub">Key in items that aren't available and send to Main Admin.</p>
+            <form id="cashierLackingForm">
+              <label for="lackItemName">Item Not Available (Required)</label>
+              <input type="text" id="lackItemName" placeholder="e.g. Cooking oil, beef, sugar" required>
+              <label for="lackItemNote">Details / Urgency (Optional)</label>
+              <input type="text" id="lackItemNote" placeholder="e.g. Only 1 litre left / finished">
+              <button type="submit" class="btn-orange">📤 Send Lacking Item to Main Admin</button>
+            </form>
+            <input type="text" class="search-input" id="searchCashierLacking" placeholder="Search sent lacking items..." oninput="renderCashierLackingSent()" style="margin-top:14px;">
+            <div id="cashierLackingSentList" class="list-stack"></div>
+          </div>
+        </section>
+
+        <section id="csection-feedback" class="cashier-panel">
+          <div class="stats-grid">
+            <div class="stat-box">
+              <div class="stat-num" id="cStatTotal">0</div>
+              <div class="stat-label">Total</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num" id="cStatPending" style="color:#e07a1f;">0</div>
+              <div class="stat-label">Pending</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num" id="cStatActed" style="color:#27ae60;">0</div>
+              <div class="stat-label">Acted Upon</div>
+            </div>
+          </div>
+          <div class="filter-row">
+            <div class="filter-bar" style="margin-bottom: 0;">
+              <button type="button" class="tab-btn active" onclick="setFilter('all', this, 'cashier')">All</button>
+              <button type="button" class="tab-btn" onclick="setFilter('Pending', this, 'cashier')">Pending</button>
+              <button type="button" class="tab-btn" onclick="setFilter('Acted Upon', this, 'cashier')">Acted Upon</button>
+            </div>
+            <input type="text" id="cFbSearch" placeholder="Search feedback..." oninput="renderCashierFeedback()" style="width: 220px; margin-bottom: 0; padding: 8px 12px; font-size: 13px;">
+          </div>
+          <div id="cashierFbListArea"></div>
+        </section>
+
+        <section id="csection-day" class="cashier-panel">
+          <div class="card">
+            <h2 class="section-heading">☀️ Day Shift — Valuations &amp; Expenses</h2>
+            <p class="section-sub">Cashier name is required. Enter Opening &amp; Closing Till and Cash amounts, record expenses, and send to Main Admin.</p>
+            <div class="form-grid-2">
+              <div>
+                <label for="dayDate">Shift Date</label>
+                <input type="date" id="dayDate">
+              </div>
+              <div>
+                <label for="dayCashierName">Cashier Name (Required)</label>
+                <input type="text" id="dayCashierName" placeholder="Enter cashier's name" required oninput="saveCashierDrafts()">
+              </div>
+            </div>
+            <div class="val-box">
+              <h3>Opening Valuation (Day)</h3>
+              <div class="form-grid-2">
+                <div>
+                  <label for="dayOpenTill">Opening Till Amount</label>
+                  <input type="number" id="dayOpenTill" step="0.01" min="0" value="0" oninput="updateShiftTotals('day')">
+                </div>
+                <div>
+                  <label for="dayOpenCash">Opening Cash Amount</label>
+                  <input type="number" id="dayOpenCash" step="0.01" min="0" value="0" oninput="updateShiftTotals('day')">
+                </div>
+              </div>
+              <div class="val-total-bar">
+                <span>Opening Valuation Total (Till + Cash)</span>
+                <span class="num" id="dayOpenTotal">0.00</span>
+              </div>
+            </div>
+            <div class="val-box">
+              <h3>Closing Valuation (Day)</h3>
+              <div class="form-grid-2">
+                <div>
+                  <label for="dayCloseTill">Closing Till Amount</label>
+                  <input type="number" id="dayCloseTill" step="0.01" min="0" value="0" oninput="updateShiftTotals('day')">
+                </div>
+                <div>
+                  <label for="dayCloseCash">Closing Cash Amount</label>
+                  <input type="number" id="dayCloseCash" step="0.01" min="0" value="0" oninput="updateShiftTotals('day')">
+                </div>
+              </div>
+              <div class="val-total-bar">
+                <span>Closing Valuation Total (Till + Cash)</span>
+                <span class="num" id="dayCloseTotal">0.00</span>
+              </div>
+            </div>
+            <div class="val-box">
+              <h3>Day Shift Expenses</h3>
+              <div class="form-grid-2">
+                <div>
+                  <label for="dayExpItem">Expense Description</label>
+                  <input type="text" id="dayExpItem" placeholder="e.g. Milk, charcoal, packaging">
+                </div>
+                <div>
+                  <label for="dayExpAmount">Expense Amount</label>
+                  <input type="number" id="dayExpAmount" step="0.01" min="0.01" placeholder="e.g. 500">
+                </div>
+              </div>
+              <label>Payment Status:</label>
+              <div class="source-pills">
+                <button type="button" class="source-btn selected" id="dayPaidBtn" onclick="setExpensePaymentStatus('day', false)">Paid</button>
+                <button type="button" class="source-btn" id="dayNotPaidBtn" onclick="setExpensePaymentStatus('day', true)">Not Paid</button>
+              </div>
+              <div id="dayPaidSourceWrap">
+                <label>Money Used From (Required for Paid — Click One):</label>
+                <div class="source-pills" id="daySourcePills">
+                  <button type="button" class="source-btn" onclick="selectExpenseSource('day', 'Lilian', this)">Lilian</button>
+                  <button type="button" class="source-btn" onclick="selectExpenseSource('day', 'Cash', this)">Cash</button>
+                  <button type="button" class="source-btn" onclick="selectExpenseSource('day', 'Till', this)">Till</button>
+                </div>
+              </div>
+              <div class="unpaid-detail-box" id="dayUnpaidBox">
+                <div class="form-grid-2">
+                  <div>
+                    <label for="dayNotPaidBy">Not Paid By Who</label>
+                    <input type="text" id="dayNotPaidBy" placeholder="Who did not pay / responsible person">
+                  </div>
+                  <div>
+                    <label for="dayNotPaidWhy">Why Not Paid</label>
+                    <input type="text" id="dayNotPaidWhy" placeholder="Reason why it was not paid">
+                  </div>
+                </div>
+              </div>
+              <button type="button" class="btn-dark" onclick="addShiftExpense('day')">+ Add Day Expense</button>
+              <div id="dayExpenseList" class="list-stack"></div>
+            </div>
+            <button type="button" class="btn-orange" onclick="sendShiftToMainAdmin('day')">📤 Send Day Shift Report to Main Admin</button>
+          </div>
+        </section>
+
+        <section id="csection-night" class="cashier-panel">
+          <div class="card">
+            <h2 class="section-heading">🌙 Night Shift — Valuations &amp; Expenses</h2>
+            <p class="section-sub">Cashier name is required. Enter Opening &amp; Closing Till and Cash amounts, record expenses, and send to Main Admin.</p>
+            <div class="form-grid-2">
+              <div>
+                <label for="nightDate">Shift Date</label>
+                <input type="date" id="nightDate">
+              </div>
+              <div>
+                <label for="nightCashierName">Cashier Name (Required)</label>
+                <input type="text" id="nightCashierName" placeholder="Enter cashier's name" required oninput="saveCashierDrafts()">
+              </div>
+            </div>
+            <div class="val-box">
+              <h3>Opening Valuation (Night)</h3>
+              <div class="form-grid-2">
+                <div>
+                  <label for="nightOpenTill">Opening Till Amount</label>
+                  <input type="number" id="nightOpenTill" step="0.01" min="0" value="0" oninput="updateShiftTotals('night')">
+                </div>
+                <div>
+                  <label for="nightOpenCash">Opening Cash Amount</label>
+                  <input type="number" id="nightOpenCash" step="0.01" min="0" value="0" oninput="updateShiftTotals('night')">
+                </div>
+              </div>
+              <div class="val-total-bar">
+                <span>Opening Valuation Total (Till + Cash)</span>
+                <span class="num" id="nightOpenTotal">0.00</span>
+              </div>
+            </div>
+            <div class="val-box">
+              <h3>Closing Valuation (Night)</h3>
+              <div class="form-grid-2">
+                <div>
+                  <label for="nightCloseTill">Closing Till Amount</label>
+                  <input type="number" id="nightCloseTill" step="0.01" min="0" value="0" oninput="updateShiftTotals('night')">
+                </div>
+                <div>
+                  <label for="nightCloseCash">Closing Cash Amount</label>
+                  <input type="number" id="nightCloseCash" step="0.01" min="0" value="0" oninput="updateShiftTotals('night')">
+                </div>
+              </div>
+              <div class="val-total-bar">
+                <span>Closing Valuation Total (Till + Cash)</span>
+                <span class="num" id="nightCloseTotal">0.00</span>
+              </div>
+            </div>
+            <div class="val-box">
+              <h3>Night Shift Expenses</h3>
+              <div class="form-grid-2">
+                <div>
+                  <label for="nightExpItem">Expense Description</label>
+                  <input type="text" id="nightExpItem" placeholder="e.g. Gas refill, water, cleaning">
+                </div>
+                <div>
+                  <label for="nightExpAmount">Expense Amount</label>
+                  <input type="number" id="nightExpAmount" step="0.01" min="0.01" placeholder="e.g. 1200">
+                </div>
+              </div>
+              <label>Payment Status:</label>
+              <div class="source-pills">
+                <button type="button" class="source-btn selected" id="nightPaidBtn" onclick="setExpensePaymentStatus('night', false)">Paid</button>
+                <button type="button" class="source-btn" id="nightNotPaidBtn" onclick="setExpensePaymentStatus('night', true)">Not Paid</button>
+              </div>
+              <div id="nightPaidSourceWrap">
+                <label>Money Used From (Required for Paid — Click One):</label>
+                <div class="source-pills" id="nightSourcePills">
+                  <button type="button" class="source-btn" onclick="selectExpenseSource('night', 'Lilian', this)">Lilian</button>
+                  <button type="button" class="source-btn" onclick="selectExpenseSource('night', 'Cash', this)">Cash</button>
+                  <button type="button" class="source-btn" onclick="selectExpenseSource('night', 'Till', this)">Till</button>
+                </div>
+              </div>
+              <div class="unpaid-detail-box" id="nightUnpaidBox">
+                <div class="form-grid-2">
+                  <div>
+                    <label for="nightNotPaidBy">Not Paid By Who</label>
+                    <input type="text" id="nightNotPaidBy" placeholder="Who did not pay / responsible person">
+                  </div>
+                  <div>
+                    <label for="nightNotPaidWhy">Why Not Paid</label>
+                    <input type="text" id="nightNotPaidWhy" placeholder="Reason why it was not paid">
+                  </div>
+                </div>
+              </div>
+              <button type="button" class="btn-dark" onclick="addShiftExpense('night')">+ Add Night Expense</button>
+              <div id="nightExpenseList" class="list-stack"></div>
+            </div>
+            <button type="button" class="btn-orange" onclick="sendShiftToMainAdmin('night')">📤 Send Night Shift Report to Main Admin</button>
+          </div>
+        </section>
+
+        <section id="csection-mistakes" class="cashier-panel">
+          <div class="card">
+            <h2 class="section-heading">⚠️ Mistakes &amp; Accidents (Day &amp; Night)</h2>
+            <p class="section-sub">Record mistakes or accidents for Day or Night shift. Goes strictly to the Main Admin Mistakes tab.</p>
+            <div class="form-grid-2">
+              <div>
+                <label for="incShift">Shift</label>
+                <select id="incShift">
+                  <option value="Day Shift">☀️ Day Shift</option>
+                  <option value="Night Shift">🌙 Night Shift</option>
+                </select>
+              </div>
+              <div>
+                <label for="incDate">Date</label>
+                <input type="date" id="incDate">
+              </div>
+            </div>
+            <div class="form-grid-2">
+              <div>
+                <label for="incPerson">Who Did It (Required)</label>
+                <input type="text" id="incPerson" placeholder="Name of staff / person responsible" required>
+              </div>
+              <div>
+                <label for="incReportedBy">Cashier Reporting (Required)</label>
+                <input type="text" id="incReportedBy" placeholder="Cashier's name" required>
+              </div>
+            </div>
+            <label for="incDesc">Mistake / Accident Description (Required)</label>
+            <input type="text" id="incDesc" placeholder="e.g. Spilled cooking oil / broken glassware / wrong order">
+            <label>Is It Chargeable?</label>
+            <div class="source-pills">
+              <button type="button" class="source-btn selected" id="incChargeYesBtn" onclick="setIncidentChargeable(true)">Chargeable</button>
+              <button type="button" class="source-btn" id="incChargeNoBtn" onclick="setIncidentChargeable(false)">Not Chargeable</button>
+            </div>
+            <div id="incChargeAmountArea">
+              <label>Charge Amount Option:</label>
+              <div class="source-pills">
+                <button type="button" class="source-btn selected" id="incAmountModeBtn" onclick="setIncidentAmountMode('amount')">Enter Amount</button>
+                <button type="button" class="source-btn" id="incLilianModeBtn" onclick="setIncidentAmountMode('lilian')">To Be Decided by Lilian</button>
+              </div>
+              <div id="incAmountInputWrap">
+                <label for="incAmount">Charge Amount</label>
+                <input type="number" id="incAmount" step="0.01" min="0.01" placeholder="e.g. 600">
+              </div>
+            </div>
+            <button type="button" class="btn-orange" onclick="sendMistakeToMainAdmin()">📤 Send Mistake / Accident Report to Main Admin</button>
+          </div>
+        </section>
+      </div>
     </div>
-
-    <section id="csection-orders" class="cashier-panel active">
-      <div class="card">
-        <h2 class="section-heading">🧾 Orders Awaiting Payment (From Kitchen)</h2>
-        <p class="section-sub">Toggle Bluetooth On/Off, scan/select printer, and print receipts immediately.</p>
-
-        <div class="bt-box">
-          <div class="bt-header">
-            <div>
-              <strong>🖨️ Cashier Bluetooth Printer</strong>
-              <span id="cashierBtBadge" class="bt-status">BT OFF</span>
-            </div>
-            <div class="bt-controls">
-              <button type="button" class="bt-btn bt-toggle-on" onclick="setBtPower('cashier', true)">BT On</button>
-              <button type="button" class="bt-btn bt-toggle-off" onclick="setBtPower('cashier', false)">BT Off</button>
-              <button type="button" class="bt-btn bt-scan" onclick="scanBluetoothDevices('cashier')">Scan / Available Devices</button>
-            </div>
-          </div>
-          <label for="cashierBtSelect" style="margin-bottom:4px;">Available Bluetooth Printers</label>
-          <select id="cashierBtSelect" style="margin-bottom:0;" onchange="selectBtDevice('cashier', this.value)">
-            <option value="">-- Turn BT On and Scan for Printer --</option>
-          </select>
-        </div>
-
-        <input type="text" class="search-input" id="searchCashierOrders" placeholder="Search awaiting payment orders..." oninput="renderCashierOrders()">
-        <div id="cashierPendingOrdersList" class="list-stack"></div>
-      </div>
-
-      <div class="card">
-        <h2 class="section-heading">⏳ To Be Paid Later (Credit / Unpaid Orders)</h2>
-        <p class="section-sub">Automatically removed once marked Paid in Cash or Till.</p>
-        <input type="text" class="search-input" id="searchCashierCredit" placeholder="Search to-be-paid orders..." oninput="renderCashierCreditOrders()">
-        <div id="cashierCreditOrdersList" class="list-stack"></div>
-      </div>
-    </section>
-
-    <section id="csection-lacking" class="cashier-panel">
-      <div class="card">
-        <h2 class="section-heading">📉 Items Lacking</h2>
-        <p class="section-sub">Key in items that aren't available and send to Main Admin.</p>
-        <form id="cashierLackingForm">
-          <label for="lackItemName">Item Not Available (Required)</label>
-          <input type="text" id="lackItemName" placeholder="e.g. Cooking oil, beef, sugar" required>
-
-          <label for="lackItemNote">Details / Urgency (Optional)</label>
-          <input type="text" id="lackItemNote" placeholder="e.g. Only 1 litre left / finished">
-
-          <button type="submit" class="btn-orange">📤 Send Lacking Item to Main Admin</button>
-        </form>
-        <input type="text" class="search-input" id="searchCashierLacking" placeholder="Search sent lacking items..." oninput="renderCashierLackingSent()" style="margin-top:14px;">
-        <div id="cashierLackingSentList" class="list-stack"></div>
-      </div>
-    </section>
-
-    <section id="csection-feedback" class="cashier-panel">
-      <div class="stats-grid">
-        <div class="stat-box">
-          <div class="stat-num" id="cStatTotal">0</div>
-          <div class="stat-label">Total</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-num" id="cStatPending" style="color:#e07a1f;">0</div>
-          <div class="stat-label">Pending</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-num" id="cStatActed" style="color:#27ae60;">0</div>
-          <div class="stat-label">Acted Upon</div>
-        </div>
-      </div>
-
-      <div class="filter-row">
-        <div class="filter-bar" style="margin-bottom: 0;">
-          <button type="button" class="tab-btn active" onclick="setFilter('all', this, 'cashier')">All</button>
-          <button type="button" class="tab-btn" onclick="setFilter('Pending', this, 'cashier')">Pending</button>
-          <button type="button" class="tab-btn" onclick="setFilter('Acted Upon', this, 'cashier')">Acted Upon</button>
-        </div>
-        <input type="text" id="cFbSearch" placeholder="Search feedback..." oninput="renderCashierFeedback()" style="width: 220px; margin-bottom: 0; padding: 8px 12px; font-size: 13px;">
-      </div>
-
-      <div id="cashierFbListArea"></div>
-    </section>
-
-    <section id="csection-day" class="cashier-panel">
-      <div class="card">
-        <h2 class="section-heading">☀️ Day Shift — Valuations &amp; Expenses</h2>
-        <p class="section-sub">Cashier name is required. Enter Opening &amp; Closing Till and Cash amounts, record expenses, and send to Main Admin.</p>
-
-        <div class="form-grid-2">
-          <div>
-            <label for="dayDate">Shift Date</label>
-            <input type="date" id="dayDate">
-          </div>
-          <div>
-            <label for="dayCashierName">Cashier Name (Required)</label>
-            <input type="text" id="dayCashierName" placeholder="Enter cashier's name" required oninput="saveCashierDrafts()">
-          </div>
-        </div>
-
-        <div class="val-box">
-          <h3>Opening Valuation (Day)</h3>
-          <div class="form-grid-2">
-            <div>
-              <label for="dayOpenTill">Opening Till Amount</label>
-              <input type="number" id="dayOpenTill" step="0.01" min="0" value="0" oninput="updateShiftTotals('day')">
-            </div>
-            <div>
-              <label for="dayOpenCash">Opening Cash Amount</label>
-              <input type="number" id="dayOpenCash" step="0.01" min="0" value="0" oninput="updateShiftTotals('day')">
-            </div>
-          </div>
-          <div class="val-total-bar">
-            <span>Opening Valuation Total (Till + Cash)</span>
-            <span class="num" id="dayOpenTotal">0.00</span>
-          </div>
-        </div>
-
-        <div class="val-box">
-          <h3>Closing Valuation (Day)</h3>
-          <div class="form-grid-2">
-            <div>
-              <label for="dayCloseTill">Closing Till Amount</label>
-              <input type="number" id="dayCloseTill" step="0.01" min="0" value="0" oninput="updateShiftTotals('day')">
-            </div>
-            <div>
-              <label for="dayCloseCash">Closing Cash Amount</label>
-              <input type="number" id="dayCloseCash" step="0.01" min="0" value="0" oninput="updateShiftTotals('day')">
-            </div>
-          </div>
-          <div class="val-total-bar">
-            <span>Closing Valuation Total (Till + Cash)</span>
-            <span class="num" id="dayCloseTotal">0.00</span>
-          </div>
-        </div>
-
-        <div class="val-box">
-          <h3>Day Shift Expenses</h3>
-          <div class="form-grid-2">
-            <div>
-              <label for="dayExpItem">Expense Description</label>
-              <input type="text" id="dayExpItem" placeholder="e.g. Milk, charcoal, packaging">
-            </div>
-            <div>
-              <label for="dayExpAmount">Expense Amount</label>
-              <input type="number" id="dayExpAmount" step="0.01" min="0.01" placeholder="e.g. 500">
-            </div>
-          </div>
-
-          <label>Payment Status:</label>
-          <div class="source-pills">
-            <button type="button" class="source-btn selected" id="dayPaidBtn" onclick="setExpensePaymentStatus('day', false)">Paid</button>
-            <button type="button" class="source-btn" id="dayNotPaidBtn" onclick="setExpensePaymentStatus('day', true)">Not Paid</button>
-          </div>
-
-          <div id="dayPaidSourceWrap">
-            <label>Money Used From (Required for Paid — Click One):</label>
-            <div class="source-pills" id="daySourcePills">
-              <button type="button" class="source-btn" onclick="selectExpenseSource('day', 'Lilian', this)">Lilian</button>
-              <button type="button" class="source-btn" onclick="selectExpenseSource('day', 'Cash', this)">Cash</button>
-              <button type="button" class="source-btn" onclick="selectExpenseSource('day', 'Till', this)">Till</button>
-            </div>
-          </div>
-
-          <div class="unpaid-detail-box" id="dayUnpaidBox">
-            <div class="form-grid-2">
-              <div>
-                <label for="dayNotPaidBy">Not Paid By Who</label>
-                <input type="text" id="dayNotPaidBy" placeholder="Who did not pay / responsible person">
-              </div>
-              <div>
-                <label for="dayNotPaidWhy">Why Not Paid</label>
-                <input type="text" id="dayNotPaidWhy" placeholder="Reason why it was not paid">
-              </div>
-            </div>
-          </div>
-
-          <button type="button" class="btn-dark" onclick="addShiftExpense('day')">+ Add Day Expense</button>
-          <div id="dayExpenseList" class="list-stack"></div>
-        </div>
-
-        <button type="button" class="btn-orange" onclick="sendShiftToMainAdmin('day')">📤 Send Day Shift Report to Main Admin</button>
-      </div>
-    </section>
-
-    <section id="csection-night" class="cashier-panel">
-      <div class="card">
-        <h2 class="section-heading">🌙 Night Shift — Valuations &amp; Expenses</h2>
-        <p class="section-sub">Cashier name is required. Enter Opening &amp; Closing Till and Cash amounts, record expenses, and send to Main Admin.</p>
-
-        <div class="form-grid-2">
-          <div>
-            <label for="nightDate">Shift Date</label>
-            <input type="date" id="nightDate">
-          </div>
-          <div>
-            <label for="nightCashierName">Cashier Name (Required)</label>
-            <input type="text" id="nightCashierName" placeholder="Enter cashier's name" required oninput="saveCashierDrafts()">
-          </div>
-        </div>
-
-        <div class="val-box">
-          <h3>Opening Valuation (Night)</h3>
-          <div class="form-grid-2">
-            <div>
-              <label for="nightOpenTill">Opening Till Amount</label>
-              <input type="number" id="nightOpenTill" step="0.01" min="0" value="0" oninput="updateShiftTotals('night')">
-            </div>
-            <div>
-              <label for="nightOpenCash">Opening Cash Amount</label>
-              <input type="number" id="nightOpenCash" step="0.01" min="0" value="0" oninput="updateShiftTotals('night')">
-            </div>
-          </div>
-          <div class="val-total-bar">
-            <span>Opening Valuation Total (Till + Cash)</span>
-            <span class="num" id="nightOpenTotal">0.00</span>
-          </div>
-        </div>
-
-        <div class="val-box">
-          <h3>Closing Valuation (Night)</h3>
-          <div class="form-grid-2">
-            <div>
-              <label for="nightCloseTill">Closing Till Amount</label>
-              <input type="number" id="nightCloseTill" step="0.01" min="0" value="0" oninput="updateShiftTotals('night')">
-            </div>
-            <div>
-              <label for="nightCloseCash">Closing Cash Amount</label>
-              <input type="number" id="nightCloseCash" step="0.01" min="0" value="0" oninput="updateShiftTotals('night')">
-            </div>
-          </div>
-          <div class="val-total-bar">
-            <span>Closing Valuation Total (Till + Cash)</span>
-            <span class="num" id="nightCloseTotal">0.00</span>
-          </div>
-        </div>
-
-        <div class="val-box">
-          <h3>Night Shift Expenses</h3>
-          <div class="form-grid-2">
-            <div>
-              <label for="nightExpItem">Expense Description</label>
-              <input type="text" id="nightExpItem" placeholder="e.g. Gas refill, water, cleaning">
-            </div>
-            <div>
-              <label for="nightExpAmount">Expense Amount</label>
-              <input type="number" id="nightExpAmount" step="0.01" min="0.01" placeholder="e.g. 1200">
-            </div>
-          </div>
-
-          <label>Payment Status:</label>
-          <div class="source-pills">
-            <button type="button" class="source-btn selected" id="nightPaidBtn" onclick="setExpensePaymentStatus('night', false)">Paid</button>
-            <button type="button" class="source-btn" id="nightNotPaidBtn" onclick="setExpensePaymentStatus('night', true)">Not Paid</button>
-          </div>
-
-          <div id="nightPaidSourceWrap">
-            <label>Money Used From (Required for Paid — Click One):</label>
-            <div class="source-pills" id="nightSourcePills">
-              <button type="button" class="source-btn" onclick="selectExpenseSource('night', 'Lilian', this)">Lilian</button>
-              <button type="button" class="source-btn" onclick="selectExpenseSource('night', 'Cash', this)">Cash</button>
-              <button type="button" class="source-btn" onclick="selectExpenseSource('night', 'Till', this)">Till</button>
-            </div>
-          </div>
-
-          <div class="unpaid-detail-box" id="nightUnpaidBox">
-            <div class="form-grid-2">
-              <div>
-                <label for="nightNotPaidBy">Not Paid By Who</label>
-                <input type="text" id="nightNotPaidBy" placeholder="Who did not pay / responsible person">
-              </div>
-              <div>
-                <label for="nightNotPaidWhy">Why Not Paid</label>
-                <input type="text" id="nightNotPaidWhy" placeholder="Reason why it was not paid">
-              </div>
-            </div>
-          </div>
-
-          <button type="button" class="btn-dark" onclick="addShiftExpense('night')">+ Add Night Expense</button>
-          <div id="nightExpenseList" class="list-stack"></div>
-        </div>
-
-        <button type="button" class="btn-orange" onclick="sendShiftToMainAdmin('night')">📤 Send Night Shift Report to Main Admin</button>
-      </div>
-    </section>
-
-    <section id="csection-mistakes" class="cashier-panel">
-      <div class="card">
-        <h2 class="section-heading">⚠️ Mistakes &amp; Accidents (Day &amp; Night)</h2>
-        <p class="section-sub">Record mistakes or accidents for Day or Night shift. Goes strictly to the Main Admin Mistakes tab.</p>
-
-        <div class="form-grid-2">
-          <div>
-            <label for="incShift">Shift</label>
-            <select id="incShift">
-              <option value="Day Shift">☀️ Day Shift</option>
-              <option value="Night Shift">🌙 Night Shift</option>
-            </select>
-          </div>
-          <div>
-            <label for="incDate">Date</label>
-            <input type="date" id="incDate">
-          </div>
-        </div>
-
-        <div class="form-grid-2">
-          <div>
-            <label for="incPerson">Who Did It (Required)</label>
-            <input type="text" id="incPerson" placeholder="Name of staff / person responsible" required>
-          </div>
-          <div>
-            <label for="incReportedBy">Cashier Reporting (Required)</label>
-            <input type="text" id="incReportedBy" placeholder="Cashier's name" required>
-          </div>
-        </div>
-
-        <label for="incDesc">Mistake / Accident Description (Required)</label>
-        <input type="text" id="incDesc" placeholder="e.g. Spilled cooking oil / broken glassware / wrong order">
-
-        <label>Is It Chargeable?</label>
-        <div class="source-pills">
-          <button type="button" class="source-btn selected" id="incChargeYesBtn" onclick="setIncidentChargeable(true)">Chargeable</button>
-          <button type="button" class="source-btn" id="incChargeNoBtn" onclick="setIncidentChargeable(false)">Not Chargeable</button>
-        </div>
-
-        <div id="incChargeAmountArea">
-          <label>Charge Amount Option:</label>
-          <div class="source-pills">
-            <button type="button" class="source-btn selected" id="incAmountModeBtn" onclick="setIncidentAmountMode('amount')">Enter Amount</button>
-            <button type="button" class="source-btn" id="incLilianModeBtn" onclick="setIncidentAmountMode('lilian')">To Be Decided by Lilian</button>
-          </div>
-
-          <div id="incAmountInputWrap">
-            <label for="incAmount">Charge Amount</label>
-            <input type="number" id="incAmount" step="0.01" min="0.01" placeholder="e.g. 600">
-          </div>
-        </div>
-
-        <button type="button" class="btn-orange" onclick="sendMistakeToMainAdmin()">📤 Send Mistake / Accident Report to Main Admin</button>
-      </div>
-    </section>
   </div>
 
   <!-- KITCHEN DASHBOARD (Username: alfresco kitchen) -->
   <div class="dash-wrap" id="kitchenBox">
     <div class="welcome-banner kitchen-theme">
-      <div>
-        <h1>Kitchen Station 👨‍🍳</h1>
-        <p>Al-Fresco Deli Dishes — Incoming Orders, Preparation &amp; Printer</p>
+      <div class="banner-left">
+        <button type="button" class="sidebar-toggle-btn" onclick="toggleSidebar('kitchen')">☰ Menu</button>
+        <div>
+          <h1>Kitchen Station 👨‍🍳</h1>
+          <p>Al-Fresco Deli Dishes — Incoming Orders, Preparation &amp; Printer</p>
+        </div>
       </div>
       <div class="dash-actions">
         <button type="button" class="sound-btn" onclick="stopAllAlarms()">🔇 Stop Alert</button>
@@ -1283,55 +1297,63 @@
       </div>
     </div>
 
-    <div class="dash-nav kitchen-nav" role="tablist" aria-label="Kitchen sections">
-      <button type="button" class="nav-tile active" data-ksection="queue" onclick="openKitchenSection('queue', this)">🔥 Active Orders</button>
-      <button type="button" class="nav-tile" data-ksection="notserved" onclick="openKitchenSection('notserved', this)">🚫 Not Served Log</button>
-    </div>
-
-    <section id="ksection-queue" class="kitchen-panel active">
-      <div class="card">
-        <h2 class="section-heading">🔥 Orders Sent for Preparation</h2>
-        <p class="section-sub">Click Served to print immediately via Bluetooth and auto-remove, or Not Served to log reason.</p>
-
-        <div class="bt-box">
-          <div class="bt-header">
-            <div>
-              <strong>🖨️ Kitchen Bluetooth Printer</strong>
-              <span id="kitchenBtBadge" class="bt-status">BT OFF</span>
-            </div>
-            <div class="bt-controls">
-              <button type="button" class="bt-btn bt-toggle-on" onclick="setBtPower('kitchen', true)">BT On</button>
-              <button type="button" class="bt-btn bt-toggle-off" onclick="setBtPower('kitchen', false)">BT Off</button>
-              <button type="button" class="bt-btn bt-scan" onclick="scanBluetoothDevices('kitchen')">Scan / Available Devices</button>
-            </div>
-          </div>
-          <label for="kitchenBtSelect" style="margin-bottom:4px;">Available Bluetooth Printers</label>
-          <select id="kitchenBtSelect" style="margin-bottom:0;" onchange="selectBtDevice('kitchen', this.value)">
-            <option value="">-- Turn BT On and Scan for Printer --</option>
-          </select>
+    <div class="dash-body" id="kitchenBodyLayout">
+      <aside class="side-panel" aria-label="Kitchen side navigation">
+        <div class="side-panel-title">Kitchen Navigation</div>
+        <div class="dash-nav kitchen-nav" role="tablist" aria-label="Kitchen sections">
+          <button type="button" class="nav-tile active" data-ksection="queue" onclick="openKitchenSection('queue', this)">🔥 Active Orders</button>
+          <button type="button" class="nav-tile" data-ksection="notserved" onclick="openKitchenSection('notserved', this)">🚫 Not Served Log</button>
         </div>
+      </aside>
 
-        <input type="text" class="search-input" id="searchKitchenOrders" placeholder="Search incoming kitchen orders..." oninput="renderKitchenOrders()">
-        <div id="kitchenOrdersList" class="list-stack"></div>
-      </div>
-    </section>
+      <div class="dash-main">
+        <section id="ksection-queue" class="kitchen-panel active">
+          <div class="card">
+            <h2 class="section-heading">🔥 Orders Sent for Preparation</h2>
+            <p class="section-sub">Click Served to print immediately via Bluetooth and auto-remove, or Not Served to log reason.</p>
+            <div class="bt-box">
+              <div class="bt-header">
+                <div>
+                  <strong>🖨️ Kitchen Bluetooth Printer</strong>
+                  <span id="kitchenBtBadge" class="bt-status">BT OFF</span>
+                </div>
+                <div class="bt-controls">
+                  <button type="button" class="bt-btn bt-toggle-on" onclick="setBtPower('kitchen', true)">BT On</button>
+                  <button type="button" class="bt-btn bt-toggle-off" onclick="setBtPower('kitchen', false)">BT Off</button>
+                  <button type="button" class="bt-btn bt-scan" onclick="scanBluetoothDevices('kitchen')">Scan / Available Devices</button>
+                </div>
+              </div>
+              <label for="kitchenBtSelect" style="margin-bottom:4px;">Available Bluetooth Printers</label>
+              <select id="kitchenBtSelect" style="margin-bottom:0;" onchange="selectBtDevice('kitchen', this.value)">
+                <option value="">-- Turn BT On and Scan for Printer --</option>
+              </select>
+            </div>
+            <input type="text" class="search-input" id="searchKitchenOrders" placeholder="Search incoming kitchen orders..." oninput="renderKitchenOrders()">
+            <div id="kitchenOrdersList" class="list-stack"></div>
+          </div>
+        </section>
 
-    <section id="ksection-notserved" class="kitchen-panel">
-      <div class="card">
-        <h2 class="section-heading">🚫 Not Served Orders (Permanent Record)</h2>
-        <p class="section-sub">Saved with date, day, and time. Kitchen staff cannot delete entries from this list.</p>
-        <input type="text" class="search-input" id="searchKitchenNotServed" placeholder="Search not-served history..." oninput="renderKitchenNotServed()">
-        <div id="kitchenNotServedList" class="list-stack"></div>
+        <section id="ksection-notserved" class="kitchen-panel">
+          <div class="card">
+            <h2 class="section-heading">🚫 Not Served Orders (Permanent Record)</h2>
+            <p class="section-sub">Saved with date, day, and time. Kitchen staff cannot delete entries from this list.</p>
+            <input type="text" class="search-input" id="searchKitchenNotServed" placeholder="Search not-served history..." oninput="renderKitchenNotServed()">
+            <div id="kitchenNotServedList" class="list-stack"></div>
+          </div>
+        </section>
       </div>
-    </section>
+    </div>
   </div>
 
   <!-- SERVICE TEAM DASHBOARD (Username: alfresco service) -->
   <div class="dash-wrap" id="serviceBox">
     <div class="welcome-banner service-theme">
-      <div>
-        <h1>Service Desk 🍽️</h1>
-        <p>Al-Fresco Deli Dishes — Take Orders &amp; Send to Kitchen</p>
+      <div class="banner-left">
+        <button type="button" class="sidebar-toggle-btn" onclick="toggleSidebar('service')">☰ Menu</button>
+        <div>
+          <h1>Service Desk 🍽️</h1>
+          <p>Al-Fresco Deli Dishes — Take Orders &amp; Send to Kitchen</p>
+        </div>
       </div>
       <div class="dash-actions">
         <a href="index.html" style="color:#93c5fd; font-weight:700; text-decoration:none; font-size:13px;">← Site</a>
@@ -1339,47 +1361,50 @@
       </div>
     </div>
 
-    <div class="dash-nav service-nav" role="tablist" aria-label="Service sections">
-      <button type="button" class="nav-tile active" data-ssection="new-order" onclick="openServiceSection('new-order', this)">📝 New Order</button>
-      <button type="button" class="nav-tile" data-ssection="sent-orders" onclick="openServiceSection('sent-orders', this)">📤 Sent Orders Status</button>
-    </div>
+    <div class="dash-body" id="serviceBodyLayout">
+      <aside class="side-panel" aria-label="Service side navigation">
+        <div class="side-panel-title">Service Navigation</div>
+        <div class="dash-nav service-nav" role="tablist" aria-label="Service sections">
+          <button type="button" class="nav-tile active" data-ssection="new-order" onclick="openServiceSection('new-order', this)">📝 New Order</button>
+          <button type="button" class="nav-tile" data-ssection="sent-orders" onclick="openServiceSection('sent-orders', this)">📤 Sent Orders Status</button>
+        </div>
+      </aside>
 
-    <section id="ssection-new-order" class="service-panel active">
-      <div class="card">
-        <h2 class="section-heading">📝 Record a New Order</h2>
-        <p class="section-sub">Enter table number or takeaway, food ordered, total amount, and who took the service, then send to kitchen.</p>
-
-        <form id="serviceOrderForm">
-          <div class="form-grid-2">
-            <div>
-              <label for="srvTableOrTakeaway">Table Number or Takeaway (Required)</label>
-              <input type="text" id="srvTableOrTakeaway" placeholder="e.g. Table 4 or Takeaway" required>
-            </div>
-            <div>
-              <label for="srvTakenBy">Service Taken By (Required)</label>
-              <input type="text" id="srvTakenBy" placeholder="e.g. Brian / Amina" required>
-            </div>
+      <div class="dash-main">
+        <section id="ssection-new-order" class="service-panel active">
+          <div class="card">
+            <h2 class="section-heading">📝 Record a New Order</h2>
+            <p class="section-sub">Enter table number or takeaway, food ordered, total amount, and who took the service, then send to kitchen.</p>
+            <form id="serviceOrderForm">
+              <div class="form-grid-2">
+                <div>
+                  <label for="srvTableOrTakeaway">Table Number or Takeaway (Required)</label>
+                  <input type="text" id="srvTableOrTakeaway" placeholder="e.g. Table 4 or Takeaway" required>
+                </div>
+                <div>
+                  <label for="srvTakenBy">Service Taken By (Required)</label>
+                  <input type="text" id="srvTakenBy" placeholder="e.g. Brian / Amina" required>
+                </div>
+              </div>
+              <label for="srvFood">Food Ordered (Required)</label>
+              <textarea id="srvFood" rows="3" placeholder="e.g. 2x Beef Pilau, 1x Fresh Mango Juice, 1x Chips Masala" required></textarea>
+              <label for="srvAmount">Amount Total (Required)</label>
+              <input type="number" id="srvAmount" step="0.01" min="0.01" placeholder="e.g. 1850" required>
+              <button type="submit" class="btn-orange">🍽️ Send to Kitchen for Preparation</button>
+            </form>
           </div>
+        </section>
 
-          <label for="srvFood">Food Ordered (Required)</label>
-          <textarea id="srvFood" rows="3" placeholder="e.g. 2x Beef Pilau, 1x Fresh Mango Juice, 1x Chips Masala" required></textarea>
-
-          <label for="srvAmount">Amount Total (Required)</label>
-          <input type="number" id="srvAmount" step="0.01" min="0.01" placeholder="e.g. 1850" required>
-
-          <button type="submit" class="btn-orange">🍽️ Send to Kitchen for Preparation</button>
-        </form>
+        <section id="ssection-sent-orders" class="service-panel">
+          <div class="card">
+            <h2 class="section-heading">📤 Sent Orders Status</h2>
+            <p class="section-sub">Track orders currently in kitchen, served to cashier, or marked not served.</p>
+            <input type="text" class="search-input" id="searchServiceOrders" placeholder="Search sent orders..." oninput="renderServiceOrders()">
+            <div id="serviceOrdersList" class="list-stack"></div>
+          </div>
+        </section>
       </div>
-    </section>
-
-    <section id="ssection-sent-orders" class="service-panel">
-      <div class="card">
-        <h2 class="section-heading">📤 Sent Orders Status</h2>
-        <p class="section-sub">Track orders currently in kitchen, served to cashier, or marked not served.</p>
-        <input type="text" class="search-input" id="searchServiceOrders" placeholder="Search sent orders..." oninput="renderServiceOrders()">
-        <div id="serviceOrdersList" class="list-stack"></div>
-      </div>
-    </section>
+    </div>
   </div>
 
   <script>
@@ -1396,6 +1421,8 @@
     const PROMPT_QUEUE_KEY = "alfresco_deli_prompt_queue";
     const PROMPT_RESPONSES_KEY = "alfresco_deli_prompt_responses";
     const BT_STATE_KEY = "alfresco_deli_bt_state";
+    const ACTIVE_ROLE_KEY = "alfresco_deli_active_role";
+    const SIDEBAR_STATE_KEY = "alfresco_deli_sidebar_collapsed";
 
     const NOT_SERVED_REASONS = [
       "Delayed cooking",
@@ -1448,6 +1475,38 @@
       localStorage.setItem(BT_STATE_KEY, JSON.stringify(btState));
     }
 
+    /* COLLAPSIBLE SIDEBAR */
+    function toggleSidebar(role) {
+      const map = {
+        admin: "adminBodyLayout",
+        cashier: "cashierBodyLayout",
+        kitchen: "kitchenBodyLayout",
+        service: "serviceBodyLayout"
+      };
+      const el = document.getElementById(map[role]);
+      if (!el) return;
+      el.classList.toggle("sidebar-collapsed");
+      const saved = JSON.parse(localStorage.getItem(SIDEBAR_STATE_KEY) || "{}");
+      saved[role] = el.classList.contains("sidebar-collapsed");
+      localStorage.setItem(SIDEBAR_STATE_KEY, JSON.stringify(saved));
+    }
+
+    function restoreSidebarStates() {
+      const saved = JSON.parse(localStorage.getItem(SIDEBAR_STATE_KEY) || "{}");
+      const map = {
+        admin: "adminBodyLayout",
+        cashier: "cashierBodyLayout",
+        kitchen: "kitchenBodyLayout",
+        service: "serviceBodyLayout"
+      };
+      Object.keys(map).forEach(role => {
+        const el = document.getElementById(map[role]);
+        if (el) {
+          el.classList.toggle("sidebar-collapsed", Boolean(saved[role]));
+        }
+      });
+    }
+
     /* DISTINCT ALARM SOUNDS */
     function playDistinctAlert(type) {
       try {
@@ -1455,14 +1514,12 @@
         if (!AudioCtx) return;
         const ctx = new AudioCtx();
         const start = ctx.currentTime;
-
         const patterns = {
           kitchen: { wave: "sawtooth", notes: [660, 880, 660, 990, 660, 880], dur: 0.24, gap: 0.05, gain: 0.34 },
           cashier: { wave: "triangle", notes: [523.25, 783.99, 1046.5, 783.99, 1046.5], dur: 0.28, gap: 0.06, gain: 0.36 },
           prompt:  { wave: "square", notes: [440, 554.37, 659.25, 880, 659.25, 554.37], dur: 0.26, gap: 0.07, gain: 0.28 },
           lacking: { wave: "sawtooth", notes: [987.77, 740, 987.77, 740, 1174.66, 740], dur: 0.25, gap: 0.05, gain: 0.36 }
         };
-
         const p = patterns[type] || patterns.kitchen;
         p.notes.forEach((freq, idx) => {
           const osc = ctx.createOscillator();
@@ -1484,7 +1541,6 @@
     function syncContinuousLackingAlarm() {
       const lacking = JSON.parse(localStorage.getItem(LACKING_KEY) || "[]");
       const hasUnworked = lacking.some(item => item.status !== "Being Worked On");
-
       if (hasUnworked && !alarmLoopTimer) {
         playDistinctAlert("lacking");
         alarmLoopTimer = setInterval(() => {
@@ -1509,16 +1565,13 @@
     }
 
     /* LOGIN & NAVIGATION */
-    document.getElementById("loginForm").addEventListener("submit", function(e) {
-      e.preventDefault();
-      const u = document.getElementById("user").value.trim().toLowerCase();
-      const p = document.getElementById("pass").value.trim();
-
+    function activateRoleDashboard(role) {
       hideAllDashboards();
+      document.getElementById("loginBox").style.display = "none";
       document.getElementById("errMsg").style.display = "none";
+      restoreSidebarStates();
 
-      if (u === "alfrescodeli" && p === "alfrescodeli2026") {
-        document.getElementById("loginBox").style.display = "none";
+      if (role === "admin") {
         document.getElementById("dashBox").style.display = "block";
         if (!document.getElementById("debtAsAt").value) {
           document.getElementById("debtAsAt").value = new Date().toISOString().split("T")[0];
@@ -1526,22 +1579,39 @@
         renderAllMainAdmin();
         openSection("live-flow");
         syncContinuousLackingAlarm();
-      } else if (u === "alfresco cashier" && p === "alfrescodeli") {
-        document.getElementById("loginBox").style.display = "none";
+      } else if (role === "cashier") {
         document.getElementById("cashierBox").style.display = "block";
         initCashierPortal();
         openCashierSection("orders");
         checkPendingCashierPrompt();
-      } else if (u === "alfresco kitchen" && p === "alfrescodeli") {
-        document.getElementById("loginBox").style.display = "none";
+      } else if (role === "kitchen") {
         document.getElementById("kitchenBox").style.display = "block";
         initKitchenPortal();
         openKitchenSection("queue");
-      } else if (u === "alfresco service" && p === "alfrescodeli") {
-        document.getElementById("loginBox").style.display = "none";
+      } else if (role === "service") {
         document.getElementById("serviceBox").style.display = "block";
         renderServiceOrders();
         openServiceSection("new-order");
+      }
+    }
+
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const u = document.getElementById("user").value.trim().toLowerCase();
+      const p = document.getElementById("pass").value.trim();
+
+      if (u === "alfrescodeli" && p === "alfrescodeli2026") {
+        localStorage.setItem(ACTIVE_ROLE_KEY, "admin");
+        activateRoleDashboard("admin");
+      } else if (u === "alfresco cashier" && p === "alfrescodeli") {
+        localStorage.setItem(ACTIVE_ROLE_KEY, "cashier");
+        activateRoleDashboard("cashier");
+      } else if (u === "alfresco kitchen" && p === "alfrescodeli") {
+        localStorage.setItem(ACTIVE_ROLE_KEY, "kitchen");
+        activateRoleDashboard("kitchen");
+      } else if (u === "alfresco service" && p === "alfrescodeli") {
+        localStorage.setItem(ACTIVE_ROLE_KEY, "service");
+        activateRoleDashboard("service");
       } else {
         document.getElementById("errMsg").style.display = "block";
       }
@@ -1554,6 +1624,7 @@
     }
 
     function logoutAdmin() {
+      localStorage.removeItem(ACTIVE_ROLE_KEY);
       stopAllAlarms();
       hideAllDashboards();
       document.getElementById("loginBox").style.display = "block";
@@ -1561,16 +1632,22 @@
       document.getElementById("errMsg").style.display = "none";
     }
 
+    window.addEventListener("DOMContentLoaded", function() {
+      restoreSidebarStates();
+      const savedRole = localStorage.getItem(ACTIVE_ROLE_KEY);
+      if (savedRole) {
+        activateRoleDashboard(savedRole);
+      }
+    });
+
     function openSection(sectionName, btnEl) {
       document.querySelectorAll(".workspace-panel").forEach(panel => panel.classList.remove("active"));
       const targetPanel = document.getElementById("section-" + sectionName);
       if (targetPanel) targetPanel.classList.add("active");
-
       document.querySelectorAll("#dashBox .nav-tile").forEach(tile => {
         tile.classList.toggle("active", tile.getAttribute("data-section") === sectionName);
       });
       if (btnEl) btnEl.classList.add("active");
-
       if (sectionName === "live-flow") { renderAdminLiveFlow(); renderAdminNotServed(); }
       if (sectionName === "cashier-updates") renderCashierUpdates();
       if (sectionName === "feedback") renderFeedback();
@@ -1584,12 +1661,10 @@
       document.querySelectorAll(".cashier-panel").forEach(panel => panel.classList.remove("active"));
       const targetPanel = document.getElementById("csection-" + sectionName);
       if (targetPanel) targetPanel.classList.add("active");
-
       document.querySelectorAll("#cashierBox .nav-tile").forEach(tile => {
         tile.classList.toggle("active", tile.getAttribute("data-csection") === sectionName);
       });
       if (btnEl) btnEl.classList.add("active");
-
       if (sectionName === "orders") { renderCashierOrders(); renderCashierCreditOrders(); }
       if (sectionName === "lacking") renderCashierLackingSent();
       if (sectionName === "feedback") renderCashierFeedback();
@@ -1599,12 +1674,10 @@
       document.querySelectorAll(".kitchen-panel").forEach(panel => panel.classList.remove("active"));
       const targetPanel = document.getElementById("ksection-" + sectionName);
       if (targetPanel) targetPanel.classList.add("active");
-
       document.querySelectorAll("#kitchenBox .nav-tile").forEach(tile => {
         tile.classList.toggle("active", tile.getAttribute("data-ksection") === sectionName);
       });
       if (btnEl) btnEl.classList.add("active");
-
       if (sectionName === "queue") renderKitchenOrders();
       if (sectionName === "notserved") renderKitchenNotServed();
     }
@@ -1613,12 +1686,10 @@
       document.querySelectorAll(".service-panel").forEach(panel => panel.classList.remove("active"));
       const targetPanel = document.getElementById("ssection-" + sectionName);
       if (targetPanel) targetPanel.classList.add("active");
-
       document.querySelectorAll("#serviceBox .nav-tile").forEach(tile => {
         tile.classList.toggle("active", tile.getAttribute("data-ssection") === sectionName);
       });
       if (btnEl) btnEl.classList.add("active");
-
       if (sectionName === "sent-orders") renderServiceOrders();
     }
 
@@ -1667,17 +1738,13 @@
       };
       const cfg = map[category];
       if (!cfg) return;
-
       const list = JSON.parse(localStorage.getItem(cfg.key) || "[]");
       const found = list.find(x => x.id === id);
       if (!found) return;
-
       arch[category].unshift({ ...found, archivedAt: new Date().toLocaleString() });
       saveArchive(arch);
-
       const remaining = list.filter(x => x.id !== id);
       localStorage.setItem(cfg.key, JSON.stringify(remaining));
-
       cfg.render();
       if (category === "feedback") renderCashierFeedback();
       if (category === "lacking") { renderCashierLackingSent(); syncContinuousLackingAlarm(); }
@@ -1687,7 +1754,6 @@
     function renderArchive() {
       const arch = getArchive();
       const q = (document.getElementById("searchArchive")?.value || "").trim().toLowerCase();
-
       const buckets = [
         { id: "archive-mistakes", items: arch.mistakes, label: m => `${m.shift || ""} · ${m.person || ""} (${m.date || ""}) — ${m.text || m.desc || ""}` },
         { id: "archive-cashier-updates", items: arch.cashierUpdates, label: u => `${u.shift || ""} · ${u.date || ""} — ${u.text || ""}` },
@@ -1698,7 +1764,6 @@
         { id: "archive-suppliers", items: arch.suppliers, label: s => `${s.name || ""} — Stock: ${s.stock || ""} ${s.contact || ""}` },
         { id: "archive-debts", items: arch.debts, label: d => `${d.party || ""} · Original: ${formatMoney(d.initialAmount)} · Paid: ${formatMoney(d.paidAmount)}` }
       ];
-
       buckets.forEach(b => {
         const el = document.getElementById(b.id);
         if (!el) return;
@@ -1724,20 +1789,16 @@
       const badge = document.getElementById(role + "BtBadge");
       const select = document.getElementById(role + "BtSelect");
       if (!badge || !select) return;
-
       badge.textContent = state.on ? "BT ON" : "BT OFF";
       badge.classList.toggle("on", state.on);
-
       if (!state.on) {
         select.innerHTML = '<option value="">-- Turn BT On to scan/connect printer --</option>';
         return;
       }
-
       if (!state.devices || state.devices.length === 0) {
         select.innerHTML = '<option value="">-- Click Scan / Available Devices --</option>';
         return;
       }
-
       select.innerHTML = ['<option value="">-- Select Connected / Available Printer --</option>']
         .concat(state.devices.map(d => `<option value="${escapeHtml(d)}" ${state.selected === d ? "selected" : ""}>${escapeHtml(d)}</option>`))
         .join("");
@@ -1757,14 +1818,12 @@
       if (!btState[role].on) {
         btState[role].on = true;
       }
-
       if (!navigator.bluetooth || typeof navigator.bluetooth.requestDevice !== "function") {
         saveBtState();
         renderBtUi(role);
         alert("Web Bluetooth scanning is not supported in this browser/context. Use a Chromium browser over HTTPS/localhost, or pair your printer via your device/OS print service.");
         return;
       }
-
       try {
         const device = await navigator.bluetooth.requestDevice({
           acceptAllDevices: true
@@ -1774,7 +1833,6 @@
           btState[role].devices.unshift(label);
         }
         btState[role].selected = label;
-
         if (device.gatt) {
           const server = await device.gatt.connect();
           const services = await server.getPrimaryServices();
@@ -1787,7 +1845,6 @@
             }
           }
         }
-
         saveBtState();
         renderBtUi(role);
       } catch (err) {
@@ -1807,7 +1864,6 @@
     async function printReceiptImmediate(role, bodyText, isCustomerWelcome) {
       document.getElementById("receiptBodyText").textContent = bodyText;
       document.getElementById("receiptFooterWelcome").style.display = isCustomerWelcome ? "block" : "none";
-
       const char = bleCharacteristicCache[role];
       if (btState[role]?.on && char) {
         try {
@@ -1825,7 +1881,6 @@
           return;
         } catch {}
       }
-
       window.print();
     }
 
@@ -1836,12 +1891,10 @@
       const takenBy = document.getElementById("srvTakenBy").value.trim();
       const food = document.getElementById("srvFood").value.trim();
       const amount = parseFloat(document.getElementById("srvAmount").value);
-
       if (!spot || !takenBy || !food || isNaN(amount) || amount <= 0) {
         alert("Please fill in Table/Takeaway, Service Taken By, Food Ordered, and a valid Total Amount.");
         return;
       }
-
       const order = {
         id: Date.now(),
         spot,
@@ -1854,11 +1907,9 @@
         paymentMethod: "",
         paidAt: ""
       };
-
       const orders = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]");
       orders.unshift(order);
       localStorage.setItem(ORDERS_KEY, JSON.stringify(orders));
-
       this.reset();
       renderServiceOrders();
       renderAdminLiveFlow();
@@ -1872,7 +1923,6 @@
       const container = document.getElementById("serviceOrdersList");
       const q = (document.getElementById("searchServiceOrders")?.value || "").trim().toLowerCase();
       if (!container) return;
-
       const combined = [
         ...orders.map(o => ({
           title: `${o.spot} — ${formatMoney(o.amount)}`,
@@ -1885,12 +1935,10 @@
           badge: "Not Served"
         }))
       ].filter(x => !q || `${x.title} ${x.meta} ${x.badge}`.toLowerCase().includes(q));
-
       if (combined.length === 0) {
         container.innerHTML = '<div class="row-meta" style="text-align:center; padding:14px;">No matching orders found.</div>';
         return;
       }
-
       container.innerHTML = combined.map(item => `
         <div class="row-card">
           <div>
@@ -1916,15 +1964,12 @@
       const orders = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]")
         .filter(o => o.stage === "kitchen")
         .filter(o => !q || `${o.spot} ${o.food} ${o.takenBy} ${o.amount}`.toLowerCase().includes(q));
-
       const container = document.getElementById("kitchenOrdersList");
       if (!container) return;
-
       if (orders.length === 0) {
         container.innerHTML = '<div class="row-meta" style="text-align:center; padding:16px;">No active orders waiting in kitchen right now.</div>';
         return;
       }
-
       container.innerHTML = orders.map(o => {
         const reasonOpts = NOT_SERVED_REASONS.map(r => `<option value="${escapeHtml(r)}">${escapeHtml(r)}</option>`).join("");
         return `
@@ -1954,18 +1999,14 @@
       const allOrders = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]");
       const target = allOrders.find(o => o.id === id);
       if (!target) return;
-
       const receiptText =
 `Table / Order: ${target.spot}
 Food: ${target.food}
 Amount Total: ${formatMoney(target.amount)}`;
-
       target.stage = "awaiting_payment";
       target.statusText = "Served by Kitchen — Awaiting Payment at Cashier";
       target.servedAt = new Date().toLocaleString();
-
       localStorage.setItem(ORDERS_KEY, JSON.stringify(allOrders));
-
       await printReceiptImmediate("kitchen", receiptText, false);
       renderKitchenOrders();
       renderCashierOrders();
@@ -1977,16 +2018,13 @@ Amount Total: ${formatMoney(target.amount)}`;
       const allOrders = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]");
       const target = allOrders.find(o => o.id === id);
       if (!target) return;
-
       const selVal = document.getElementById("reasonSel_" + id)?.value || "Other";
       const customVal = (document.getElementById("customReason_" + id)?.value || "").trim();
       const reason = selVal === "Other" ? (customVal || "Other") : selVal;
-
       const now = new Date();
       const dayName = now.toLocaleDateString(undefined, { weekday: "long" });
       const dateStr = now.toISOString().split("T")[0];
       const timeStr = now.toLocaleTimeString();
-
       const notServedEntry = {
         id: Date.now(),
         spot: target.spot,
@@ -1999,14 +2037,11 @@ Amount Total: ${formatMoney(target.amount)}`;
         time: timeStr,
         loggedAt: `${dateStr} (${dayName}) ${timeStr}`
       };
-
       const notServedList = JSON.parse(localStorage.getItem(NOT_SERVED_KEY) || "[]");
       notServedList.unshift(notServedEntry);
       localStorage.setItem(NOT_SERVED_KEY, JSON.stringify(notServedList));
-
       const updatedOrders = allOrders.filter(o => o.id !== id);
       localStorage.setItem(ORDERS_KEY, JSON.stringify(updatedOrders));
-
       renderKitchenOrders();
       renderKitchenNotServed();
       renderAdminLiveFlow();
@@ -2019,12 +2054,10 @@ Amount Total: ${formatMoney(target.amount)}`;
         .filter(n => !q || `${n.spot} ${n.food} ${n.reason} ${n.loggedAt}`.toLowerCase().includes(q));
       const container = document.getElementById("kitchenNotServedList");
       if (!container) return;
-
       if (list.length === 0) {
         container.innerHTML = '<div class="row-meta" style="text-align:center; padding:14px;">No not-served orders recorded.</div>';
         return;
       }
-
       container.innerHTML = list.map(n => `
         <div class="order-card not-served">
           <div class="row-title">${escapeHtml(n.spot)} — ${formatMoney(n.amount)}</div>
@@ -2041,16 +2074,13 @@ Amount Total: ${formatMoney(target.amount)}`;
       if (!document.getElementById("dayDate").value) document.getElementById("dayDate").value = today;
       if (!document.getElementById("nightDate").value) document.getElementById("nightDate").value = today;
       if (!document.getElementById("incDate").value) document.getElementById("incDate").value = today;
-
       buildPromptStockChecklist();
       renderBtUi("cashier");
       renderCashierOrders();
       renderCashierCreditOrders();
       renderCashierLackingSent();
-
       const awaiting = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]").filter(o => o.stage === "awaiting_payment");
       if (awaiting.length > 0) playDistinctAlert("cashier");
-
       const drafts = JSON.parse(localStorage.getItem(CASHIER_DRAFT_KEY) || "null");
       if (drafts) {
         ["day", "night"].forEach(shift => {
@@ -2064,7 +2094,6 @@ Amount Total: ${formatMoney(target.amount)}`;
           }
         });
       }
-
       updateShiftTotals("day");
       updateShiftTotals("night");
       renderShiftExpenses("day");
@@ -2079,18 +2108,15 @@ Amount Total: ${formatMoney(target.amount)}`;
         .filter(o => !q || `${o.spot} ${o.food} ${o.amount}`.toLowerCase().includes(q));
       const container = document.getElementById("cashierPendingOrdersList");
       if (!container) return;
-
       if (orders.length === 0) {
         container.innerHTML = '<div class="row-meta" style="text-align:center; padding:16px;">No orders awaiting payment right now.</div>';
         return;
       }
-
       container.innerHTML = orders.map(o => `
         <div class="order-card ready-pay">
           <div class="row-title">${escapeHtml(o.spot)} · Amount to Pay: ${formatMoney(o.amount)}</div>
           <div class="row-meta"><strong>Food Eaten:</strong> ${escapeHtml(o.food)}</div>
           <div class="row-meta">Served: ${escapeHtml(o.servedAt || o.sentAt)} · Service By: ${escapeHtml(o.takenBy)}</div>
-
           <div style="margin-top:10px; display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
             <select id="payMethod_${o.id}" style="width:auto; min-width:150px; margin-bottom:0; padding:8px 10px; font-size:13px;">
               <option value="Cash">Paid in Cash</option>
@@ -2098,7 +2124,6 @@ Amount Total: ${formatMoney(target.amount)}`;
             </select>
             <button type="button" class="btn-green" onclick="settleKitchenOrderPaid(${o.id})">✓ Paid &amp; Print Receipt</button>
           </div>
-
           <div class="unpaid-detail-box show" style="margin-top:12px; margin-bottom:0;">
             <div class="row-meta" style="font-weight:700; color:#b02a1e; margin-bottom:8px;">If Order Is To Be Paid Later:</div>
             <div class="form-grid-2">
@@ -2120,17 +2145,14 @@ Amount Total: ${formatMoney(target.amount)}`;
       const allOrders = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]");
       const target = allOrders.find(o => o.id === id);
       if (!target) return;
-
       target.stage = "paid";
       target.statusText = `Paid (${method})`;
       target.paymentMethod = method;
       target.paidAt = new Date().toLocaleString();
       localStorage.setItem(ORDERS_KEY, JSON.stringify(allOrders));
-
       const receiptBody =
 `Food Eaten: ${target.food}
 Amount Paid: ${formatMoney(target.amount)} (${method})`;
-
       await printReceiptImmediate("cashier", receiptBody, true);
       renderCashierOrders();
       renderAdminLiveFlow();
@@ -2143,17 +2165,14 @@ Amount Paid: ${formatMoney(target.amount)} (${method})`;
         alert("Please enter both Who Will Pay and the Contact of the person to pay.");
         return;
       }
-
       const allOrders = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]");
       const target = allOrders.find(o => o.id === id);
       if (!target) return;
-
       target.stage = "to_be_paid";
       target.statusText = `To Be Paid Later · Payer: ${who} (${contact})`;
       target.payerName = who;
       target.payerContact = contact;
       localStorage.setItem(ORDERS_KEY, JSON.stringify(allOrders));
-
       const creditList = JSON.parse(localStorage.getItem(CREDIT_ORDERS_KEY) || "[]");
       creditList.unshift({
         id: target.id,
@@ -2165,7 +2184,6 @@ Amount Paid: ${formatMoney(target.amount)} (${method})`;
         savedAt: new Date().toLocaleString()
       });
       localStorage.setItem(CREDIT_ORDERS_KEY, JSON.stringify(creditList));
-
       renderCashierOrders();
       renderCashierCreditOrders();
       renderAdminLiveFlow();
@@ -2177,12 +2195,10 @@ Amount Paid: ${formatMoney(target.amount)} (${method})`;
         .filter(c => !q || `${c.spot} ${c.food} ${c.payerName} ${c.payerContact}`.toLowerCase().includes(q));
       const container = document.getElementById("cashierCreditOrdersList");
       if (!container) return;
-
       if (list.length === 0) {
         container.innerHTML = '<div class="row-meta" style="text-align:center; padding:14px;">No orders pending payment later.</div>';
         return;
       }
-
       container.innerHTML = list.map(c => `
         <div class="order-card not-served">
           <div class="row-title">${escapeHtml(c.spot)} — ${formatMoney(c.amount)}</div>
@@ -2205,12 +2221,10 @@ Amount Paid: ${formatMoney(target.amount)} (${method})`;
         alert("Select whether paid in Cash or Till.");
         return;
       }
-
       const creditList = JSON.parse(localStorage.getItem(CREDIT_ORDERS_KEY) || "[]");
       const item = creditList.find(c => c.id === id);
       const remainingCredit = creditList.filter(c => c.id !== id);
       localStorage.setItem(CREDIT_ORDERS_KEY, JSON.stringify(remainingCredit));
-
       const allOrders = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]");
       allOrders.forEach(o => {
         if (o.id === id) {
@@ -2221,14 +2235,12 @@ Amount Paid: ${formatMoney(target.amount)} (${method})`;
         }
       });
       localStorage.setItem(ORDERS_KEY, JSON.stringify(allOrders));
-
       if (item) {
         const receiptBody =
 `Food Eaten: ${item.food}
 Amount Paid: ${formatMoney(item.amount)} (${method})`;
         await printReceiptImmediate("cashier", receiptBody, true);
       }
-
       renderCashierCreditOrders();
       renderAdminLiveFlow();
     }
@@ -2251,7 +2263,6 @@ Amount Paid: ${formatMoney(item.amount)} (${method})`;
       if (document.getElementById("cashierBox").style.display !== "block") return;
       const queue = JSON.parse(localStorage.getItem(PROMPT_QUEUE_KEY) || "[]");
       if (queue.length === 0) return;
-
       const nextPrompt = queue[0];
       activePromptId = nextPrompt.id;
       document.getElementById("promptModalMeta").textContent = `${nextPrompt.note} · Sent: ${nextPrompt.sentAt}`;
@@ -2284,18 +2295,15 @@ Amount Paid: ${formatMoney(item.amount)} (${method})`;
       const businessWell = document.getElementById("prBusinessWell").value;
       const stockState = document.getElementById("prStockState").value;
       const otherStock = (document.getElementById("prStockOther").value || "").trim();
-
       const selectedStock = Array.from(document.querySelectorAll("#prStockChecklist input[type='checkbox']:checked"))
         .map(cb => cb.value);
       if (otherStock) selectedStock.push(`Other: ${otherStock}`);
-
       const submittedAt = new Date().toLocaleString();
       const text =
 `[PROMPT UPDATE RESPONSE] — ${submittedAt}
 Cash: ${formatMoney(cash)} | Till: ${formatMoney(till)}
 Business Going On Well: ${businessWell}
 Stock Status: ${stockState}${selectedStock.length > 0 ? `\nMissing Stock: ${selectedStock.join(", ")}` : ""}`;
-
       const responses = JSON.parse(localStorage.getItem(PROMPT_RESPONSES_KEY) || "[]");
       responses.unshift({
         id: Date.now(),
@@ -2303,7 +2311,6 @@ Stock Status: ${stockState}${selectedStock.length > 0 ? `\nMissing Stock: ${sele
         text
       });
       localStorage.setItem(PROMPT_RESPONSES_KEY, JSON.stringify(responses));
-
       const updates = JSON.parse(localStorage.getItem(CASHIER_UPDATES_KEY) || "[]");
       updates.unshift({
         id: Date.now() + 1,
@@ -2314,15 +2321,12 @@ Stock Status: ${stockState}${selectedStock.length > 0 ? `\nMissing Stock: ${sele
         text
       });
       localStorage.setItem(CASHIER_UPDATES_KEY, JSON.stringify(updates));
-
       const queue = JSON.parse(localStorage.getItem(PROMPT_QUEUE_KEY) || "[]").filter(p => p.id !== activePromptId);
       localStorage.setItem(PROMPT_QUEUE_KEY, JSON.stringify(queue));
       activePromptId = null;
-
       this.reset();
       document.getElementById("prMissingStockBox").style.display = "none";
       document.getElementById("cashierPromptModal").classList.remove("open");
-
       renderPromptResponses();
       renderCashierUpdates();
       checkPendingCashierPrompt();
@@ -2334,12 +2338,10 @@ Stock Status: ${stockState}${selectedStock.length > 0 ? `\nMissing Stock: ${sele
         .filter(r => !q || `${r.text} ${r.submittedAt}`.toLowerCase().includes(q));
       const container = document.getElementById("promptResponsesList");
       if (!container) return;
-
       if (list.length === 0) {
         container.innerHTML = '<div class="row-meta" style="text-align:center; padding:12px;">No prompt responses submitted yet.</div>';
         return;
       }
-
       container.innerHTML = list.map(r => `
         <div class="update-text-box">
           <div class="row-meta">Submitted: ${escapeHtml(r.submittedAt)}</div>
@@ -2348,13 +2350,12 @@ Stock Status: ${stockState}${selectedStock.length > 0 ? `\nMissing Stock: ${sele
       `).join("");
     }
 
-    /* ITEMS LACKING (CASHIER -> MAIN ADMIN + CONTINUOUS ALARM UNTIL BEING WORKED ON) */
+    /* ITEMS LACKING */
     document.getElementById("cashierLackingForm").addEventListener("submit", function(e) {
       e.preventDefault();
       const item = document.getElementById("lackItemName").value.trim();
       const note = document.getElementById("lackItemNote").value.trim();
       if (!item) return;
-
       const list = JSON.parse(localStorage.getItem(LACKING_KEY) || "[]");
       list.unshift({
         id: Date.now(),
@@ -2364,7 +2365,6 @@ Stock Status: ${stockState}${selectedStock.length > 0 ? `\nMissing Stock: ${sele
         status: "Pending Attention"
       });
       localStorage.setItem(LACKING_KEY, JSON.stringify(list));
-
       this.reset();
       renderCashierLackingSent();
       renderLackingItems();
@@ -2378,12 +2378,10 @@ Stock Status: ${stockState}${selectedStock.length > 0 ? `\nMissing Stock: ${sele
         .filter(x => !q || `${x.item} ${x.note} ${x.status}`.toLowerCase().includes(q));
       const container = document.getElementById("cashierLackingSentList");
       if (!container) return;
-
       if (list.length === 0) {
         container.innerHTML = '<div class="row-meta" style="text-align:center; padding:12px;">No lacking items reported.</div>';
         return;
       }
-
       container.innerHTML = list.map(x => `
         <div class="row-card">
           <div>
@@ -2401,12 +2399,10 @@ Stock Status: ${stockState}${selectedStock.length > 0 ? `\nMissing Stock: ${sele
         .filter(x => !q || `${x.item} ${x.note} ${x.status}`.toLowerCase().includes(q));
       const container = document.getElementById("adminLackingList");
       if (!container) return;
-
       if (list.length === 0) {
         container.innerHTML = '<div class="row-meta" style="text-align:center; padding:14px;">No lacking items reported.</div>';
         return;
       }
-
       container.innerHTML = list.map(x => {
         const working = x.status === "Being Worked On";
         return `
@@ -2446,12 +2442,10 @@ Stock Status: ${stockState}${selectedStock.length > 0 ? `\nMissing Stock: ${sele
         .filter(o => !q || `${o.spot} ${o.food} ${o.takenBy} ${o.statusText} ${o.amount}`.toLowerCase().includes(q));
       const container = document.getElementById("adminLiveOrdersList");
       if (!container) return;
-
       if (orders.length === 0) {
         container.innerHTML = '<div class="row-meta" style="text-align:center; padding:16px;">No orders recorded by service or kitchen yet.</div>';
         return;
       }
-
       container.innerHTML = orders.map(o => `
         <div class="update-text-box kitchen-box">
           <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:wrap;">
@@ -2473,12 +2467,10 @@ Stock Status: ${stockState}${selectedStock.length > 0 ? `\nMissing Stock: ${sele
         .filter(n => !q || `${n.spot} ${n.food} ${n.reason} ${n.loggedAt}`.toLowerCase().includes(q));
       const container = document.getElementById("adminNotServedList");
       if (!container) return;
-
       if (list.length === 0) {
         container.innerHTML = '<div class="row-meta" style="text-align:center; padding:14px;">No not-served orders logged.</div>';
         return;
       }
-
       container.innerHTML = list.map(n => `
         <div class="update-text-box incident-box">
           <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:wrap;">
@@ -2514,7 +2506,6 @@ Stock Status: ${stockState}${selectedStock.length > 0 ? `\nMissing Stock: ${sele
       const openCash = parseFloat(document.getElementById(shift + "OpenCash").value) || 0;
       const closeTill = parseFloat(document.getElementById(shift + "CloseTill").value) || 0;
       const closeCash = parseFloat(document.getElementById(shift + "CloseCash").value) || 0;
-
       document.getElementById(shift + "OpenTotal").textContent = formatMoney(openTill + openCash);
       document.getElementById(shift + "CloseTotal").textContent = formatMoney(closeTill + closeCash);
       saveCashierDrafts();
@@ -2533,7 +2524,6 @@ Stock Status: ${stockState}${selectedStock.length > 0 ? `\nMissing Stock: ${sele
       const notPaidBtn = document.getElementById(shift + "NotPaidBtn");
       const box = document.getElementById(shift + "UnpaidBox");
       const sourceWrap = document.getElementById(shift + "PaidSourceWrap");
-
       if (isNotPaid) {
         paidBtn.classList.remove("selected");
         notPaidBtn.classList.add("unpaid-selected");
@@ -2556,12 +2546,10 @@ Stock Status: ${stockState}${selectedStock.length > 0 ? `\nMissing Stock: ${sele
       const amount = parseFloat(amtEl.value);
       const source = shiftState[shift].source;
       const isNotPaid = shiftState[shift].notPaid;
-
       const notPaidByEl = document.getElementById(shift + "NotPaidBy");
       const notPaidWhyEl = document.getElementById(shift + "NotPaidWhy");
       const notPaidBy = notPaidByEl.value.trim();
       const notPaidWhy = notPaidWhyEl.value.trim();
-
       if (!desc) { alert("Please enter the expense description."); return; }
       if (isNaN(amount) || amount <= 0) { alert("Please enter a valid expense amount."); return; }
       if (!isNotPaid && !source) { alert("Please click whether the money used was from Lilian, Cash, or Till."); return; }
@@ -2569,7 +2557,6 @@ Stock Status: ${stockState}${selectedStock.length > 0 ? `\nMissing Stock: ${sele
         alert("Because Not Paid is selected, please fill in both 'Not Paid By Who' and 'Why Not Paid'.");
         return;
       }
-
       shiftState[shift].expenses.push({
         id: Date.now() + Math.random(),
         desc,
@@ -2579,7 +2566,6 @@ Stock Status: ${stockState}${selectedStock.length > 0 ? `\nMissing Stock: ${sele
         notPaidBy: isNotPaid ? notPaidBy : "",
         notPaidWhy: isNotPaid ? notPaidWhy : ""
       });
-
       descEl.value = "";
       amtEl.value = "";
       notPaidByEl.value = "";
@@ -2587,7 +2573,6 @@ Stock Status: ${stockState}${selectedStock.length > 0 ? `\nMissing Stock: ${sele
       shiftState[shift].source = "";
       document.getElementById(shift + "SourcePills").querySelectorAll(".source-btn").forEach(b => b.classList.remove("selected"));
       setExpensePaymentStatus(shift, false);
-
       saveCashierDrafts();
       renderShiftExpenses(shift);
     }
@@ -2595,12 +2580,10 @@ Stock Status: ${stockState}${selectedStock.length > 0 ? `\nMissing Stock: ${sele
     function renderShiftExpenses(shift) {
       const container = document.getElementById(shift + "ExpenseList");
       const list = shiftState[shift].expenses;
-
       if (list.length === 0) {
         container.innerHTML = '<div class="row-meta" style="text-align:center; padding:8px;">No expenses recorded for this shift yet.</div>';
         return;
       }
-
       const totalExp = list.reduce((sum, item) => sum + item.amount, 0);
       container.innerHTML = list.map(item => `
         <div class="row-card">
@@ -2630,12 +2613,10 @@ Stock Status: ${stockState}${selectedStock.length > 0 ? `\nMissing Stock: ${sele
       document.getElementById(shift + "ExpAmount").value = "";
       document.getElementById(shift + "NotPaidBy").value = "";
       document.getElementById(shift + "NotPaidWhy").value = "";
-
       shiftState[shift].source = "";
       shiftState[shift].expenses = [];
       document.getElementById(shift + "SourcePills").querySelectorAll(".source-btn").forEach(b => b.classList.remove("selected"));
       setExpensePaymentStatus(shift, false);
-
       updateShiftTotals(shift);
       renderShiftExpenses(shift);
       saveCashierDrafts();
@@ -2648,21 +2629,16 @@ Stock Status: ${stockState}${selectedStock.length > 0 ? `\nMissing Stock: ${sele
         document.getElementById(shift + "CashierName").focus();
         return;
       }
-
       const shiftLabel = shift === "day" ? "DAY SHIFT" : "NIGHT SHIFT";
       const dateVal = document.getElementById(shift + "Date").value || new Date().toISOString().split("T")[0];
-
       const openTill = parseFloat(document.getElementById(shift + "OpenTill").value) || 0;
       const openCash = parseFloat(document.getElementById(shift + "OpenCash").value) || 0;
       const openTotal = openTill + openCash;
-
       const closeTill = parseFloat(document.getElementById(shift + "CloseTill").value) || 0;
       const closeCash = parseFloat(document.getElementById(shift + "CloseCash").value) || 0;
       const closeTotal = closeTill + closeCash;
-
       const expenses = shiftState[shift].expenses;
       const totalExp = expenses.reduce((sum, e) => sum + e.amount, 0);
-
       let expLines = "  None recorded";
       if (expenses.length > 0) {
         expLines = expenses.map((e, i) => {
@@ -2672,20 +2648,15 @@ Stock Status: ${stockState}${selectedStock.length > 0 ? `\nMissing Stock: ${sele
           return `  ${i + 1}. ${e.desc}: ${formatMoney(e.amount)} (${statusPart})`;
         }).join("\n");
       }
-
       const reportText =
 `[${shiftLabel} UPDATE] — Date: ${dateVal}
 Cashier: ${cashierName} | Sent: ${new Date().toLocaleString()}
-
 OPENING VALUATION:
   Till: ${formatMoney(openTill)} | Cash: ${formatMoney(openCash)} | Total: ${formatMoney(openTotal)}
-
 CLOSING VALUATION:
   Till: ${formatMoney(closeTill)} | Cash: ${formatMoney(closeCash)} | Total: ${formatMoney(closeTotal)}
-
 EXPENSES (Total: ${formatMoney(totalExp)}):
 ${expLines}`;
-
       const updates = JSON.parse(localStorage.getItem(CASHIER_UPDATES_KEY) || "[]");
       updates.unshift({
         id: Date.now(),
@@ -2696,7 +2667,6 @@ ${expLines}`;
         text: reportText
       });
       localStorage.setItem(CASHIER_UPDATES_KEY, JSON.stringify(updates));
-
       clearShiftForm(shift);
       alert(`${shiftLabel} report from ${cashierName} has been sent to Main Admin and cleared for a new report.`);
     }
@@ -2707,12 +2677,10 @@ ${expLines}`;
         .filter(u => !q || `${u.shift} ${u.date} ${u.cashierName} ${u.text}`.toLowerCase().includes(q));
       const container = document.getElementById("cashierUpdatesList");
       if (!container) return;
-
       if (updates.length === 0) {
         container.innerHTML = '<div class="row-meta" style="text-align:center; padding:18px;">No updates sent from the Cashier portal yet.</div>';
         return;
       }
-
       container.innerHTML = updates.map(u => `
         <div class="update-text-box">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
@@ -2775,15 +2743,12 @@ ${expLines}`;
       const person = document.getElementById("incPerson").value.trim();
       const reportedBy = document.getElementById("incReportedBy").value.trim();
       const desc = document.getElementById("incDesc").value.trim();
-
       if (!person) { alert("Please enter who did the mistake or accident."); return; }
       if (!reportedBy) { alert("Please enter the cashier's name."); return; }
       if (!desc) { alert("Please describe the mistake or accident."); return; }
-
       let chargeSummary = "Not Chargeable";
       let chargeAmount = null;
       let decideByLilian = false;
-
       if (incidentChargeable) {
         if (incidentAmountMode === "lilian") {
           decideByLilian = true;
@@ -2798,14 +2763,12 @@ ${expLines}`;
           chargeSummary = `Chargeable — Amount: ${formatMoney(chargeAmount)}`;
         }
       }
-
       const sentAt = new Date().toLocaleString();
       const text =
 `[${shift.toUpperCase()} — MISTAKE / ACCIDENT] Date: ${dateVal}
 Who Did It: ${person} | Reported By Cashier: ${reportedBy} | Sent: ${sentAt}
 Details: ${desc}
 Status: ${chargeSummary}`;
-
       const mistakes = JSON.parse(localStorage.getItem(MISTAKES_KEY) || "[]");
       mistakes.unshift({
         id: Date.now(),
@@ -2822,14 +2785,12 @@ Status: ${chargeSummary}`;
         text
       });
       localStorage.setItem(MISTAKES_KEY, JSON.stringify(mistakes));
-
       document.getElementById("incPerson").value = "";
       document.getElementById("incReportedBy").value = "";
       document.getElementById("incDesc").value = "";
       document.getElementById("incAmount").value = "";
       setIncidentChargeable(true);
       setIncidentAmountMode("amount");
-
       alert("Mistake/accident report sent to Main Admin Mistakes tab!");
     }
 
@@ -2846,12 +2807,10 @@ Status: ${chargeSummary}`;
         .filter(m => !q || `${m.shift} ${m.person} ${m.desc} ${m.text}`.toLowerCase().includes(q));
       const container = document.getElementById("adminMistakesList");
       if (!container) return;
-
       if (list.length === 0) {
         container.innerHTML = '<div class="row-meta" style="text-align:center; padding:18px;">No active mistake or accident records.</div>';
         return;
       }
-
       container.innerHTML = list.map(m => `
         <div class="update-text-box incident-box">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
@@ -2879,7 +2838,6 @@ Status: ${chargeSummary}`;
       const stock = document.getElementById("supStock").value.trim();
       const contact = document.getElementById("supContact").value.trim();
       if (!name || !stock) return;
-
       const list = JSON.parse(localStorage.getItem(SUPPLIERS_KEY) || "[]");
       list.unshift({ id: Date.now(), name, stock, contact });
       localStorage.setItem(SUPPLIERS_KEY, JSON.stringify(list));
@@ -2901,15 +2859,12 @@ Status: ${chargeSummary}`;
       const container = document.getElementById("supplierList");
       const datalist = document.getElementById("supplierDatalist");
       if (!container || !datalist) return;
-
       const allSup = JSON.parse(localStorage.getItem(SUPPLIERS_KEY) || "[]");
       datalist.innerHTML = allSup.map(s => `<option value="${escapeHtml(s.name)}"></option>`).join("");
-
       if (list.length === 0) {
         container.innerHTML = '<div class="row-meta" style="text-align:center; padding:10px;">No stock suppliers saved yet.</div>';
         return;
       }
-
       container.innerHTML = list.map(s => `
         <div class="row-card">
           <div>
@@ -2931,7 +2886,6 @@ Status: ${chargeSummary}`;
       const asAt = document.getElementById("debtAsAt").value;
       const note = document.getElementById("debtNote").value.trim();
       if (!party || isNaN(amount) || amount <= 0 || !asAt) return;
-
       const list = JSON.parse(localStorage.getItem(DEBTS_KEY) || "[]");
       list.unshift({
         id: Date.now(),
@@ -2952,17 +2906,14 @@ Status: ${chargeSummary}`;
       const list = JSON.parse(localStorage.getItem(DEBTS_KEY) || "[]");
       const item = list.find(d => d.id === id);
       if (!item) return;
-
       const remaining = Math.max(0, Number((item.initialAmount - item.paidAmount).toFixed(2)));
       const input = prompt(`Remaining balance for ${item.party}: ${formatMoney(remaining)}\nEnter amount paid now:`);
       if (input === null) return;
-
       const paidNow = parseFloat(input);
       if (isNaN(paidNow) || paidNow <= 0) {
         alert("Please enter a valid positive payment amount.");
         return;
       }
-
       item.paidAmount = Number((item.paidAmount + paidNow).toFixed(2));
       item.lastUpdated = new Date().toLocaleDateString();
       localStorage.setItem(DEBTS_KEY, JSON.stringify(list));
@@ -2981,28 +2932,23 @@ Status: ${chargeSummary}`;
       const allList = JSON.parse(localStorage.getItem(DEBTS_KEY) || "[]");
       const container = document.getElementById("debtList");
       if (!container) return;
-
       let totalRemaining = 0;
       let totalPaidAll = 0;
       let activeCount = 0;
-
       allList.forEach(d => {
         const rem = Math.max(0, Number((d.initialAmount - d.paidAmount).toFixed(2)));
         totalRemaining += rem;
         totalPaidAll += Number(d.paidAmount || 0);
         if (rem > 0) activeCount++;
       });
-
       document.getElementById("totalOwedAmount").textContent = formatMoney(totalRemaining);
       document.getElementById("totalOwedBreakdown").innerHTML =
         `Unpaid / Remaining records: <strong>${activeCount}</strong><br>Total paid so far: <strong>${formatMoney(totalPaidAll)}</strong>`;
-
       const list = allList.filter(d => !q || `${d.party} ${d.note || ""} ${d.asAt || ""}`.toLowerCase().includes(q));
       if (list.length === 0) {
         container.innerHTML = '<div class="row-meta" style="text-align:center; padding:10px;">No debt records entered yet.</div>';
         return;
       }
-
       container.innerHTML = list.map(d => {
         const paid = Number(d.paidAmount || 0);
         const rem = Math.max(0, Number((d.initialAmount - paid).toFixed(2)));
@@ -3030,7 +2976,6 @@ Status: ${chargeSummary}`;
     }
 
     let calcResetNext = false;
-
     function calcInput(val) {
       const screen = document.getElementById("calcScreen");
       if (screen.value === "Error") screen.value = "0";
@@ -3104,11 +3049,9 @@ Status: ${chargeSummary}`;
         const matchesQuery = !searchText || hay.includes(searchText);
         return matchesStatus && matchesQuery;
       });
-
       if (filtered.length === 0) {
         return '<div class="card" style="text-align:center; color:#777;">No feedback records in this view.</div>';
       }
-
       return filtered.map(item => {
         const isActed = item.status === "Acted Upon";
         const actorLabel = item.actedBy ? escapeHtml(item.actedBy) : "Cashier";
@@ -3137,29 +3080,24 @@ Status: ${chargeSummary}`;
     function renderFeedback() {
       const list = JSON.parse(localStorage.getItem("alfresco_deli_feedback") || "[]");
       const query = (document.getElementById("fbSearch")?.value || "").trim().toLowerCase();
-
       document.getElementById("statTotal").textContent = list.length;
       document.getElementById("statPending").textContent = list.filter(x => x.status === "Pending").length;
       document.getElementById("statActed").textContent = list.filter(x => x.status === "Acted Upon").length;
-
       document.getElementById("listArea").innerHTML = buildFeedbackCards(list, currentFilter, query, "main");
     }
 
     function renderCashierFeedback() {
       const list = JSON.parse(localStorage.getItem("alfresco_deli_feedback") || "[]");
       const query = (document.getElementById("cFbSearch")?.value || "").trim().toLowerCase();
-
       document.getElementById("cStatTotal").textContent = list.length;
       document.getElementById("cStatPending").textContent = list.filter(x => x.status === "Pending").length;
       document.getElementById("cStatActed").textContent = list.filter(x => x.status === "Acted Upon").length;
-
       document.getElementById("cashierFbListArea").innerHTML = buildFeedbackCards(list, cashierFilter, query, "cashier");
     }
 
     function markActed(id, role) {
       const note = prompt("What action did you take?");
       if (note === null) return;
-
       let actor = "";
       if (role === "cashier") {
         const typedName = (
@@ -3170,7 +3108,6 @@ Status: ${chargeSummary}`;
         );
         actor = typedName ? `Cashier (${typedName})` : "Cashier";
       }
-
       const list = JSON.parse(localStorage.getItem("alfresco_deli_feedback") || "[]");
       for (let i = 0; i < list.length; i++) {
         if (list[i].id === id) {
@@ -3275,155 +3212,102 @@ Status: ${chargeSummary}`;
         renderArchive();
       }
     });
+
     if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("./sw.js").catch(() => {});
-}
-const CLOUD_DB_URL = "https://alfresco-deli-sync-default-rtdb.firebaseio.com";
-const CLOUD_UPDATES_PATH = `${CLOUD_DB_URL}/alfresco_updates.json`;
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
 
-async function pushUpdateToCloud(updateItem) {
-  try {
-    const res = await fetch(CLOUD_UPDATES_PATH, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        ...updateItem,
-        syncedAt: Date.now()
-      })
-    });
-    if (!res.ok) throw new Error(`Cloud write failed: ${res.status}`);
-    return await res.json();
-  } catch (err) {
-    console.warn("Saved locally; cloud push pending:", err);
-    return null;
-  }
-}
+    /* FULL CROSS-DEVICE FIREBASE REALTIME DATABASE SYNC */
+    const CLOUD_DB_URL = "https://alfresco-deli-sync-default-rtdb.firebaseio.com";
+    const SYNCED_KEYS = [
+      ORDERS_KEY,
+      NOT_SERVED_KEY,
+      CREDIT_ORDERS_KEY,
+      CASHIER_UPDATES_KEY,
+      MISTAKES_KEY,
+      LACKING_KEY,
+      PROMPT_QUEUE_KEY,
+      PROMPT_RESPONSES_KEY,
+      SUPPLIERS_KEY,
+      DEBTS_KEY,
+      ARCHIVE_KEY,
+      "alfresco_deli_feedback"
+    ];
 
-async function fetchUpdatesFromCloud() {
-  try {
-    const res = await fetch(CLOUD_UPDATES_PATH, { cache: "no-store" });
-    if (!res.ok) throw new Error(`Cloud read failed: ${res.status}`);
-    const data = await res.json();
-    if (!data) return [];
-    return Object.entries(data).map(([cloudId, item]) => ({
-      cloudId,
-      ...item
-    }));
-  } catch (err) {
-    console.warn("Using local cache; cloud fetch failed:", err);
-    return null;
-  }
-}
+    let isApplyingCloudSync = false;
+
+    const _origSetItem = localStorage.setItem.bind(localStorage);
+    localStorage.setItem = function(key, value) {
+      _origSetItem(key, value);
+      if (!isApplyingCloudSync && SYNCED_KEYS.includes(key)) {
+        fetch(`${CLOUD_DB_URL}/shared_state/${encodeURIComponent(key)}.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            raw: value,
+            updatedAt: Date.now()
+          })
+        }).catch(err => console.warn("Cloud sync push pending:", err));
+      }
+    };
+
+    function refreshAllVisibleViews() {
+      if (typeof renderAdminLiveFlow === "function") renderAdminLiveFlow();
+      if (typeof renderAdminNotServed === "function") renderAdminNotServed();
+      if (typeof renderCashierUpdates === "function") renderCashierUpdates();
+      if (typeof renderAdminMistakes === "function") renderAdminMistakes();
+      if (typeof renderPromptResponses === "function") renderPromptResponses();
+      if (typeof renderLackingItems === "function") renderLackingItems();
+      if (typeof renderSuppliers === "function") renderSuppliers();
+      if (typeof renderDebts === "function") renderDebts();
+      if (typeof renderFeedback === "function") renderFeedback();
+      if (typeof renderArchive === "function") renderArchive();
+      if (typeof renderCashierOrders === "function") renderCashierOrders();
+      if (typeof renderCashierCreditOrders === "function") renderCashierCreditOrders();
+      if (typeof renderCashierLackingSent === "function") renderCashierLackingSent();
+      if (typeof renderCashierFeedback === "function") renderCashierFeedback();
+      if (typeof renderKitchenOrders === "function") renderKitchenOrders();
+      if (typeof renderKitchenNotServed === "function") renderKitchenNotServed();
+      if (typeof renderServiceOrders === "function") renderServiceOrders();
+
+      if (document.getElementById("dashBox")?.style.display === "block" && typeof syncContinuousLackingAlarm === "function") {
+        syncContinuousLackingAlarm();
+      }
+      if (document.getElementById("cashierBox")?.style.display === "block" && typeof checkPendingCashierPrompt === "function") {
+        checkPendingCashierPrompt();
+      }
+    }
+
+    async function pullFullStateFromCloud() {
+      try {
+        const res = await fetch(`${CLOUD_DB_URL}/shared_state.json`, { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data || typeof data !== "object") return;
+
+        let changed = false;
+        isApplyingCloudSync = true;
+
+        SYNCED_KEYS.forEach(key => {
+          const node = data[key];
+          if (node && typeof node.raw === "string" && node.raw !== localStorage.getItem(key)) {
+            _origSetItem(key, node.raw);
+            changed = true;
+          }
+        });
+
+        isApplyingCloudSync = false;
+
+        if (changed) {
+          refreshAllVisibleViews();
+        }
+      } catch (err) {
+        isApplyingCloudSync = false;
+      }
+    }
+
+    pullFullStateFromCloud();
+    setInterval(pullFullStateFromCloud, 2500);
   </script>
-/* CROSS-DEVICE CLOUD SYNC BRIDGE */
-    function mergeCloudRecords(storageKey, cloudRecords) {
-      const localList = JSON.parse(localStorage.getItem(storageKey) || "[]");
-      const byId = new Map();
-
-      localList.forEach((item, idx) => {
-        const key = item.id ?? item.cloudId ?? `${storageKey}_${idx}`;
-        byId.set(String(key), item);
-      });
-
-      cloudRecords.forEach((item, idx) => {
-        const key = item.id ?? item.cloudId ?? `${storageKey}_cloud_${idx}`;
-        const existing = byId.get(String(key)) || {};
-        byId.set(String(key), { ...existing, ...item });
-      });
-
-      const merged = Array.from(byId.values()).sort((a, b) => {
-        const tA = Number(a.syncedAt || a.id || 0);
-        const tB = Number(b.syncedAt || b.id || 0);
-        return tB - tA;
-      });
-
-      localStorage.setItem(storageKey, JSON.stringify(merged));
-      return merged;
-    }
-
-    async function syncAllFromCloud() {
-      const records = await fetchUpdatesFromCloud();
-      if (!Array.isArray(records) || records.length === 0) return;
-
-      const byCategory = {
-        orders: [],
-        notServed: [],
-        cashierUpdates: [],
-        mistakes: [],
-        lacking: [],
-        promptQueue: [],
-        promptResponses: [],
-        suppliers: [],
-        debts: []
-      };
-
-      records.forEach(rec => {
-        if (!rec || !rec._syncCategory) return;
-        if (byCategory[rec._syncCategory]) {
-          byCategory[rec._syncCategory].push(rec);
-        }
-      });
-
-      if (byCategory.orders.length) {
-        mergeCloudRecords(ORDERS_KEY, byCategory.orders);
-        if (typeof renderAdminLiveFlow === "function") renderAdminLiveFlow();
-        if (typeof renderCashierOrders === "function") renderCashierOrders();
-        if (typeof renderKitchenOrders === "function") renderKitchenOrders();
-        if (typeof renderServiceOrders === "function") renderServiceOrders();
-      }
-      if (byCategory.notServed.length) {
-        mergeCloudRecords(NOT_SERVED_KEY, byCategory.notServed);
-        if (typeof renderAdminNotServed === "function") renderAdminNotServed();
-        if (typeof renderKitchenNotServed === "function") renderKitchenNotServed();
-      }
-      if (byCategory.cashierUpdates.length) {
-        mergeCloudRecords(CASHIER_UPDATES_KEY, byCategory.cashierUpdates);
-        if (typeof renderCashierUpdates === "function") renderCashierUpdates();
-      }
-      if (byCategory.mistakes.length) {
-        mergeCloudRecords(MISTAKES_KEY, byCategory.mistakes);
-        if (typeof renderAdminMistakes === "function") renderAdminMistakes();
-      }
-      if (byCategory.lacking.length) {
-        mergeCloudRecords(LACKING_KEY, byCategory.lacking);
-        if (typeof renderLackingItems === "function") renderLackingItems();
-        if (typeof renderCashierLackingSent === "function") renderCashierLackingSent();
-        if (typeof syncContinuousLackingAlarm === "function") syncContinuousLackingAlarm();
-      }
-      if (byCategory.promptQueue.length) {
-        mergeCloudRecords(PROMPT_QUEUE_KEY, byCategory.promptQueue);
-        if (typeof checkPendingCashierPrompt === "function") checkPendingCashierPrompt();
-      }
-      if (byCategory.promptResponses.length) {
-        mergeCloudRecords(PROMPT_RESPONSES_KEY, byCategory.promptResponses);
-        if (typeof renderPromptResponses === "function") renderPromptResponses();
-      }
-      if (byCategory.suppliers.length) {
-        mergeCloudRecords(SUPPLIERS_KEY, byCategory.suppliers);
-        if (typeof renderSuppliers === "function") renderSuppliers();
-      }
-      if (byCategory.debts.length) {
-        mergeCloudRecords(DEBTS_KEY, byCategory.debts);
-        if (typeof renderDebts === "function") renderDebts();
-      }
-    }
-
-    // Wrap sendPromptUpdateToCashier so prompts also push to Firebase
-    if (typeof sendPromptUpdateToCashier === "function") {
-      const originalSendPrompt = sendPromptUpdateToCashier;
-      sendPromptUpdateToCashier = function(...args) {
-        const result = originalSendPrompt.apply(this, args);
-        const queue = JSON.parse(localStorage.getItem(PROMPT_QUEUE_KEY) || "[]");
-        const latest = queue[queue.length - 1];
-        if (latest) {
-          pushUpdateToCloud({ ...latest, _syncCategory: "promptQueue" });
-        }
-        return result;
-      };
-    }
-
-    // Start background cloud sync every 4 seconds
-    syncAllFromCloud();
-    setInterval(syncAllFromCloud, 4000);
 </body>
 </html>
