@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin Portal - Al-Fresco Deli Dishes</title>
+  <title>Staff &amp; Admin Portal - Al-Fresco Deli Dishes</title>
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#e07a1f">
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
@@ -112,8 +112,7 @@
     }
     .footer-note { text-align: center; font-size: 13px; color: #888; margin-top: 20px; }
     .back-link { display: block; text-align: center; margin-top: 14px; color: #e07a1f; text-decoration: none; font-size: 14px; }
-
-    /* DASHBOARD SHELL & COLLAPSIBLE SIDE PANEL */
+    /* DASHBOARD SHELL & LEFT COLLAPSIBLE SIDE PANEL */
     .dash-wrap { max-width: 1180px; margin: 0 auto; display: none; }
     .welcome-banner {
       background: #231f1a;
@@ -176,19 +175,21 @@
       font-weight: 700;
       cursor: pointer;
     }
-
+    /* Pop-up / collapsible left sidebar layout */
     .dash-body {
+      direction: ltr;
       display: grid;
-      grid-template-columns: 245px 1fr;
+      grid-template-columns: 245px minmax(0, 1fr);
       gap: 18px;
       align-items: start;
-      transition: grid-template-columns 0.22s ease;
+      transition: grid-template-columns 0.2s ease, gap 0.2s ease;
     }
     .dash-body.sidebar-collapsed {
-      grid-template-columns: 0px 1fr;
+      grid-template-columns: 0px minmax(0, 1fr);
       gap: 0px;
     }
     .side-panel {
+      order: 1;
       background: #fff;
       border: 1.5px solid #ece4d8;
       border-radius: 20px;
@@ -197,7 +198,7 @@
       position: sticky;
       top: 16px;
       overflow: hidden;
-      transition: opacity 0.2s ease, padding 0.2s ease, border-width 0.2s ease;
+      transition: opacity 0.18s ease, padding 0.18s ease, border-width 0.18s ease;
     }
     .dash-body.sidebar-collapsed .side-panel {
       opacity: 0;
@@ -216,11 +217,7 @@
       margin-bottom: 8px;
       white-space: nowrap;
     }
-    .dash-nav {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
+    .dash-nav { display: flex; flex-direction: column; gap: 6px; }
     .nav-tile {
       width: 100%;
       background: #fdfaf5;
@@ -240,62 +237,90 @@
     .cashier-nav .nav-tile.active { background: #278063; border-color: #278063; }
     .kitchen-nav .nav-tile.active { background: #c9521e; border-color: #c9521e; }
     .service-nav .nav-tile.active { background: #2563eb; border-color: #2563eb; }
-    .dash-main { min-width: 0; }
-
+    .dash-main { order: 2; min-width: 0; }
+    /* ARCHIVE LEFT SUB-SIDEBAR LAYOUT */
+    .archive-layout {
+      direction: ltr;
+      display: grid;
+      grid-template-columns: 215px minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+      margin-top: 10px;
+      transition: grid-template-columns 0.2s ease, gap 0.2s ease;
+    }
+    .archive-layout.archive-sidebar-collapsed {
+      grid-template-columns: 0px minmax(0, 1fr);
+      gap: 0px;
+    }
+    .archive-side-panel {
+      order: 1;
+      background: #fdfaf5;
+      border: 1.5px solid #ece4d8;
+      border-radius: 16px;
+      padding: 12px 10px;
+      overflow: hidden;
+      transition: opacity 0.18s ease, padding 0.18s ease, border-width 0.18s ease;
+    }
+    .archive-layout.archive-sidebar-collapsed .archive-side-panel {
+      opacity: 0;
+      padding: 0;
+      border-width: 0;
+      pointer-events: none;
+    }
+    .archive-nav { display: flex; flex-direction: column; gap: 6px; }
+    .archive-nav-btn {
+      width: 100%;
+      background: #fff;
+      border: 1.5px solid #ece4d8;
+      border-radius: 12px;
+      padding: 9px 11px;
+      text-align: left;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 13px;
+      color: #333;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .archive-nav-btn:hover { border-color: #e07a1f; background: #fff7ee; }
+    .archive-nav-btn.active { background: #334155; color: #fff; border-color: #334155; }
+    .archive-panel { display: none; }
+    .archive-panel.active { display: block; }
     @media (max-width: 820px) {
       .dash-body,
-      .dash-body.sidebar-collapsed {
+      .dash-body.sidebar-collapsed,
+      .archive-layout,
+      .archive-layout.archive-sidebar-collapsed {
         grid-template-columns: 1fr;
         gap: 14px;
       }
-      .side-panel {
+      .side-panel,
+      .archive-side-panel {
         position: static;
         opacity: 1;
         padding: 12px;
         border-width: 1.5px;
         pointer-events: auto;
+        display: block;
       }
-      .dash-body.sidebar-collapsed .side-panel {
+      .dash-body.sidebar-collapsed .side-panel,
+      .archive-layout.archive-sidebar-collapsed .archive-side-panel {
         display: none;
       }
-      .dash-nav {
+      .dash-nav,
+      .archive-nav {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
         gap: 8px;
       }
     }
     @media (max-width: 520px) {
-      .dash-nav { grid-template-columns: 1fr; }
+      .dash-nav,
+      .archive-nav { grid-template-columns: 1fr; }
     }
-
     .section-heading { font-size: 21px; color: #222; margin-bottom: 6px; }
     .section-sub { font-size: 13px; color: #777; margin-bottom: 16px; }
     .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     @media (max-width: 640px) { .form-grid-2 { grid-template-columns: 1fr; } }
-    .stock-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-    @media (max-width: 560px) { .stock-grid { grid-template-columns: 1fr; } }
-    .stock-check-item {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: #fff;
-      border: 1px solid #ece4d8;
-      border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .stock-check-item input[type="checkbox"] {
-      width: auto;
-      margin-bottom: 0;
-      cursor: pointer;
-    }
     .bt-box {
       background: #fdfaf5;
       border: 1.5px solid #e5d8c5;
@@ -446,7 +471,6 @@
       margin-bottom: 14px;
     }
     .update-text-box.incident-box { border-left-color: #c96914; }
-    .update-text-box.kitchen-box { border-left-color: #2563eb; }
     .update-text-pre {
       white-space: pre-wrap;
       font-family: 'Nunito', sans-serif;
@@ -505,9 +529,18 @@
       font-size: 14px;
       margin-top: 4px;
     }
+    .action-taken-box {
+      background: #f2fbf5;
+      border: 1px solid #c9ebd4;
+      color: #185c2d;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 8px;
+    }
     .small-btn { padding: 8px 13px; border: none; border-radius: 10px; font-weight: 700; cursor: pointer; margin-top: 8px; margin-right: 6px; font-size: 13px; }
     .act-btn { background: #27ae60; color: #fff; }
-    .pay-btn { background: #e07a1f; color: #fff; }
     .del-btn { background: #e74c3c; color: #fff; }
     .calc-box { max-width: 340px; margin: 0 auto; }
     .calc-screen {
@@ -552,32 +585,7 @@
     .total-owed-banner .label { font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: #f5a65b; font-weight: 700; }
     .total-owed-banner .amount { font-family: 'Fredoka', sans-serif; font-size: 32px; color: #fff; margin-top: 4px; }
     .total-owed-banner .sub-breakdown { font-size: 13px; color: #d6cfc7; text-align: right; }
-
-    /* Cashier Pop-Up Prompt Modal */
-    .prompt-modal {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.65);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 950;
-      overflow-y: auto;
-    }
-    .prompt-modal.open { display: flex; }
-    .prompt-card {
-      background: #fff;
-      width: 100%;
-      max-width: 540px;
-      max-height: 90vh;
-      overflow-y: auto;
-      border-radius: 22px;
-      padding: 24px 20px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
-    }
-
-    /* Clean Receipt Surface */
+    /* PRINT RECEIPT LAYER */
     #receiptPrintLayer { display: none; }
     .receipt-paper {
       width: 100%;
@@ -597,11 +605,7 @@
       border-bottom: 1px dashed #333;
       padding-bottom: 6px;
     }
-    .receipt-body {
-      font-size: 14px;
-      line-height: 1.65;
-      white-space: pre-wrap;
-    }
+    .receipt-body { font-size: 14px; line-height: 1.65; white-space: pre-wrap; }
     .receipt-welcome {
       text-align: center;
       font-family: 'Fredoka', sans-serif;
@@ -611,64 +615,21 @@
       padding-top: 8px;
       margin-top: 10px;
     }
-
     @media print {
       body > *:not(#receiptPrintLayer) { display: none !important; }
       #receiptPrintLayer { display: block !important; padding: 0; margin: 0; }
     }
-
     .workspace-panel, .cashier-panel, .kitchen-panel, .service-panel { display: none; }
     .workspace-panel.active, .cashier-panel.active, .kitchen-panel.active, .service-panel.active { display: block; }
   </style>
 </head>
 <body>
-
-  <!-- CLEAN RECEIPT LAYER -->
+  <!-- PRINT RECEIPT LAYER -->
   <div id="receiptPrintLayer">
     <div class="receipt-paper">
       <div class="receipt-hotel">AL-FRESCO DELI DISHES</div>
       <div class="receipt-body" id="receiptBodyText"></div>
       <div class="receipt-welcome" id="receiptFooterWelcome" style="display:none;">Welcome back to Al-Fresco Deli Dishes!</div>
-    </div>
-  </div>
-
-  <!-- CASHIER PROMPT POP-UP MODAL -->
-  <div class="prompt-modal" id="cashierPromptModal" role="dialog" aria-modal="true" aria-labelledby="promptModalTitle">
-    <div class="prompt-card">
-      <h2 class="section-heading" id="promptModalTitle">📣 Admin Prompt Update</h2>
-      <p class="section-sub" id="promptModalMeta">Please complete this check from Main Admin.</p>
-      <form id="cashierPromptForm">
-        <div class="form-grid-2">
-          <div>
-            <label for="prCash">Amount in Cash (Required)</label>
-            <input type="number" id="prCash" step="0.01" min="0" required placeholder="e.g. 2500">
-          </div>
-          <div>
-            <label for="prTill">Amount in Till (Required)</label>
-            <input type="number" id="prTill" step="0.01" min="0" required placeholder="e.g. 4200">
-          </div>
-        </div>
-        <label for="prBusinessWell">Is Business Going On Well? (Required)</label>
-        <select id="prBusinessWell" required>
-          <option value="">-- Select --</option>
-          <option value="Yes, business is going on well">Yes, business is going on well</option>
-          <option value="Fair / Moderate">Fair / Moderate</option>
-          <option value="No, slow / challenges">No, slow / challenges</option>
-        </select>
-        <label for="prStockState">Is Stock Available? (Required)</label>
-        <select id="prStockState" required onchange="togglePromptMissingStock()">
-          <option value="">-- Select --</option>
-          <option value="Yes, all stock is available">Yes, all stock is available</option>
-          <option value="No, some stock is missing">No, some stock is missing</option>
-        </select>
-        <div id="prMissingStockBox" style="display:none;">
-          <label>Select Stock That Is Not There:</label>
-          <div class="stock-grid" id="prStockChecklist"></div>
-          <label for="prStockOther">Other Stock Not Available (Optional)</label>
-          <input type="text" id="prStockOther" placeholder="Type any other item not available">
-        </div>
-        <button type="submit" class="btn-orange">Submit Prompt Update to Admin</button>
-      </form>
     </div>
   </div>
 
@@ -679,11 +640,11 @@
       <div class="eyebrow">AL-FRESCO DELI DISHES</div>
       <h1 class="title">Staff <span>Portal</span></h1>
       <p class="sub">Authorized personnel only</p>
-      <form id="loginForm">
+      <form id="loginForm" autocomplete="off">
         <label for="user">Username</label>
-        <input type="text" id="user" placeholder="Enter username" required>
+        <input type="text" id="user" placeholder="Enter username" required autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false">
         <label for="pass">Password</label>
-        <input type="password" id="pass" placeholder="Enter password" required>
+        <input type="password" id="pass" placeholder="Enter password" required autocomplete="new-password">
         <button type="submit" class="btn-orange">Login to Dashboard</button>
         <p id="errMsg" style="color:#c0392b; text-align:center; margin-top:12px; font-weight:700; display:none;">Invalid username or password.</p>
       </form>
@@ -692,7 +653,7 @@
     </div>
   </div>
 
-  <!-- MAIN ADMIN DASHBOARD (Username: alfrescodeli) -->
+  <!-- MAIN ADMIN DASHBOARD -->
   <div class="dash-wrap" id="dashBox">
     <div class="welcome-banner">
       <div class="banner-left">
@@ -703,22 +664,21 @@
         </div>
       </div>
       <div class="dash-actions">
+        <button type="button" class="sound-btn" id="phoneAlertPermBtn" onclick="requestPhoneNotificationPermission()">🔔 Phone Alerts</button>
         <button type="button" class="sound-btn" onclick="stopAllAlarms()">🔇 Stop Alarm</button>
         <button type="button" class="export-btn" onclick="downloadLog()">Download Feedback Log</button>
         <a href="index.html" style="color:#f5a65b; font-weight:700; text-decoration:none; font-size:13px;">← Site</a>
         <button type="button" class="logout-btn" onclick="logoutAdmin()">Logout</button>
       </div>
     </div>
-
-    <div class="dash-body" id="adminBodyLayout">
-      <aside class="side-panel" aria-label="Main admin side navigation">
+    <div class="dash-body sidebar-collapsed" id="adminBodyLayout">
+      <aside class="side-panel" aria-label="Main admin left navigation">
         <div class="side-panel-title">Admin Navigation</div>
         <div class="dash-nav" role="tablist" aria-label="Main admin sections">
           <button type="button" class="nav-tile active" data-section="live-flow" onclick="openSection('live-flow', this)">🍽️ Orders &amp; Kitchen</button>
           <button type="button" class="nav-tile" data-section="feedback" onclick="openSection('feedback', this)">💬 Feedback</button>
           <button type="button" class="nav-tile" data-section="cashier-updates" onclick="openSection('cashier-updates', this)">📋 Cashier Updates</button>
           <button type="button" class="nav-tile" data-section="mistakes" onclick="openSection('mistakes', this)">⚠️ Mistakes</button>
-          <button type="button" class="nav-tile" data-section="prompt-update" onclick="openSection('prompt-update', this)">📣 Prompt Update</button>
           <button type="button" class="nav-tile" data-section="lacking-items" onclick="openSection('lacking-items', this)">📉 Items Lacking</button>
           <button type="button" class="nav-tile" data-section="suppliers" onclick="openSection('suppliers', this)">🚚 Suppliers</button>
           <button type="button" class="nav-tile" data-section="debts" onclick="openSection('debts', this)">💳 Debts</button>
@@ -726,19 +686,18 @@
           <button type="button" class="nav-tile" data-section="archive" onclick="openSection('archive', this)">📦 Archive</button>
         </div>
       </aside>
-
       <div class="dash-main">
         <section id="section-live-flow" class="workspace-panel active">
           <div class="card">
             <h2 class="section-heading">🍽️ Service, Kitchen &amp; Cashier Live Activity</h2>
             <p class="section-sub">All orders, kitchen actions, and cashier payments appear here.</p>
-            <input type="text" class="search-input" id="searchLiveOrders" placeholder="Search orders by table, food, staff, or status..." oninput="renderAdminLiveFlow()">
+            <input type="text" class="search-input" id="searchLiveOrders" placeholder="Search orders by table, food, staff, or status..." oninput="renderAdminLiveFlow()" autocomplete="off" autocorrect="off" spellcheck="false">
             <div id="adminLiveOrdersList" class="list-stack"></div>
           </div>
           <div class="card">
             <h2 class="section-heading">🚫 Kitchen Not-Served Log</h2>
             <p class="section-sub">Orders marked Not Served by kitchen staff with date, day, and time.</p>
-            <input type="text" class="search-input" id="searchAdminNotServed" placeholder="Search not-served orders..." oninput="renderAdminNotServed()">
+            <input type="text" class="search-input" id="searchAdminNotServed" placeholder="Search not-served orders..." oninput="renderAdminNotServed()" autocomplete="off" autocorrect="off" spellcheck="false">
             <div id="adminNotServedList" class="list-stack"></div>
           </div>
         </section>
@@ -764,7 +723,7 @@
               <button type="button" class="tab-btn" onclick="setFilter('Pending', this, 'main')">Pending</button>
               <button type="button" class="tab-btn" onclick="setFilter('Acted Upon', this, 'main')">Acted Upon</button>
             </div>
-            <input type="text" id="fbSearch" placeholder="Search guest, spot, or note..." oninput="renderFeedback()" style="width: 220px; margin-bottom: 0; padding: 8px 12px; font-size: 13px;">
+            <input type="text" id="fbSearch" placeholder="Search guest, spot, or note..." oninput="renderFeedback()" autocomplete="off" autocorrect="off" spellcheck="false" style="width: 220px; margin-bottom: 0; padding: 8px 12px; font-size: 13px;">
           </div>
           <div id="listArea"></div>
         </section>
@@ -774,11 +733,11 @@
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
               <div>
                 <h2 class="section-heading">📋 Cashier Updates</h2>
-                <p class="section-sub" style="margin-bottom:0;">Day &amp; Night shift valuations, expenses, and cashier prompt responses.</p>
+                <p class="section-sub" style="margin-bottom:0;">Day &amp; Night shift valuations and expenses.</p>
               </div>
               <button type="button" class="export-btn" onclick="downloadCashierUpdates()">Download Updates (.txt)</button>
             </div>
-            <input type="text" class="search-input" id="searchCashierUpdates" placeholder="Search cashier updates..." oninput="renderCashierUpdates()">
+            <input type="text" class="search-input" id="searchCashierUpdates" placeholder="Search cashier updates..." oninput="renderCashierUpdates()" autocomplete="off" autocorrect="off" spellcheck="false">
             <div id="cashierUpdatesList" style="margin-top:10px;"></div>
           </div>
         </section>
@@ -787,29 +746,16 @@
           <div class="card">
             <h2 class="section-heading">⚠️ Mistakes &amp; Accidents Reports</h2>
             <p class="section-sub">Mistakes &amp; accidents sent by cashiers (routed exclusively here).</p>
-            <input type="text" class="search-input" id="searchAdminMistakes" placeholder="Search mistakes or accidents..." oninput="renderAdminMistakes()">
+            <input type="text" class="search-input" id="searchAdminMistakes" placeholder="Search mistakes or accidents..." oninput="renderAdminMistakes()" autocomplete="off" autocorrect="off" spellcheck="false">
             <div id="adminMistakesList" style="margin-top:10px;"></div>
-          </div>
-        </section>
-
-        <section id="section-prompt-update" class="workspace-panel">
-          <div class="card">
-            <h2 class="section-heading">📣 Prompt Update</h2>
-            <p class="section-sub">Send a prompt check to the Cashier desk at any time. It triggers a distinct long alert and pops up on Cashier's screen.</p>
-            <label for="adminPromptNote">Prompt Note / Check Question (Optional)</label>
-            <input type="text" id="adminPromptNote" placeholder="e.g. Mid-day cash, till, and stock check">
-            <button type="button" class="btn-orange" onclick="sendPromptUpdateToCashier()">📣 Send Prompt Update to Cashier</button>
-            <h3 style="margin-top:22px; margin-bottom:8px;">Submitted Cashier Prompt Responses</h3>
-            <input type="text" class="search-input" id="searchPromptResponses" placeholder="Search prompt responses..." oninput="renderPromptResponses()">
-            <div id="promptResponsesList" class="list-stack"></div>
           </div>
         </section>
 
         <section id="section-lacking-items" class="workspace-panel">
           <div class="card">
             <h2 class="section-heading">📉 Items Lacking</h2>
-            <p class="section-sub">A loud, long alarm rings continuously until you click <strong>Being Worked On</strong> for an item.</p>
-            <input type="text" class="search-input" id="searchLackingItems" placeholder="Search lacking items..." oninput="renderLackingItems()">
+            <p class="section-sub">Mark an item as <strong>Being Worked On</strong> once you start restocking or resolving it.</p>
+            <input type="text" class="search-input" id="searchLackingItems" placeholder="Search lacking items..." oninput="renderLackingItems()" autocomplete="off" autocorrect="off" spellcheck="false">
             <div id="adminLackingList" class="list-stack"></div>
           </div>
         </section>
@@ -817,23 +763,23 @@
         <section id="section-suppliers" class="workspace-panel">
           <div class="card">
             <h2 class="section-heading">🚚 Stock Suppliers</h2>
-            <p class="section-sub">Add suppliers when onboarding stock and remove or archive suppliers as needed.</p>
-            <form id="supplierForm">
+            <p class="section-sub">Add suppliers when onboarding stock and archive suppliers as needed.</p>
+            <form id="supplierForm" autocomplete="off">
               <div class="form-grid-2">
                 <div>
                   <label for="supName">Supplier Name</label>
-                  <input type="text" id="supName" placeholder="e.g. Lakeview Fresh Produce" required>
+                  <input type="text" id="supName" placeholder="e.g. Lakeview Fresh Produce" required autocomplete="off" autocorrect="off" spellcheck="false">
                 </div>
                 <div>
                   <label for="supStock">Stock Supplied</label>
-                  <input type="text" id="supStock" placeholder="e.g. Poultry, veggies, oils" required>
+                  <input type="text" id="supStock" placeholder="e.g. Poultry, veggies, oils" required autocomplete="off" autocorrect="off" spellcheck="false">
                 </div>
               </div>
               <label for="supContact">Phone / Notes (optional)</label>
-              <input type="text" id="supContact" placeholder="e.g. 0712... or delivery days">
+              <input type="text" id="supContact" placeholder="e.g. 0712... or delivery days" autocomplete="off" autocorrect="off" spellcheck="false">
               <button type="submit" class="btn-orange">+ Add Supplier</button>
             </form>
-            <input type="text" class="search-input" id="searchSuppliers" placeholder="Search suppliers..." oninput="renderSuppliers()" style="margin-top:14px;">
+            <input type="text" class="search-input" id="searchSuppliers" placeholder="Search suppliers..." oninput="renderSuppliers()" autocomplete="off" autocorrect="off" spellcheck="false" style="margin-top:14px;">
             <div id="supplierList" class="list-stack"></div>
           </div>
         </section>
@@ -842,31 +788,31 @@
           <div class="card">
             <h2 class="section-heading">💳 Debts &amp; Supplier Payments</h2>
             <p class="section-sub">Record debts, log payments, and track remaining balances.</p>
-            <form id="debtForm">
+            <form id="debtForm" autocomplete="off">
               <div class="form-grid-2">
                 <div>
                   <label for="debtParty">Owed By / Supplier Name</label>
-                  <input type="text" id="debtParty" list="supplierDatalist" placeholder="Who owes or supplier name" required>
+                  <input type="text" id="debtParty" list="supplierDatalist" placeholder="Who owes or supplier name" required autocomplete="off" autocorrect="off" spellcheck="false">
                   <datalist id="supplierDatalist"></datalist>
                 </div>
                 <div>
                   <label for="debtAmount">Total Debt Amount</label>
-                  <input type="number" id="debtAmount" step="0.01" min="0.01" placeholder="e.g. 15000" required>
+                  <input type="number" id="debtAmount" step="0.01" min="0.01" placeholder="e.g. 15000" required autocomplete="off">
                 </div>
               </div>
               <div class="form-grid-2">
                 <div>
                   <label for="debtAsAt">As At When (Date)</label>
-                  <input type="date" id="debtAsAt" required>
+                  <input type="date" id="debtAsAt" required autocomplete="off">
                 </div>
                 <div>
                   <label for="debtNote">Reason / Stock Note (optional)</label>
-                  <input type="text" id="debtNote" placeholder="e.g. Weekly ingredients invoice">
+                  <input type="text" id="debtNote" placeholder="e.g. Weekly ingredients invoice" autocomplete="off" autocorrect="off" spellcheck="false">
                 </div>
               </div>
               <button type="submit" class="btn-orange">+ Record Debt</button>
             </form>
-            <input type="text" class="search-input" id="searchDebts" placeholder="Search debts..." oninput="renderDebts()" style="margin-top:14px;">
+            <input type="text" class="search-input" id="searchDebts" placeholder="Search debts..." oninput="renderDebts()" autocomplete="off" autocorrect="off" spellcheck="false" style="margin-top:14px;">
             <div id="debtList" class="list-stack"></div>
           </div>
           <div class="total-owed-banner" id="totalOwedBox">
@@ -885,7 +831,7 @@
             <h2 class="section-heading">🧮 Manager Calculator</h2>
             <p class="section-sub">Calculate stock totals, payment splits, or balances anytime.</p>
             <div class="calc-box">
-              <input type="text" id="calcScreen" class="calc-screen" value="0" readonly>
+              <input type="text" id="calcScreen" class="calc-screen" value="0" readonly autocomplete="off">
               <div class="calc-keys">
                 <button type="button" class="calc-key clr" onclick="calcClear()">C</button>
                 <button type="button" class="calc-key op" onclick="calcInput('(')">(</button>
@@ -914,32 +860,70 @@
 
         <section id="section-archive" class="workspace-panel">
           <div class="card">
-            <h2 class="section-heading">📦 Archive</h2>
-            <p class="section-sub">Archived items organized by category.</p>
-            <input type="text" class="search-input" id="searchArchive" placeholder="Search archived items across categories..." oninput="renderArchive()">
-            <h3 style="margin-top:14px;">⚠️ Mistakes &amp; Accidents Archive</h3>
-            <div id="archive-mistakes" class="list-stack"></div>
-            <h3 style="margin-top:18px;">📋 Cashier Updates Archive</h3>
-            <div id="archive-cashier-updates" class="list-stack"></div>
-            <h3 style="margin-top:18px;">🍽️ Orders &amp; Kitchen Archive</h3>
-            <div id="archive-orders" class="list-stack"></div>
-            <h3 style="margin-top:18px;">🚫 Not Served Archive</h3>
-            <div id="archive-not-served" class="list-stack"></div>
-            <h3 style="margin-top:18px;">💬 Feedback Archive</h3>
-            <div id="archive-feedback" class="list-stack"></div>
-            <h3 style="margin-top:18px;">📉 Items Lacking Archive</h3>
-            <div id="archive-lacking" class="list-stack"></div>
-            <h3 style="margin-top:18px;">🚚 Suppliers Archive</h3>
-            <div id="archive-suppliers" class="list-stack"></div>
-            <h3 style="margin-top:18px;">💳 Debts Archive</h3>
-            <div id="archive-debts" class="list-stack"></div>
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:6px;">
+              <div>
+                <h2 class="section-heading" style="margin-bottom:2px;">📦 Archive</h2>
+                <p class="section-sub" style="margin-bottom:0;">Archived items organized by category with a collapsible sidebar.</p>
+              </div>
+              <button type="button" class="btn-archive" onclick="toggleArchiveSidebar()">☰ Archive Menu</button>
+            </div>
+            <input type="text" class="search-input" id="searchArchive" placeholder="Search archived items in active category..." oninput="renderArchive()" autocomplete="off" autocorrect="off" spellcheck="false" style="margin-top:10px;">
+            <div class="archive-layout archive-sidebar-collapsed" id="archiveBodyLayout">
+              <aside class="archive-side-panel" aria-label="Archive left categories navigation">
+                <div class="side-panel-title">Archive Sections</div>
+                <div class="archive-nav" role="tablist" aria-label="Archive categories">
+                  <button type="button" class="archive-nav-btn active" data-asec="mistakes" onclick="openArchiveCategory('mistakes', this, true)">⚠️ Mistakes</button>
+                  <button type="button" class="archive-nav-btn" data-asec="cashier-updates" onclick="openArchiveCategory('cashier-updates', this, true)">📋 Cashier Updates</button>
+                  <button type="button" class="archive-nav-btn" data-asec="orders" onclick="openArchiveCategory('orders', this, true)">🍽️ Orders</button>
+                  <button type="button" class="archive-nav-btn" data-asec="not-served" onclick="openArchiveCategory('not-served', this, true)">🚫 Not Served</button>
+                  <button type="button" class="archive-nav-btn" data-asec="feedback" onclick="openArchiveCategory('feedback', this, true)">💬 Feedback</button>
+                  <button type="button" class="archive-nav-btn" data-asec="lacking" onclick="openArchiveCategory('lacking', this, true)">📉 Items Lacking</button>
+                  <button type="button" class="archive-nav-btn" data-asec="suppliers" onclick="openArchiveCategory('suppliers', this, true)">🚚 Suppliers</button>
+                  <button type="button" class="archive-nav-btn" data-asec="debts" onclick="openArchiveCategory('debts', this, true)">💳 Debts</button>
+                </div>
+              </aside>
+              <div class="dash-main">
+                <div id="asec-mistakes" class="archive-panel active">
+                  <h3>⚠️ Mistakes &amp; Accidents Archive</h3>
+                  <div id="archive-mistakes" class="list-stack"></div>
+                </div>
+                <div id="asec-cashier-updates" class="archive-panel">
+                  <h3>📋 Cashier Updates Archive</h3>
+                  <div id="archive-cashier-updates" class="list-stack"></div>
+                </div>
+                <div id="asec-orders" class="archive-panel">
+                  <h3>🍽️ Orders &amp; Kitchen Archive</h3>
+                  <div id="archive-orders" class="list-stack"></div>
+                </div>
+                <div id="asec-not-served" class="archive-panel">
+                  <h3>🚫 Not Served Archive</h3>
+                  <div id="archive-not-served" class="list-stack"></div>
+                </div>
+                <div id="asec-feedback" class="archive-panel">
+                  <h3>💬 Feedback Archive</h3>
+                  <div id="archive-feedback" class="list-stack"></div>
+                </div>
+                <div id="asec-lacking" class="archive-panel">
+                  <h3>📉 Items Lacking Archive</h3>
+                  <div id="archive-lacking" class="list-stack"></div>
+                </div>
+                <div id="asec-suppliers" class="archive-panel">
+                  <h3>🚚 Suppliers Archive</h3>
+                  <div id="archive-suppliers" class="list-stack"></div>
+                </div>
+                <div id="asec-debts" class="archive-panel">
+                  <h3>💳 Debts Archive</h3>
+                  <div id="archive-debts" class="list-stack"></div>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
       </div>
     </div>
   </div>
 
-  <!-- CASHIER ADMIN DASHBOARD (Username: alfresco cashier) -->
+  <!-- CASHIER DASHBOARD -->
   <div class="dash-wrap" id="cashierBox">
     <div class="welcome-banner cashier-theme">
       <div class="banner-left">
@@ -955,9 +939,8 @@
         <button type="button" class="logout-btn" onclick="logoutAdmin()">Logout</button>
       </div>
     </div>
-
-    <div class="dash-body" id="cashierBodyLayout">
-      <aside class="side-panel" aria-label="Cashier side navigation">
+    <div class="dash-body sidebar-collapsed" id="cashierBodyLayout">
+      <aside class="side-panel" aria-label="Cashier left navigation">
         <div class="side-panel-title">Cashier Navigation</div>
         <div class="dash-nav cashier-nav" role="tablist" aria-label="Cashier dashboard sections">
           <button type="button" class="nav-tile active" data-csection="orders" onclick="openCashierSection('orders', this)">🧾 Kitchen Orders</button>
@@ -968,7 +951,6 @@
           <button type="button" class="nav-tile" data-csection="mistakes" onclick="openCashierSection('mistakes', this)">⚠️ Mistakes</button>
         </div>
       </aside>
-
       <div class="dash-main">
         <section id="csection-orders" class="cashier-panel active">
           <div class="card">
@@ -987,17 +969,17 @@
                 </div>
               </div>
               <label for="cashierBtSelect" style="margin-bottom:4px;">Available Bluetooth Printers</label>
-              <select id="cashierBtSelect" style="margin-bottom:0;" onchange="selectBtDevice('cashier', this.value)">
+              <select id="cashierBtSelect" style="margin-bottom:0;" autocomplete="off" onchange="selectBtDevice('cashier', this.value)">
                 <option value="">-- Turn BT On and Scan for Printer --</option>
               </select>
             </div>
-            <input type="text" class="search-input" id="searchCashierOrders" placeholder="Search awaiting payment orders..." oninput="renderCashierOrders()">
+            <input type="text" class="search-input" id="searchCashierOrders" placeholder="Search awaiting payment orders..." oninput="renderCashierOrders()" autocomplete="off" autocorrect="off" spellcheck="false">
             <div id="cashierPendingOrdersList" class="list-stack"></div>
           </div>
           <div class="card">
             <h2 class="section-heading">⏳ To Be Paid Later (Credit / Unpaid Orders)</h2>
             <p class="section-sub">Automatically removed once marked Paid in Cash or Till.</p>
-            <input type="text" class="search-input" id="searchCashierCredit" placeholder="Search to-be-paid orders..." oninput="renderCashierCreditOrders()">
+            <input type="text" class="search-input" id="searchCashierCredit" placeholder="Search to-be-paid orders..." oninput="renderCashierCreditOrders()" autocomplete="off" autocorrect="off" spellcheck="false">
             <div id="cashierCreditOrdersList" class="list-stack"></div>
           </div>
         </section>
@@ -1006,14 +988,14 @@
           <div class="card">
             <h2 class="section-heading">📉 Items Lacking</h2>
             <p class="section-sub">Key in items that aren't available and send to Main Admin.</p>
-            <form id="cashierLackingForm">
+            <form id="cashierLackingForm" autocomplete="off">
               <label for="lackItemName">Item Not Available (Required)</label>
-              <input type="text" id="lackItemName" placeholder="e.g. Cooking oil, beef, sugar" required>
+              <input type="text" id="lackItemName" placeholder="e.g. Cooking oil, beef, sugar" required autocomplete="off" autocorrect="off" spellcheck="false">
               <label for="lackItemNote">Details / Urgency (Optional)</label>
-              <input type="text" id="lackItemNote" placeholder="e.g. Only 1 litre left / finished">
+              <input type="text" id="lackItemNote" placeholder="e.g. Only 1 litre left / finished" autocomplete="off" autocorrect="off" spellcheck="false">
               <button type="submit" class="btn-orange">📤 Send Lacking Item to Main Admin</button>
             </form>
-            <input type="text" class="search-input" id="searchCashierLacking" placeholder="Search sent lacking items..." oninput="renderCashierLackingSent()" style="margin-top:14px;">
+            <input type="text" class="search-input" id="searchCashierLacking" placeholder="Search sent lacking items..." oninput="renderCashierLackingSent()" autocomplete="off" autocorrect="off" spellcheck="false" style="margin-top:14px;">
             <div id="cashierLackingSentList" class="list-stack"></div>
           </div>
         </section>
@@ -1039,7 +1021,7 @@
               <button type="button" class="tab-btn" onclick="setFilter('Pending', this, 'cashier')">Pending</button>
               <button type="button" class="tab-btn" onclick="setFilter('Acted Upon', this, 'cashier')">Acted Upon</button>
             </div>
-            <input type="text" id="cFbSearch" placeholder="Search feedback..." oninput="renderCashierFeedback()" style="width: 220px; margin-bottom: 0; padding: 8px 12px; font-size: 13px;">
+            <input type="text" id="cFbSearch" placeholder="Search feedback..." oninput="renderCashierFeedback()" autocomplete="off" autocorrect="off" spellcheck="false" style="width: 220px; margin-bottom: 0; padding: 8px 12px; font-size: 13px;">
           </div>
           <div id="cashierFbListArea"></div>
         </section>
@@ -1051,11 +1033,11 @@
             <div class="form-grid-2">
               <div>
                 <label for="dayDate">Shift Date</label>
-                <input type="date" id="dayDate">
+                <input type="date" id="dayDate" autocomplete="off">
               </div>
               <div>
                 <label for="dayCashierName">Cashier Name (Required)</label>
-                <input type="text" id="dayCashierName" placeholder="Enter cashier's name" required oninput="saveCashierDrafts()">
+                <input type="text" id="dayCashierName" placeholder="Enter cashier's name" required autocomplete="off" autocorrect="off" spellcheck="false" oninput="saveCashierDrafts()">
               </div>
             </div>
             <div class="val-box">
@@ -1063,11 +1045,11 @@
               <div class="form-grid-2">
                 <div>
                   <label for="dayOpenTill">Opening Till Amount</label>
-                  <input type="number" id="dayOpenTill" step="0.01" min="0" value="0" oninput="updateShiftTotals('day')">
+                  <input type="number" id="dayOpenTill" step="0.01" min="0" value="0" autocomplete="off" oninput="updateShiftTotals('day')">
                 </div>
                 <div>
                   <label for="dayOpenCash">Opening Cash Amount</label>
-                  <input type="number" id="dayOpenCash" step="0.01" min="0" value="0" oninput="updateShiftTotals('day')">
+                  <input type="number" id="dayOpenCash" step="0.01" min="0" value="0" autocomplete="off" oninput="updateShiftTotals('day')">
                 </div>
               </div>
               <div class="val-total-bar">
@@ -1080,11 +1062,11 @@
               <div class="form-grid-2">
                 <div>
                   <label for="dayCloseTill">Closing Till Amount</label>
-                  <input type="number" id="dayCloseTill" step="0.01" min="0" value="0" oninput="updateShiftTotals('day')">
+                  <input type="number" id="dayCloseTill" step="0.01" min="0" value="0" autocomplete="off" oninput="updateShiftTotals('day')">
                 </div>
                 <div>
                   <label for="dayCloseCash">Closing Cash Amount</label>
-                  <input type="number" id="dayCloseCash" step="0.01" min="0" value="0" oninput="updateShiftTotals('day')">
+                  <input type="number" id="dayCloseCash" step="0.01" min="0" value="0" autocomplete="off" oninput="updateShiftTotals('day')">
                 </div>
               </div>
               <div class="val-total-bar">
@@ -1097,11 +1079,11 @@
               <div class="form-grid-2">
                 <div>
                   <label for="dayExpItem">Expense Description</label>
-                  <input type="text" id="dayExpItem" placeholder="e.g. Milk, charcoal, packaging">
+                  <input type="text" id="dayExpItem" placeholder="e.g. Milk, charcoal, packaging" autocomplete="off" autocorrect="off" spellcheck="false">
                 </div>
                 <div>
                   <label for="dayExpAmount">Expense Amount</label>
-                  <input type="number" id="dayExpAmount" step="0.01" min="0.01" placeholder="e.g. 500">
+                  <input type="number" id="dayExpAmount" step="0.01" min="0.01" placeholder="e.g. 500" autocomplete="off">
                 </div>
               </div>
               <label>Payment Status:</label>
@@ -1121,11 +1103,11 @@
                 <div class="form-grid-2">
                   <div>
                     <label for="dayNotPaidBy">Not Paid By Who</label>
-                    <input type="text" id="dayNotPaidBy" placeholder="Who did not pay / responsible person">
+                    <input type="text" id="dayNotPaidBy" placeholder="Who did not pay / responsible person" autocomplete="off" autocorrect="off" spellcheck="false">
                   </div>
                   <div>
                     <label for="dayNotPaidWhy">Why Not Paid</label>
-                    <input type="text" id="dayNotPaidWhy" placeholder="Reason why it was not paid">
+                    <input type="text" id="dayNotPaidWhy" placeholder="Reason why it was not paid" autocomplete="off" autocorrect="off" spellcheck="false">
                   </div>
                 </div>
               </div>
@@ -1143,11 +1125,11 @@
             <div class="form-grid-2">
               <div>
                 <label for="nightDate">Shift Date</label>
-                <input type="date" id="nightDate">
+                <input type="date" id="nightDate" autocomplete="off">
               </div>
               <div>
                 <label for="nightCashierName">Cashier Name (Required)</label>
-                <input type="text" id="nightCashierName" placeholder="Enter cashier's name" required oninput="saveCashierDrafts()">
+                <input type="text" id="nightCashierName" placeholder="Enter cashier's name" required autocomplete="off" autocorrect="off" spellcheck="false" oninput="saveCashierDrafts()">
               </div>
             </div>
             <div class="val-box">
@@ -1155,11 +1137,11 @@
               <div class="form-grid-2">
                 <div>
                   <label for="nightOpenTill">Opening Till Amount</label>
-                  <input type="number" id="nightOpenTill" step="0.01" min="0" value="0" oninput="updateShiftTotals('night')">
+                  <input type="number" id="nightOpenTill" step="0.01" min="0" value="0" autocomplete="off" oninput="updateShiftTotals('night')">
                 </div>
                 <div>
                   <label for="nightOpenCash">Opening Cash Amount</label>
-                  <input type="number" id="nightOpenCash" step="0.01" min="0" value="0" oninput="updateShiftTotals('night')">
+                  <input type="number" id="nightOpenCash" step="0.01" min="0" value="0" autocomplete="off" oninput="updateShiftTotals('night')">
                 </div>
               </div>
               <div class="val-total-bar">
@@ -1172,11 +1154,11 @@
               <div class="form-grid-2">
                 <div>
                   <label for="nightCloseTill">Closing Till Amount</label>
-                  <input type="number" id="nightCloseTill" step="0.01" min="0" value="0" oninput="updateShiftTotals('night')">
+                  <input type="number" id="nightCloseTill" step="0.01" min="0" value="0" autocomplete="off" oninput="updateShiftTotals('night')">
                 </div>
                 <div>
                   <label for="nightCloseCash">Closing Cash Amount</label>
-                  <input type="number" id="nightCloseCash" step="0.01" min="0" value="0" oninput="updateShiftTotals('night')">
+                  <input type="number" id="nightCloseCash" step="0.01" min="0" value="0" autocomplete="off" oninput="updateShiftTotals('night')">
                 </div>
               </div>
               <div class="val-total-bar">
@@ -1189,11 +1171,11 @@
               <div class="form-grid-2">
                 <div>
                   <label for="nightExpItem">Expense Description</label>
-                  <input type="text" id="nightExpItem" placeholder="e.g. Gas refill, water, cleaning">
+                  <input type="text" id="nightExpItem" placeholder="e.g. Gas refill, water, cleaning" autocomplete="off" autocorrect="off" spellcheck="false">
                 </div>
                 <div>
                   <label for="nightExpAmount">Expense Amount</label>
-                  <input type="number" id="nightExpAmount" step="0.01" min="0.01" placeholder="e.g. 1200">
+                  <input type="number" id="nightExpAmount" step="0.01" min="0.01" placeholder="e.g. 1200" autocomplete="off">
                 </div>
               </div>
               <label>Payment Status:</label>
@@ -1213,11 +1195,11 @@
                 <div class="form-grid-2">
                   <div>
                     <label for="nightNotPaidBy">Not Paid By Who</label>
-                    <input type="text" id="nightNotPaidBy" placeholder="Who did not pay / responsible person">
+                    <input type="text" id="nightNotPaidBy" placeholder="Who did not pay / responsible person" autocomplete="off" autocorrect="off" spellcheck="false">
                   </div>
                   <div>
                     <label for="nightNotPaidWhy">Why Not Paid</label>
-                    <input type="text" id="nightNotPaidWhy" placeholder="Reason why it was not paid">
+                    <input type="text" id="nightNotPaidWhy" placeholder="Reason why it was not paid" autocomplete="off" autocorrect="off" spellcheck="false">
                   </div>
                 </div>
               </div>
@@ -1235,28 +1217,28 @@
             <div class="form-grid-2">
               <div>
                 <label for="incShift">Shift</label>
-                <select id="incShift">
+                <select id="incShift" autocomplete="off">
                   <option value="Day Shift">☀️ Day Shift</option>
                   <option value="Night Shift">🌙 Night Shift</option>
                 </select>
               </div>
               <div>
                 <label for="incDate">Date</label>
-                <input type="date" id="incDate">
+                <input type="date" id="incDate" autocomplete="off">
               </div>
             </div>
             <div class="form-grid-2">
               <div>
                 <label for="incPerson">Who Did It (Required)</label>
-                <input type="text" id="incPerson" placeholder="Name of staff / person responsible" required>
+                <input type="text" id="incPerson" placeholder="Name of staff / person responsible" required autocomplete="off" autocorrect="off" spellcheck="false">
               </div>
               <div>
                 <label for="incReportedBy">Cashier Reporting (Required)</label>
-                <input type="text" id="incReportedBy" placeholder="Cashier's name" required>
+                <input type="text" id="incReportedBy" placeholder="Cashier's name" required autocomplete="off" autocorrect="off" spellcheck="false">
               </div>
             </div>
             <label for="incDesc">Mistake / Accident Description (Required)</label>
-            <input type="text" id="incDesc" placeholder="e.g. Spilled cooking oil / broken glassware / wrong order">
+            <input type="text" id="incDesc" placeholder="e.g. Spilled cooking oil / broken glassware / wrong order" autocomplete="off" autocorrect="off" spellcheck="false">
             <label>Is It Chargeable?</label>
             <div class="source-pills">
               <button type="button" class="source-btn selected" id="incChargeYesBtn" onclick="setIncidentChargeable(true)">Chargeable</button>
@@ -1270,7 +1252,7 @@
               </div>
               <div id="incAmountInputWrap">
                 <label for="incAmount">Charge Amount</label>
-                <input type="number" id="incAmount" step="0.01" min="0.01" placeholder="e.g. 600">
+                <input type="number" id="incAmount" step="0.01" min="0.01" placeholder="e.g. 600" autocomplete="off">
               </div>
             </div>
             <button type="button" class="btn-orange" onclick="sendMistakeToMainAdmin()">📤 Send Mistake / Accident Report to Main Admin</button>
@@ -1280,7 +1262,7 @@
     </div>
   </div>
 
-  <!-- KITCHEN DASHBOARD (Username: alfresco kitchen) -->
+  <!-- KITCHEN DASHBOARD -->
   <div class="dash-wrap" id="kitchenBox">
     <div class="welcome-banner kitchen-theme">
       <div class="banner-left">
@@ -1296,16 +1278,14 @@
         <button type="button" class="logout-btn" onclick="logoutAdmin()">Logout</button>
       </div>
     </div>
-
-    <div class="dash-body" id="kitchenBodyLayout">
-      <aside class="side-panel" aria-label="Kitchen side navigation">
+    <div class="dash-body sidebar-collapsed" id="kitchenBodyLayout">
+      <aside class="side-panel" aria-label="Kitchen left navigation">
         <div class="side-panel-title">Kitchen Navigation</div>
         <div class="dash-nav kitchen-nav" role="tablist" aria-label="Kitchen sections">
           <button type="button" class="nav-tile active" data-ksection="queue" onclick="openKitchenSection('queue', this)">🔥 Active Orders</button>
           <button type="button" class="nav-tile" data-ksection="notserved" onclick="openKitchenSection('notserved', this)">🚫 Not Served Log</button>
         </div>
       </aside>
-
       <div class="dash-main">
         <section id="ksection-queue" class="kitchen-panel active">
           <div class="card">
@@ -1324,20 +1304,19 @@
                 </div>
               </div>
               <label for="kitchenBtSelect" style="margin-bottom:4px;">Available Bluetooth Printers</label>
-              <select id="kitchenBtSelect" style="margin-bottom:0;" onchange="selectBtDevice('kitchen', this.value)">
+              <select id="kitchenBtSelect" style="margin-bottom:0;" autocomplete="off" onchange="selectBtDevice('kitchen', this.value)">
                 <option value="">-- Turn BT On and Scan for Printer --</option>
               </select>
             </div>
-            <input type="text" class="search-input" id="searchKitchenOrders" placeholder="Search incoming kitchen orders..." oninput="renderKitchenOrders()">
+            <input type="text" class="search-input" id="searchKitchenOrders" placeholder="Search incoming kitchen orders..." oninput="renderKitchenOrders()" autocomplete="off" autocorrect="off" spellcheck="false">
             <div id="kitchenOrdersList" class="list-stack"></div>
           </div>
         </section>
-
         <section id="ksection-notserved" class="kitchen-panel">
           <div class="card">
             <h2 class="section-heading">🚫 Not Served Orders (Permanent Record)</h2>
-            <p class="section-sub">Saved with date, day, and time. Kitchen staff cannot delete entries from this list.</p>
-            <input type="text" class="search-input" id="searchKitchenNotServed" placeholder="Search not-served history..." oninput="renderKitchenNotServed()">
+            <p class="section-sub">Saved with date, day, and time.</p>
+            <input type="text" class="search-input" id="searchKitchenNotServed" placeholder="Search not-served history..." oninput="renderKitchenNotServed()" autocomplete="off" autocorrect="off" spellcheck="false">
             <div id="kitchenNotServedList" class="list-stack"></div>
           </div>
         </section>
@@ -1345,7 +1324,7 @@
     </div>
   </div>
 
-  <!-- SERVICE TEAM DASHBOARD (Username: alfresco service) -->
+  <!-- SERVICE TEAM DASHBOARD -->
   <div class="dash-wrap" id="serviceBox">
     <div class="welcome-banner service-theme">
       <div class="banner-left">
@@ -1360,46 +1339,43 @@
         <button type="button" class="logout-btn" onclick="logoutAdmin()">Logout</button>
       </div>
     </div>
-
-    <div class="dash-body" id="serviceBodyLayout">
-      <aside class="side-panel" aria-label="Service side navigation">
+    <div class="dash-body sidebar-collapsed" id="serviceBodyLayout">
+      <aside class="side-panel" aria-label="Service left navigation">
         <div class="side-panel-title">Service Navigation</div>
         <div class="dash-nav service-nav" role="tablist" aria-label="Service sections">
           <button type="button" class="nav-tile active" data-ssection="new-order" onclick="openServiceSection('new-order', this)">📝 New Order</button>
           <button type="button" class="nav-tile" data-ssection="sent-orders" onclick="openServiceSection('sent-orders', this)">📤 Sent Orders Status</button>
         </div>
       </aside>
-
       <div class="dash-main">
         <section id="ssection-new-order" class="service-panel active">
           <div class="card">
             <h2 class="section-heading">📝 Record a New Order</h2>
             <p class="section-sub">Enter table number or takeaway, food ordered, total amount, and who took the service, then send to kitchen.</p>
-            <form id="serviceOrderForm">
+            <form id="serviceOrderForm" autocomplete="off">
               <div class="form-grid-2">
                 <div>
                   <label for="srvTableOrTakeaway">Table Number or Takeaway (Required)</label>
-                  <input type="text" id="srvTableOrTakeaway" placeholder="e.g. Table 4 or Takeaway" required>
+                  <input type="text" id="srvTableOrTakeaway" placeholder="e.g. Table 4 or Takeaway" required autocomplete="off" autocorrect="off" spellcheck="false">
                 </div>
                 <div>
                   <label for="srvTakenBy">Service Taken By (Required)</label>
-                  <input type="text" id="srvTakenBy" placeholder="e.g. Brian / Amina" required>
+                  <input type="text" id="srvTakenBy" placeholder="e.g. Brian / Amina" required autocomplete="off" autocorrect="off" spellcheck="false">
                 </div>
               </div>
               <label for="srvFood">Food Ordered (Required)</label>
-              <textarea id="srvFood" rows="3" placeholder="e.g. 2x Beef Pilau, 1x Fresh Mango Juice, 1x Chips Masala" required></textarea>
+              <textarea id="srvFood" rows="3" placeholder="e.g. 2x Beef Pilau, 1x Fresh Mango Juice, 1x Chips Masala" required autocomplete="off" autocorrect="off" spellcheck="false"></textarea>
               <label for="srvAmount">Amount Total (Required)</label>
-              <input type="number" id="srvAmount" step="0.01" min="0.01" placeholder="e.g. 1850" required>
+              <input type="number" id="srvAmount" step="0.01" min="0.01" placeholder="e.g. 1850" required autocomplete="off">
               <button type="submit" class="btn-orange">🍽️ Send to Kitchen for Preparation</button>
             </form>
           </div>
         </section>
-
         <section id="ssection-sent-orders" class="service-panel">
           <div class="card">
             <h2 class="section-heading">📤 Sent Orders Status</h2>
             <p class="section-sub">Track orders currently in kitchen, served to cashier, or marked not served.</p>
-            <input type="text" class="search-input" id="searchServiceOrders" placeholder="Search sent orders..." oninput="renderServiceOrders()">
+            <input type="text" class="search-input" id="searchServiceOrders" placeholder="Search sent orders..." oninput="renderServiceOrders()" autocomplete="off" autocorrect="off" spellcheck="false">
             <div id="serviceOrdersList" class="list-stack"></div>
           </div>
         </section>
@@ -1408,6 +1384,20 @@
   </div>
 
   <script>
+    /* =========================================================================
+       CROSS-DEVICE REAL-TIME SYNC CONFIGURATION
+       To sync across different physical devices (phones, tablets, PCs):
+       1. Create a Firebase project -> Realtime Database (start in test/open mode
+          or configure rules for your portal path).
+       2. Set enabled: true and paste your database URL (no trailing slash), e.g.:
+          firebaseDatabaseUrl: "https://your-project-default-rtdb.firebaseio.com"
+       ========================================================================= */
+    const CLOUD_SYNC_CONFIG = {
+      enabled: false,
+      firebaseDatabaseUrl: "",
+      rootPath: "alfresco_deli_portal_v1"
+    };
+
     const SUPPLIERS_KEY = "alfresco_deli_suppliers";
     const DEBTS_KEY = "alfresco_deli_debts";
     const CASHIER_UPDATES_KEY = "alfresco_deli_cashier_updates";
@@ -1418,11 +1408,26 @@
     const CREDIT_ORDERS_KEY = "alfresco_deli_credit_orders";
     const ARCHIVE_KEY = "alfresco_deli_archive";
     const LACKING_KEY = "alfresco_deli_lacking_items";
-    const PROMPT_QUEUE_KEY = "alfresco_deli_prompt_queue";
-    const PROMPT_RESPONSES_KEY = "alfresco_deli_prompt_responses";
+    const FEEDBACK_KEY = "alfresco_deli_feedback";
     const BT_STATE_KEY = "alfresco_deli_bt_state";
     const ACTIVE_ROLE_KEY = "alfresco_deli_active_role";
     const SIDEBAR_STATE_KEY = "alfresco_deli_sidebar_collapsed";
+    const ARCHIVE_SIDEBAR_KEY = "alfresco_deli_archive_sidebar_collapsed";
+    const ARCHIVE_CAT_KEY = "alfresco_deli_archive_active_cat";
+    const ROLE_SECTION_KEY = "alfresco_deli_role_sections";
+
+    const SHARED_KEYS = [
+      SUPPLIERS_KEY,
+      DEBTS_KEY,
+      CASHIER_UPDATES_KEY,
+      MISTAKES_KEY,
+      ORDERS_KEY,
+      NOT_SERVED_KEY,
+      CREDIT_ORDERS_KEY,
+      ARCHIVE_KEY,
+      LACKING_KEY,
+      FEEDBACK_KEY
+    ];
 
     const NOT_SERVED_REASONS = [
       "Delayed cooking",
@@ -1432,50 +1437,213 @@
       "Other"
     ];
 
-    const STOCK_CHECKLIST_ITEMS = [
-      "Dola for ugali",
-      "Dola for chapati/maandazi",
-      "Tomatoes",
-      "Onions",
-      "Dhania",
-      "Potatoes",
-      "Soda",
-      "Water",
-      "Beef",
-      "Sukuma wiki",
-      "Cabbage",
-      "Hoho",
-      "Chilli",
-      "Salt",
-      "Sugar",
-      "Milk",
-      "Eggs",
-      "Cooking oil"
-    ];
-
     let currentFilter = "all";
     let cashierFilter = "all";
     let incidentChargeable = true;
     let incidentAmountMode = "amount";
     let bleCharacteristicCache = { kitchen: null, cashier: null };
     let alarmLoopTimer = null;
-    let activePromptId = null;
+    let chimeRepeatTimer = null;
+    let lastNotifiedAdminSignature = "";
+    let lastKnownKitchenOrderIds = "";
+    let lastKnownCashierReadyIds = "";
+    let isApplyingCloudSnapshot = false;
+
+    const syncChannel = ("BroadcastChannel" in window)
+      ? new BroadcastChannel("alfresco_deli_portal_sync")
+      : null;
 
     const btState = JSON.parse(localStorage.getItem(BT_STATE_KEY) || "null") || {
       kitchen: { on: false, devices: [], selected: "" },
       cashier: { on: false, devices: [], selected: "" }
     };
-
     const shiftState = {
       day: { source: "", notPaid: false, expenses: [] },
       night: { source: "", notPaid: false, expenses: [] }
     };
 
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+    function formatMoney(num) {
+      const n = Number(num || 0);
+      return isNaN(n) ? "0.00" : n.toFixed(2);
+    }
     function saveBtState() {
       localStorage.setItem(BT_STATE_KEY, JSON.stringify(btState));
     }
 
-    /* COLLAPSIBLE SIDEBAR */
+    /* =========================================================================
+       SHARED DATA WRITE + CROSS-DEVICE / CROSS-TAB SYNC
+       ========================================================================= */
+    function getFirebaseBaseUrl() {
+      const clean = (CLOUD_SYNC_CONFIG.firebaseDatabaseUrl || "").trim().replace(/\/+$/, "");
+      return clean ? `${clean}/${CLOUD_SYNC_CONFIG.rootPath}` : "";
+    }
+
+    async function pushKeyToCloud(key, rawValue) {
+      if (!CLOUD_SYNC_CONFIG.enabled) return;
+      const base = getFirebaseBaseUrl();
+      if (!base) return;
+      try {
+        await fetch(`${base}/${encodeURIComponent(key)}.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: rawValue
+        });
+      } catch {}
+    }
+
+    async function pullAllFromCloudOnce() {
+      if (!CLOUD_SYNC_CONFIG.enabled) return;
+      const base = getFirebaseBaseUrl();
+      if (!base) return;
+      try {
+        const res = await fetch(`${base}.json`);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data || typeof data !== "object") return;
+        applyCloudBundle(data);
+      } catch {}
+    }
+
+    function applyCloudBundle(data) {
+      if (!data || typeof data !== "object") return;
+      isApplyingCloudSnapshot = true;
+      let changedAny = false;
+      SHARED_KEYS.forEach(key => {
+        if (Object.prototype.hasOwnProperty.call(data, key) && data[key] !== undefined && data[key] !== null) {
+          const serialized = typeof data[key] === "string" ? data[key] : JSON.stringify(data[key]);
+          if (localStorage.getItem(key) !== serialized) {
+            localStorage.setItem(key, serialized);
+            changedAny = true;
+          }
+        }
+      });
+      isApplyingCloudSnapshot = false;
+      if (changedAny) {
+        refreshActiveRoleView(true);
+      }
+    }
+
+    function startCloudRealtimeStream() {
+      if (!CLOUD_SYNC_CONFIG.enabled) return;
+      const base = getFirebaseBaseUrl();
+      if (!base) return;
+      pullAllFromCloudOnce();
+      try {
+        if (typeof EventSource !== "undefined") {
+          const es = new EventSource(`${base}.json`);
+          es.addEventListener("put", (ev) => {
+            try {
+              const payload = JSON.parse(ev.data);
+              if (payload.path === "/" && payload.data && typeof payload.data === "object") {
+                applyCloudBundle(payload.data);
+              } else if (payload.path && payload.path.length > 1) {
+                const key = payload.path.replace(/^\/+/, "").split("/")[0];
+                if (SHARED_KEYS.includes(key)) {
+                  isApplyingCloudSnapshot = true;
+                  if (payload.data === null || payload.data === undefined) {
+                    localStorage.removeItem(key);
+                  } else {
+                    localStorage.setItem(key, JSON.stringify(payload.data));
+                  }
+                  isApplyingCloudSnapshot = false;
+                  refreshActiveRoleView(true);
+                }
+              }
+            } catch {}
+          });
+          es.addEventListener("patch", (ev) => {
+            try {
+              const payload = JSON.parse(ev.data);
+              if (payload.data && typeof payload.data === "object") {
+                applyCloudBundle(payload.data);
+              }
+            } catch {}
+          });
+        }
+      } catch {}
+      setInterval(() => {
+        pullAllFromCloudOnce();
+      }, 3000);
+    }
+
+    function writeSharedKey(key, value) {
+      const serialized = typeof value === "string" ? value : JSON.stringify(value);
+      localStorage.setItem(key, serialized);
+      try {
+        if (syncChannel) syncChannel.postMessage({ key, at: Date.now() });
+      } catch {}
+      if (!isApplyingCloudSnapshot) {
+        pushKeyToCloud(key, serialized);
+      }
+    }
+
+    function readSharedArray(key) {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(key) || "[]");
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    /* =========================================================================
+       INDEPENDENT ROLE SESSION & RELOAD PERSISTENCE
+       ========================================================================= */
+    function getLockedRoleForThisTab() {
+      const stored = (sessionStorage.getItem(ACTIVE_ROLE_KEY) || localStorage.getItem(ACTIVE_ROLE_KEY) || "")
+        .trim()
+        .toLowerCase();
+      return ["admin", "cashier", "kitchen", "service"].includes(stored) ? stored : null;
+    }
+    function setLockedRole(role) {
+      sessionStorage.setItem(ACTIVE_ROLE_KEY, role);
+      localStorage.setItem(ACTIVE_ROLE_KEY, role);
+    }
+    function clearLockedRole() {
+      sessionStorage.removeItem(ACTIVE_ROLE_KEY);
+      localStorage.removeItem(ACTIVE_ROLE_KEY);
+    }
+    function getSavedSubSection(role, fallback) {
+      try {
+        const map = JSON.parse(localStorage.getItem(ROLE_SECTION_KEY) || "{}");
+        return map[role] || fallback;
+      } catch {
+        return fallback;
+      }
+    }
+    function saveSubSection(role, sectionName) {
+      try {
+        const map = JSON.parse(localStorage.getItem(ROLE_SECTION_KEY) || "{}");
+        map[role] = sectionName;
+        localStorage.setItem(ROLE_SECTION_KEY, JSON.stringify(map));
+      } catch {}
+    }
+
+    /* =========================================================================
+       SIDEBAR POP-UP & AUTO-HIDE ON SELECTION
+       ========================================================================= */
+    function setSidebarCollapsed(role, collapsed) {
+      const map = {
+        admin: "adminBodyLayout",
+        cashier: "cashierBodyLayout",
+        kitchen: "kitchenBodyLayout",
+        service: "serviceBodyLayout"
+      };
+      const el = document.getElementById(map[role]);
+      if (!el) return;
+      el.classList.toggle("sidebar-collapsed", Boolean(collapsed));
+      const saved = JSON.parse(localStorage.getItem(SIDEBAR_STATE_KEY) || "{}");
+      saved[role] = Boolean(collapsed);
+      localStorage.setItem(SIDEBAR_STATE_KEY, JSON.stringify(saved));
+    }
     function toggleSidebar(role) {
       const map = {
         admin: "adminBodyLayout",
@@ -1485,75 +1653,240 @@
       };
       const el = document.getElementById(map[role]);
       if (!el) return;
-      el.classList.toggle("sidebar-collapsed");
-      const saved = JSON.parse(localStorage.getItem(SIDEBAR_STATE_KEY) || "{}");
-      saved[role] = el.classList.contains("sidebar-collapsed");
-      localStorage.setItem(SIDEBAR_STATE_KEY, JSON.stringify(saved));
+      const nextState = !el.classList.contains("sidebar-collapsed");
+      setSidebarCollapsed(role, nextState);
     }
-
+    function setArchiveSidebarCollapsed(collapsed) {
+      const layout = document.getElementById("archiveBodyLayout");
+      if (!layout) return;
+      layout.classList.toggle("archive-sidebar-collapsed", Boolean(collapsed));
+      localStorage.setItem(ARCHIVE_SIDEBAR_KEY, String(Boolean(collapsed)));
+    }
+    function toggleArchiveSidebar() {
+      const layout = document.getElementById("archiveBodyLayout");
+      if (!layout) return;
+      setArchiveSidebarCollapsed(!layout.classList.contains("archive-sidebar-collapsed"));
+    }
     function restoreSidebarStates() {
       const saved = JSON.parse(localStorage.getItem(SIDEBAR_STATE_KEY) || "{}");
-      const map = {
-        admin: "adminBodyLayout",
-        cashier: "cashierBodyLayout",
-        kitchen: "kitchenBodyLayout",
-        service: "serviceBodyLayout"
-      };
-      Object.keys(map).forEach(role => {
-        const el = document.getElementById(map[role]);
-        if (el) {
-          el.classList.toggle("sidebar-collapsed", Boolean(saved[role]));
-        }
+      ["admin", "cashier", "kitchen", "service"].forEach(role => {
+        const isCollapsed = Object.prototype.hasOwnProperty.call(saved, role) ? Boolean(saved[role]) : true;
+        setSidebarCollapsed(role, isCollapsed);
       });
+      const archSaved = localStorage.getItem(ARCHIVE_SIDEBAR_KEY);
+      setArchiveSidebarCollapsed(archSaved === null ? true : archSaved === "true");
+    }
+    function openArchiveCategory(catName, btnEl, shouldFold = true) {
+      if (getLockedRoleForThisTab() && getLockedRoleForThisTab() !== "admin") return;
+      document.querySelectorAll(".archive-panel").forEach(p => p.classList.remove("active"));
+      const panel = document.getElementById("asec-" + catName);
+      if (panel) panel.classList.add("active");
+      document.querySelectorAll("#archiveBodyLayout .archive-nav-btn").forEach(b => {
+        b.classList.toggle("active", b.getAttribute("data-asec") === catName);
+      });
+      if (btnEl) btnEl.classList.add("active");
+      localStorage.setItem(ARCHIVE_CAT_KEY, catName);
+      renderArchive();
+      if (shouldFold) setArchiveSidebarCollapsed(true);
     }
 
-    /* DISTINCT ALARM SOUNDS */
-    function playDistinctAlert(type) {
+    /* =========================================================================
+       NOTIFICATIONS & SOUND
+       ========================================================================= */
+    function speakPhrase(text) {
       try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        const ctx = new AudioCtx();
-        const start = ctx.currentTime;
-        const patterns = {
-          kitchen: { wave: "sawtooth", notes: [660, 880, 660, 990, 660, 880], dur: 0.24, gap: 0.05, gain: 0.34 },
-          cashier: { wave: "triangle", notes: [523.25, 783.99, 1046.5, 783.99, 1046.5], dur: 0.28, gap: 0.06, gain: 0.36 },
-          prompt:  { wave: "square", notes: [440, 554.37, 659.25, 880, 659.25, 554.37], dur: 0.26, gap: 0.07, gain: 0.28 },
-          lacking: { wave: "sawtooth", notes: [987.77, 740, 987.77, 740, 1174.66, 740], dur: 0.25, gap: 0.05, gain: 0.36 }
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.rate = 1.0;
+          utter.pitch = 1.05;
+          utter.volume = 1.0;
+          window.speechSynthesis.speak(utter);
+        }
+      } catch {}
+    }
+    function playChimeOrDingPattern(kind, repeatCount = 2, intervalMs = 600) {
+      if (chimeRepeatTimer) {
+        clearInterval(chimeRepeatTimer);
+        chimeRepeatTimer = null;
+      }
+      let count = 0;
+      const fireOnce = () => {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          const now = ctx.currentTime;
+          if (kind === "chime") {
+            const notes = [659.25, 783.99, 1046.5];
+            notes.forEach((freq, idx) => {
+              const osc = ctx.createOscillator();
+              const gain = ctx.createGain();
+              osc.type = "triangle";
+              const t0 = now + idx * 0.13;
+              osc.frequency.setValueAtTime(freq, t0);
+              gain.gain.setValueAtTime(0.001, t0);
+              gain.gain.exponentialRampToValueAtTime(0.24, t0 + 0.02);
+              gain.gain.exponentialRampToValueAtTime(0.001, t0 + 0.22);
+              osc.connect(gain);
+              gain.connect(ctx.destination);
+              osc.start(t0);
+              osc.stop(t0 + 0.24);
+            });
+          } else {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(1174.66, now);
+            osc.frequency.exponentialRampToValueAtTime(1567.98, now + 0.09);
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.exponentialRampToValueAtTime(0.25, now + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.32);
+          }
+        } catch {}
+      };
+      fireOnce();
+      count++;
+      if (repeatCount > 1) {
+        chimeRepeatTimer = setInterval(() => {
+          if (count >= repeatCount) {
+            clearInterval(chimeRepeatTimer);
+            chimeRepeatTimer = null;
+            return;
+          }
+          fireOnce();
+          count++;
+        }, intervalMs);
+      }
+    }
+    function triggerNewOrderVoiceAndChime() {
+      speakPhrase("New order");
+      setTimeout(() => playChimeOrDingPattern("chime", 2, 600), 400);
+    }
+    function triggerOrderCompleteVoiceAndDing() {
+      speakPhrase("Order complete");
+      setTimeout(() => playChimeOrDingPattern("ding", 2, 550), 400);
+    }
+    function triggerAdminNotificationVoiceAndAlert(detailText = "") {
+      speakPhrase("New notification");
+      setTimeout(() => playChimeOrDingPattern("chime", 2, 550), 400);
+      sendPhoneDeviceNotification("Al-Fresco Deli — Main Admin", "New notification: " + (detailText || "New update received"));
+    }
+    async function requestPhoneNotificationPermission() {
+      if (!("Notification" in window)) {
+        alert("This browser does not support system phone notifications.");
+        return;
+      }
+      try {
+        const perm = await Notification.requestPermission();
+        if (perm === "granted") {
+          sendPhoneDeviceNotification("Al-Fresco Deli Main Admin", "Phone notifications are now enabled.");
+          alert("Phone notifications enabled.");
+        } else {
+          alert("Notification permission was not granted.");
+        }
+      } catch (err) {
+        alert("Could not request notification permission: " + (err.message || err));
+      }
+    }
+    function sendPhoneDeviceNotification(title, body) {
+      try {
+        if (!("Notification" in window) || Notification.permission !== "granted") return;
+        const opts = {
+          body,
+          icon: "manifest.json",
+          tag: "alfresco-admin-notif",
+          renotify: true,
+          vibrate: [200, 100, 200]
         };
-        const p = patterns[type] || patterns.kitchen;
-        p.notes.forEach((freq, idx) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = p.wave;
-          const t0 = start + idx * (p.dur + p.gap);
-          osc.frequency.setValueAtTime(freq, t0);
-          gain.gain.setValueAtTime(0.001, t0);
-          gain.gain.exponentialRampToValueAtTime(p.gain, t0 + 0.02);
-          gain.gain.exponentialRampToValueAtTime(0.001, t0 + p.dur);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(t0);
-          osc.stop(t0 + p.dur + 0.02);
-        });
+        if ("serviceWorker" in navigator && navigator.serviceWorker.ready) {
+          navigator.serviceWorker.ready.then(reg => {
+            if (reg && typeof reg.showNotification === "function") {
+              reg.showNotification(title, opts).catch(() => new Notification(title, opts));
+            } else {
+              new Notification(title, opts);
+            }
+          }).catch(() => new Notification(title, opts));
+        } else {
+          new Notification(title, opts);
+        }
       } catch {}
     }
 
-    function syncContinuousLackingAlarm() {
-      const lacking = JSON.parse(localStorage.getItem(LACKING_KEY) || "[]");
-      const hasUnworked = lacking.some(item => item.status !== "Being Worked On");
-      if (hasUnworked && !alarmLoopTimer) {
-        playDistinctAlert("lacking");
+    function computeAdminActivitySignature() {
+      const lacking = readSharedArray(LACKING_KEY);
+      const updates = readSharedArray(CASHIER_UPDATES_KEY);
+      const mistakes = readSharedArray(MISTAKES_KEY);
+      const feedback = readSharedArray(FEEDBACK_KEY);
+      const orders = readSharedArray(ORDERS_KEY);
+      const unworkedLackingIds = lacking.filter(x => x.status !== "Being Worked On").map(x => x.id).join(",");
+      return {
+        sig: `${updates[0]?.id || 0}|${mistakes[0]?.id || 0}|${feedback[0]?.id || 0}|${orders[0]?.id || 0}|${unworkedLackingIds}`,
+        hasUnworkedLacking: lacking.some(item => item.status !== "Being Worked On"),
+        latestUpdateId: updates[0]?.id || 0,
+        latestMistakeId: mistakes[0]?.id || 0,
+        latestFeedbackId: feedback[0]?.id || 0,
+        latestOrderId: orders[0]?.id || 0
+      };
+    }
+
+    function evaluateMainAdminNotifications(forceAnnounce = false) {
+      if (getLockedRoleForThisTab() !== "admin") return;
+      const info = computeAdminActivitySignature();
+      const hadBaseline = lastNotifiedAdminSignature !== "";
+      if (info.sig !== lastNotifiedAdminSignature) {
+        lastNotifiedAdminSignature = info.sig;
+        if (hadBaseline || forceAnnounce) {
+          let reason = "New activity on Main Admin";
+          if (info.hasUnworkedLacking) reason = "New lacking item reported";
+          else if (info.latestMistakeId) reason = "New mistake or accident report";
+          else if (info.latestUpdateId) reason = "New cashier update received";
+          else if (info.latestFeedbackId) reason = "New customer feedback received";
+          else if (info.latestOrderId) reason = "New order activity";
+          triggerAdminNotificationVoiceAndAlert(reason);
+        }
+      }
+      if (info.hasUnworkedLacking && !alarmLoopTimer) {
         alarmLoopTimer = setInterval(() => {
-          const current = JSON.parse(localStorage.getItem(LACKING_KEY) || "[]");
-          if (!current.some(item => item.status !== "Being Worked On")) {
+          const cur = computeAdminActivitySignature();
+          if (!cur.hasUnworkedLacking || getLockedRoleForThisTab() !== "admin") {
             stopAllAlarms();
             return;
           }
-          playDistinctAlert("lacking");
-        }, 2300);
-      } else if (!hasUnworked && alarmLoopTimer) {
+          playChimeOrDingPattern("ding", 1, 500);
+        }, 5000);
+      } else if (!info.hasUnworkedLacking && alarmLoopTimer) {
         clearInterval(alarmLoopTimer);
         alarmLoopTimer = null;
+      }
+    }
+
+    function checkIncomingRoleAlerts(announceNew = false) {
+      const role = getLockedRoleForThisTab();
+      const orders = readSharedArray(ORDERS_KEY);
+      const kitchenIds = orders.filter(o => o.stage === "kitchen").map(o => o.id).join(",");
+      const cashierIds = orders.filter(o => o.stage === "awaiting_payment").map(o => o.id).join(",");
+
+      if (role === "kitchen") {
+        if (announceNew && lastKnownKitchenOrderIds !== "" && kitchenIds !== lastKnownKitchenOrderIds) {
+          const prevSet = new Set(lastKnownKitchenOrderIds.split(",").filter(Boolean));
+          const hasBrandNew = orders.some(o => o.stage === "kitchen" && !prevSet.has(String(o.id)));
+          if (hasBrandNew) triggerNewOrderVoiceAndChime();
+        }
+        lastKnownKitchenOrderIds = kitchenIds;
+      } else if (role === "cashier") {
+        if (announceNew && lastKnownCashierReadyIds !== "" && cashierIds !== lastKnownCashierReadyIds) {
+          const prevSet = new Set(lastKnownCashierReadyIds.split(",").filter(Boolean));
+          const hasNewServed = orders.some(o => o.stage === "awaiting_payment" && !prevSet.has(String(o.id)));
+          if (hasNewServed) triggerOrderCompleteVoiceAndDing();
+        }
+        lastKnownCashierReadyIds = cashierIds;
+      } else if (role === "admin") {
+        evaluateMainAdminNotifications(announceNew);
       }
     }
 
@@ -1562,10 +1895,21 @@
         clearInterval(alarmLoopTimer);
         alarmLoopTimer = null;
       }
+      if (chimeRepeatTimer) {
+        clearInterval(chimeRepeatTimer);
+        chimeRepeatTimer = null;
+      }
+      try {
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      } catch {}
     }
 
-    /* LOGIN & NAVIGATION */
-    function activateRoleDashboard(role) {
+    /* =========================================================================
+       ROLE ACTIVATION, LOGIN & REFRESH PERSISTENCE
+       ========================================================================= */
+    function activateRoleDashboard(role, opts = {}) {
+      if (!["admin", "cashier", "kitchen", "service"].includes(role)) return;
+      setLockedRole(role);
       hideAllDashboards();
       document.getElementById("loginBox").style.display = "none";
       document.getElementById("errMsg").style.display = "none";
@@ -1577,21 +1921,31 @@
           document.getElementById("debtAsAt").value = new Date().toISOString().split("T")[0];
         }
         renderAllMainAdmin();
-        openSection("live-flow");
-        syncContinuousLackingAlarm();
+        const savedAdminSec = opts.keepSection ? getSavedSubSection("admin", "live-flow") : "live-flow";
+        const adminBtn = document.querySelector(`#dashBox .nav-tile[data-section="${savedAdminSec}"]`);
+        openSection(savedAdminSec, adminBtn, false);
+        lastNotifiedAdminSignature = computeAdminActivitySignature().sig;
+        evaluateMainAdminNotifications(false);
       } else if (role === "cashier") {
         document.getElementById("cashierBox").style.display = "block";
         initCashierPortal();
-        openCashierSection("orders");
-        checkPendingCashierPrompt();
+        const savedCashierSec = opts.keepSection ? getSavedSubSection("cashier", "orders") : "orders";
+        const cashierBtn = document.querySelector(`#cashierBox .nav-tile[data-csection="${savedCashierSec}"]`);
+        openCashierSection(savedCashierSec, cashierBtn, false);
+        lastKnownCashierReadyIds = readSharedArray(ORDERS_KEY).filter(o => o.stage === "awaiting_payment").map(o => o.id).join(",");
       } else if (role === "kitchen") {
         document.getElementById("kitchenBox").style.display = "block";
         initKitchenPortal();
-        openKitchenSection("queue");
+        const savedKitchenSec = opts.keepSection ? getSavedSubSection("kitchen", "queue") : "queue";
+        const kitchenBtn = document.querySelector(`#kitchenBox .nav-tile[data-ksection="${savedKitchenSec}"]`);
+        openKitchenSection(savedKitchenSec, kitchenBtn, false);
+        lastKnownKitchenOrderIds = readSharedArray(ORDERS_KEY).filter(o => o.stage === "kitchen").map(o => o.id).join(",");
       } else if (role === "service") {
         document.getElementById("serviceBox").style.display = "block";
         renderServiceOrders();
-        openServiceSection("new-order");
+        const savedServiceSec = opts.keepSection ? getSavedSubSection("service", "new-order") : "new-order";
+        const serviceBtn = document.querySelector(`#serviceBox .nav-tile[data-ssection="${savedServiceSec}"]`);
+        openServiceSection(savedServiceSec, serviceBtn, false);
       }
     }
 
@@ -1599,19 +1953,19 @@
       e.preventDefault();
       const u = document.getElementById("user").value.trim().toLowerCase();
       const p = document.getElementById("pass").value.trim();
-
+      let matchedRole = null;
       if (u === "alfrescodeli" && p === "alfrescodeli2026") {
-        localStorage.setItem(ACTIVE_ROLE_KEY, "admin");
-        activateRoleDashboard("admin");
+        matchedRole = "admin";
       } else if (u === "alfresco cashier" && p === "alfrescodeli") {
-        localStorage.setItem(ACTIVE_ROLE_KEY, "cashier");
-        activateRoleDashboard("cashier");
+        matchedRole = "cashier";
       } else if (u === "alfresco kitchen" && p === "alfrescodeli") {
-        localStorage.setItem(ACTIVE_ROLE_KEY, "kitchen");
-        activateRoleDashboard("kitchen");
+        matchedRole = "kitchen";
       } else if (u === "alfresco service" && p === "alfrescodeli") {
-        localStorage.setItem(ACTIVE_ROLE_KEY, "service");
-        activateRoleDashboard("service");
+        matchedRole = "service";
+      }
+      if (matchedRole) {
+        this.reset();
+        activateRoleDashboard(matchedRole, { keepSection: false });
       } else {
         document.getElementById("errMsg").style.display = "block";
       }
@@ -1624,7 +1978,7 @@
     }
 
     function logoutAdmin() {
-      localStorage.removeItem(ACTIVE_ROLE_KEY);
+      clearLockedRole();
       stopAllAlarms();
       hideAllDashboards();
       document.getElementById("loginBox").style.display = "block";
@@ -1632,15 +1986,54 @@
       document.getElementById("errMsg").style.display = "none";
     }
 
+    function refreshActiveRoleView(announceNew = false) {
+      const role = getLockedRoleForThisTab();
+      if (!role) return;
+      if (role === "admin") {
+        renderAllMainAdmin();
+      } else if (role === "kitchen") {
+        renderKitchenOrders();
+        renderKitchenNotServed();
+      } else if (role === "service") {
+        renderServiceOrders();
+      } else if (role === "cashier") {
+        renderCashierOrders();
+        renderCashierCreditOrders();
+        renderCashierLackingSent();
+        renderCashierFeedback();
+      }
+      checkIncomingRoleAlerts(announceNew);
+    }
+
     window.addEventListener("DOMContentLoaded", function() {
       restoreSidebarStates();
-      const savedRole = localStorage.getItem(ACTIVE_ROLE_KEY);
-      if (savedRole) {
-        activateRoleDashboard(savedRole);
+      const savedCat = localStorage.getItem(ARCHIVE_CAT_KEY) || "mistakes";
+      const catBtn = document.querySelector(`#archiveBodyLayout .archive-nav-btn[data-asec="${savedCat}"]`);
+      openArchiveCategory(savedCat, catBtn, false);
+
+      const lockedRole = getLockedRoleForThisTab();
+      if (lockedRole) {
+        activateRoleDashboard(lockedRole, { keepSection: true });
+      }
+
+      if (syncChannel) {
+        syncChannel.onmessage = () => refreshActiveRoleView(true);
+      }
+      startCloudRealtimeStream();
+    });
+
+    window.addEventListener("storage", function(e) {
+      if (!e || !e.key) return;
+      if (SHARED_KEYS.includes(e.key)) {
+        refreshActiveRoleView(true);
       }
     });
 
-    function openSection(sectionName, btnEl) {
+    /* =========================================================================
+       SECTION NAVIGATION (COLLAPSES SIDEBAR AFTER CLICKING ITEM)
+       ========================================================================= */
+    function openSection(sectionName, btnEl, shouldFold = true) {
+      if (getLockedRoleForThisTab() && getLockedRoleForThisTab() !== "admin") return;
       document.querySelectorAll(".workspace-panel").forEach(panel => panel.classList.remove("active"));
       const targetPanel = document.getElementById("section-" + sectionName);
       if (targetPanel) targetPanel.classList.add("active");
@@ -1648,16 +2041,25 @@
         tile.classList.toggle("active", tile.getAttribute("data-section") === sectionName);
       });
       if (btnEl) btnEl.classList.add("active");
+      saveSubSection("admin", sectionName);
+
       if (sectionName === "live-flow") { renderAdminLiveFlow(); renderAdminNotServed(); }
       if (sectionName === "cashier-updates") renderCashierUpdates();
       if (sectionName === "feedback") renderFeedback();
       if (sectionName === "mistakes") renderAdminMistakes();
-      if (sectionName === "prompt-update") renderPromptResponses();
       if (sectionName === "lacking-items") renderLackingItems();
-      if (sectionName === "archive") renderArchive();
+      if (sectionName === "suppliers") renderSuppliers();
+      if (sectionName === "debts") renderDebts();
+      if (sectionName === "archive") {
+        const savedCat = localStorage.getItem(ARCHIVE_CAT_KEY) || "mistakes";
+        const catBtn = document.querySelector(`#archiveBodyLayout .archive-nav-btn[data-asec="${savedCat}"]`);
+        openArchiveCategory(savedCat, catBtn, false);
+      }
+      if (shouldFold) setSidebarCollapsed("admin", true);
     }
 
-    function openCashierSection(sectionName, btnEl) {
+    function openCashierSection(sectionName, btnEl, shouldFold = true) {
+      if (getLockedRoleForThisTab() && getLockedRoleForThisTab() !== "cashier") return;
       document.querySelectorAll(".cashier-panel").forEach(panel => panel.classList.remove("active"));
       const targetPanel = document.getElementById("csection-" + sectionName);
       if (targetPanel) targetPanel.classList.add("active");
@@ -1665,12 +2067,16 @@
         tile.classList.toggle("active", tile.getAttribute("data-csection") === sectionName);
       });
       if (btnEl) btnEl.classList.add("active");
+      saveSubSection("cashier", sectionName);
+
       if (sectionName === "orders") { renderCashierOrders(); renderCashierCreditOrders(); }
       if (sectionName === "lacking") renderCashierLackingSent();
       if (sectionName === "feedback") renderCashierFeedback();
+      if (shouldFold) setSidebarCollapsed("cashier", true);
     }
 
-    function openKitchenSection(sectionName, btnEl) {
+    function openKitchenSection(sectionName, btnEl, shouldFold = true) {
+      if (getLockedRoleForThisTab() && getLockedRoleForThisTab() !== "kitchen") return;
       document.querySelectorAll(".kitchen-panel").forEach(panel => panel.classList.remove("active"));
       const targetPanel = document.getElementById("ksection-" + sectionName);
       if (targetPanel) targetPanel.classList.add("active");
@@ -1678,11 +2084,15 @@
         tile.classList.toggle("active", tile.getAttribute("data-ksection") === sectionName);
       });
       if (btnEl) btnEl.classList.add("active");
+      saveSubSection("kitchen", sectionName);
+
       if (sectionName === "queue") renderKitchenOrders();
       if (sectionName === "notserved") renderKitchenNotServed();
+      if (shouldFold) setSidebarCollapsed("kitchen", true);
     }
 
-    function openServiceSection(sectionName, btnEl) {
+    function openServiceSection(sectionName, btnEl, shouldFold = true) {
+      if (getLockedRoleForThisTab() && getLockedRoleForThisTab() !== "service") return;
       document.querySelectorAll(".service-panel").forEach(panel => panel.classList.remove("active"));
       const targetPanel = document.getElementById("ssection-" + sectionName);
       if (targetPanel) targetPanel.classList.add("active");
@@ -1690,7 +2100,10 @@
         tile.classList.toggle("active", tile.getAttribute("data-ssection") === sectionName);
       });
       if (btnEl) btnEl.classList.add("active");
+      saveSubSection("service", sectionName);
+
       if (sectionName === "sent-orders") renderServiceOrders();
+      if (shouldFold) setSidebarCollapsed("service", true);
     }
 
     function renderAllMainAdmin() {
@@ -1701,12 +2114,13 @@
       renderAdminMistakes();
       renderAdminLiveFlow();
       renderAdminNotServed();
-      renderPromptResponses();
       renderLackingItems();
       renderArchive();
     }
 
-    /* ARCHIVE SYSTEM */
+    /* =========================================================================
+       ARCHIVE
+       ========================================================================= */
     function getArchive() {
       return JSON.parse(localStorage.getItem(ARCHIVE_KEY) || "null") || {
         mistakes: [],
@@ -1719,11 +2133,9 @@
         debts: []
       };
     }
-
     function saveArchive(arch) {
-      localStorage.setItem(ARCHIVE_KEY, JSON.stringify(arch));
+      writeSharedKey(ARCHIVE_KEY, arch);
     }
-
     function archiveItem(category, id) {
       const arch = getArchive();
       const map = {
@@ -1731,26 +2143,29 @@
         cashierUpdates: { key: CASHIER_UPDATES_KEY, render: renderCashierUpdates },
         orders: { key: ORDERS_KEY, render: renderAdminLiveFlow },
         notServed: { key: NOT_SERVED_KEY, render: renderAdminNotServed },
-        feedback: { key: "alfresco_deli_feedback", render: renderFeedback },
+        feedback: { key: FEEDBACK_KEY, render: renderFeedback },
         lacking: { key: LACKING_KEY, render: renderLackingItems },
         suppliers: { key: SUPPLIERS_KEY, render: renderSuppliers },
         debts: { key: DEBTS_KEY, render: renderDebts }
       };
       const cfg = map[category];
       if (!cfg) return;
-      const list = JSON.parse(localStorage.getItem(cfg.key) || "[]");
+      const list = readSharedArray(cfg.key);
       const found = list.find(x => x.id === id);
       if (!found) return;
       arch[category].unshift({ ...found, archivedAt: new Date().toLocaleString() });
       saveArchive(arch);
       const remaining = list.filter(x => x.id !== id);
-      localStorage.setItem(cfg.key, JSON.stringify(remaining));
+      writeSharedKey(cfg.key, remaining);
       cfg.render();
       if (category === "feedback") renderCashierFeedback();
-      if (category === "lacking") { renderCashierLackingSent(); syncContinuousLackingAlarm(); }
+      if (category === "lacking") {
+        renderCashierLackingSent();
+        lastNotifiedAdminSignature = computeAdminActivitySignature().sig;
+        evaluateMainAdminNotifications(false);
+      }
       renderArchive();
     }
-
     function renderArchive() {
       const arch = getArchive();
       const q = (document.getElementById("searchArchive")?.value || "").trim().toLowerCase();
@@ -1759,7 +2174,7 @@
         { id: "archive-cashier-updates", items: arch.cashierUpdates, label: u => `${u.shift || ""} · ${u.date || ""} — ${u.text || ""}` },
         { id: "archive-orders", items: arch.orders, label: o => `${o.spot || ""} · ${formatMoney(o.amount)} · ${o.food || ""} (${o.statusText || ""})` },
         { id: "archive-not-served", items: arch.notServed, label: n => `${n.spot || ""} · ${n.food || ""} · Reason: ${n.reason || ""} (${n.loggedAt || ""})` },
-        { id: "archive-feedback", items: arch.feedback, label: f => `${f.spot || "Guest"} · Service: ${f.service}, Food: ${f.food}, Overall: ${f.overall} ${f.comment || ""}` },
+        { id: "archive-feedback", items: arch.feedback, label: f => `${f.spot || "Guest"} · Service: ${f.service}, Food: ${f.food}, Overall: ${f.overall} ${f.actionTaken ? "· Action: " + f.actionTaken : ""} ${f.comment || ""}` },
         { id: "archive-lacking", items: arch.lacking, label: l => `${l.item || ""} (${l.note || ""}) · ${l.status || ""}` },
         { id: "archive-suppliers", items: arch.suppliers, label: s => `${s.name || ""} — Stock: ${s.stock || ""} ${s.contact || ""}` },
         { id: "archive-debts", items: arch.debts, label: d => `${d.party || ""} · Original: ${formatMoney(d.initialAmount)} · Paid: ${formatMoney(d.paidAmount)}` }
@@ -1783,7 +2198,9 @@
       });
     }
 
-    /* BLUETOOTH & IMMEDIATE RECEIPT PRINTING */
+    /* =========================================================================
+       BLUETOOTH & RECEIPT PRINTING
+       ========================================================================= */
     function renderBtUi(role) {
       const state = btState[role];
       const badge = document.getElementById(role + "BtBadge");
@@ -1803,7 +2220,6 @@
         .concat(state.devices.map(d => `<option value="${escapeHtml(d)}" ${state.selected === d ? "selected" : ""}>${escapeHtml(d)}</option>`))
         .join("");
     }
-
     function setBtPower(role, turnOn) {
       btState[role].on = turnOn;
       if (!turnOn) {
@@ -1813,25 +2229,18 @@
       saveBtState();
       renderBtUi(role);
     }
-
     async function scanBluetoothDevices(role) {
-      if (!btState[role].on) {
-        btState[role].on = true;
-      }
+      if (!btState[role].on) btState[role].on = true;
       if (!navigator.bluetooth || typeof navigator.bluetooth.requestDevice !== "function") {
         saveBtState();
         renderBtUi(role);
-        alert("Web Bluetooth scanning is not supported in this browser/context. Use a Chromium browser over HTTPS/localhost, or pair your printer via your device/OS print service.");
+        alert("Web Bluetooth scanning is not supported in this browser/context. Use a Chromium browser over HTTPS/localhost, or use your device print service.");
         return;
       }
       try {
-        const device = await navigator.bluetooth.requestDevice({
-          acceptAllDevices: true
-        });
+        const device = await navigator.bluetooth.requestDevice({ acceptAllDevices: true });
         const label = device.name ? device.name : `Bluetooth Printer (${device.id.slice(0, 8)})`;
-        if (!btState[role].devices.includes(label)) {
-          btState[role].devices.unshift(label);
-        }
+        if (!btState[role].devices.includes(label)) btState[role].devices.unshift(label);
         btState[role].selected = label;
         if (device.gatt) {
           const server = await device.gatt.connect();
@@ -1855,12 +2264,10 @@
         }
       }
     }
-
     function selectBtDevice(role, val) {
       btState[role].selected = val;
       saveBtState();
     }
-
     async function printReceiptImmediate(role, bodyText, isCustomerWelcome) {
       document.getElementById("receiptBodyText").textContent = bodyText;
       document.getElementById("receiptFooterWelcome").style.display = isCustomerWelcome ? "block" : "none";
@@ -1884,9 +2291,12 @@
       window.print();
     }
 
-    /* SERVICE TEAM ORDERS */
+    /* =========================================================================
+       SERVICE ORDERS
+       ========================================================================= */
     document.getElementById("serviceOrderForm").addEventListener("submit", function(e) {
       e.preventDefault();
+      if (getLockedRoleForThisTab() !== "service") return;
       const spot = document.getElementById("srvTableOrTakeaway").value.trim();
       const takenBy = document.getElementById("srvTakenBy").value.trim();
       const food = document.getElementById("srvFood").value.trim();
@@ -1907,19 +2317,19 @@
         paymentMethod: "",
         paidAt: ""
       };
-      const orders = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]");
+      const orders = readSharedArray(ORDERS_KEY);
       orders.unshift(order);
-      localStorage.setItem(ORDERS_KEY, JSON.stringify(orders));
+      writeSharedKey(ORDERS_KEY, orders);
       this.reset();
       renderServiceOrders();
       renderAdminLiveFlow();
-      playDistinctAlert("kitchen");
+      triggerNewOrderVoiceAndChime();
       alert("Order sent to Kitchen for preparation!");
     });
 
     function renderServiceOrders() {
-      const orders = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]");
-      const notServed = JSON.parse(localStorage.getItem(NOT_SERVED_KEY) || "[]");
+      const orders = readSharedArray(ORDERS_KEY);
+      const notServed = readSharedArray(NOT_SERVED_KEY);
       const container = document.getElementById("serviceOrdersList");
       const q = (document.getElementById("searchServiceOrders")?.value || "").trim().toLowerCase();
       if (!container) return;
@@ -1950,18 +2360,17 @@
       `).join("");
     }
 
-    /* KITCHEN WORKFLOW */
+    /* =========================================================================
+       KITCHEN
+       ========================================================================= */
     function initKitchenPortal() {
       renderBtUi("kitchen");
       renderKitchenOrders();
       renderKitchenNotServed();
-      const orders = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]").filter(o => o.stage === "kitchen");
-      if (orders.length > 0) playDistinctAlert("kitchen");
     }
-
     function renderKitchenOrders() {
       const q = (document.getElementById("searchKitchenOrders")?.value || "").trim().toLowerCase();
-      const orders = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]")
+      const orders = readSharedArray(ORDERS_KEY)
         .filter(o => o.stage === "kitchen")
         .filter(o => !q || `${o.spot} ${o.food} ${o.takenBy} ${o.amount}`.toLowerCase().includes(q));
       const container = document.getElementById("kitchenOrdersList");
@@ -1979,24 +2388,25 @@
             <div class="row-meta"><strong>Service Taken By:</strong> ${escapeHtml(o.takenBy)} · Sent: ${escapeHtml(o.sentAt)}</div>
             <div style="margin-top:10px; display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
               <button type="button" class="btn-green" onclick="markOrderServed(${o.id})">✓ Served &amp; Print</button>
-              <select id="reasonSel_${o.id}" style="width:auto; min-width:190px; margin-bottom:0; padding:8px 10px; font-size:13px;" onchange="toggleCustomReason(${o.id}, this.value)">
+              <select id="reasonSel_${o.id}" autocomplete="off" style="width:auto; min-width:190px; margin-bottom:0; padding:8px 10px; font-size:13px;" onchange="toggleCustomReason(${o.id}, this.value)">
                 ${reasonOpts}
               </select>
-              <input type="text" id="customReason_${o.id}" placeholder="Specify other reason..." style="display:none; width:auto; min-width:180px; margin-bottom:0; padding:8px 10px; font-size:13px;">
+              <input type="text" id="customReason_${o.id}" placeholder="Specify other reason..." autocomplete="off" autocorrect="off" spellcheck="false" style="display:none; width:auto; min-width:180px; margin-bottom:0; padding:8px 10px; font-size:13px;">
               <button type="button" class="btn-red" onclick="markOrderNotServed(${o.id})">✕ Not Served</button>
             </div>
           </div>
         `;
       }).join("");
     }
-
     function toggleCustomReason(id, val) {
       const inp = document.getElementById("customReason_" + id);
-      if (inp) inp.style.display = val === "Other" ? "inline-block" : "none";
+      if (inp) {
+        inp.style.display = val === "Other" ? "inline-block" : "none";
+        if (val !== "Other") inp.value = "";
+      }
     }
-
     async function markOrderServed(id) {
-      const allOrders = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]");
+      const allOrders = readSharedArray(ORDERS_KEY);
       const target = allOrders.find(o => o.id === id);
       if (!target) return;
       const receiptText =
@@ -2006,21 +2416,22 @@ Amount Total: ${formatMoney(target.amount)}`;
       target.stage = "awaiting_payment";
       target.statusText = "Served by Kitchen — Awaiting Payment at Cashier";
       target.servedAt = new Date().toLocaleString();
-      localStorage.setItem(ORDERS_KEY, JSON.stringify(allOrders));
+      writeSharedKey(ORDERS_KEY, allOrders);
       await printReceiptImmediate("kitchen", receiptText, false);
       renderKitchenOrders();
       renderCashierOrders();
       renderAdminLiveFlow();
-      playDistinctAlert("cashier");
+      triggerOrderCompleteVoiceAndDing();
     }
-
     function markOrderNotServed(id) {
-      const allOrders = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]");
+      const allOrders = readSharedArray(ORDERS_KEY);
       const target = allOrders.find(o => o.id === id);
       if (!target) return;
       const selVal = document.getElementById("reasonSel_" + id)?.value || "Other";
-      const customVal = (document.getElementById("customReason_" + id)?.value || "").trim();
+      const customInp = document.getElementById("customReason_" + id);
+      const customVal = (customInp?.value || "").trim();
       const reason = selVal === "Other" ? (customVal || "Other") : selVal;
+      if (customInp) customInp.value = "";
       const now = new Date();
       const dayName = now.toLocaleDateString(undefined, { weekday: "long" });
       const dateStr = now.toISOString().split("T")[0];
@@ -2037,20 +2448,19 @@ Amount Total: ${formatMoney(target.amount)}`;
         time: timeStr,
         loggedAt: `${dateStr} (${dayName}) ${timeStr}`
       };
-      const notServedList = JSON.parse(localStorage.getItem(NOT_SERVED_KEY) || "[]");
+      const notServedList = readSharedArray(NOT_SERVED_KEY);
       notServedList.unshift(notServedEntry);
-      localStorage.setItem(NOT_SERVED_KEY, JSON.stringify(notServedList));
+      writeSharedKey(NOT_SERVED_KEY, notServedList);
       const updatedOrders = allOrders.filter(o => o.id !== id);
-      localStorage.setItem(ORDERS_KEY, JSON.stringify(updatedOrders));
+      writeSharedKey(ORDERS_KEY, updatedOrders);
       renderKitchenOrders();
       renderKitchenNotServed();
       renderAdminLiveFlow();
       renderAdminNotServed();
     }
-
     function renderKitchenNotServed() {
       const q = (document.getElementById("searchKitchenNotServed")?.value || "").trim().toLowerCase();
-      const list = JSON.parse(localStorage.getItem(NOT_SERVED_KEY) || "[]")
+      const list = readSharedArray(NOT_SERVED_KEY)
         .filter(n => !q || `${n.spot} ${n.food} ${n.reason} ${n.loggedAt}`.toLowerCase().includes(q));
       const container = document.getElementById("kitchenNotServedList");
       if (!container) return;
@@ -2068,19 +2478,18 @@ Amount Total: ${formatMoney(target.amount)}`;
       `).join("");
     }
 
-    /* CASHIER ORDERS & PAYMENT WORKFLOW */
+    /* =========================================================================
+       CASHIER
+       ========================================================================= */
     function initCashierPortal() {
       const today = new Date().toISOString().split("T")[0];
       if (!document.getElementById("dayDate").value) document.getElementById("dayDate").value = today;
       if (!document.getElementById("nightDate").value) document.getElementById("nightDate").value = today;
       if (!document.getElementById("incDate").value) document.getElementById("incDate").value = today;
-      buildPromptStockChecklist();
       renderBtUi("cashier");
       renderCashierOrders();
       renderCashierCreditOrders();
       renderCashierLackingSent();
-      const awaiting = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]").filter(o => o.stage === "awaiting_payment");
-      if (awaiting.length > 0) playDistinctAlert("cashier");
       const drafts = JSON.parse(localStorage.getItem(CASHIER_DRAFT_KEY) || "null");
       if (drafts) {
         ["day", "night"].forEach(shift => {
@@ -2103,7 +2512,7 @@ Amount Total: ${formatMoney(target.amount)}`;
 
     function renderCashierOrders() {
       const q = (document.getElementById("searchCashierOrders")?.value || "").trim().toLowerCase();
-      const orders = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]")
+      const orders = readSharedArray(ORDERS_KEY)
         .filter(o => o.stage === "awaiting_payment")
         .filter(o => !q || `${o.spot} ${o.food} ${o.amount}`.toLowerCase().includes(q));
       const container = document.getElementById("cashierPendingOrdersList");
@@ -2118,7 +2527,7 @@ Amount Total: ${formatMoney(target.amount)}`;
           <div class="row-meta"><strong>Food Eaten:</strong> ${escapeHtml(o.food)}</div>
           <div class="row-meta">Served: ${escapeHtml(o.servedAt || o.sentAt)} · Service By: ${escapeHtml(o.takenBy)}</div>
           <div style="margin-top:10px; display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
-            <select id="payMethod_${o.id}" style="width:auto; min-width:150px; margin-bottom:0; padding:8px 10px; font-size:13px;">
+            <select id="payMethod_${o.id}" autocomplete="off" style="width:auto; min-width:150px; margin-bottom:0; padding:8px 10px; font-size:13px;">
               <option value="Cash">Paid in Cash</option>
               <option value="Till">Paid via Till</option>
             </select>
@@ -2128,10 +2537,10 @@ Amount Total: ${formatMoney(target.amount)}`;
             <div class="row-meta" style="font-weight:700; color:#b02a1e; margin-bottom:8px;">If Order Is To Be Paid Later:</div>
             <div class="form-grid-2">
               <div>
-                <input type="text" id="creditWho_${o.id}" placeholder="Who will pay (Required)" style="margin-bottom:8px;">
+                <input type="text" id="creditWho_${o.id}" placeholder="Who will pay (Required)" autocomplete="off" autocorrect="off" spellcheck="false" style="margin-bottom:8px;">
               </div>
               <div>
-                <input type="text" id="creditContact_${o.id}" placeholder="Contact of person to pay (Required)" style="margin-bottom:8px;">
+                <input type="text" id="creditContact_${o.id}" placeholder="Contact of person to pay (Required)" autocomplete="off" autocorrect="off" spellcheck="false" style="margin-bottom:8px;">
               </div>
             </div>
             <button type="button" class="btn-red" onclick="moveOrderToCredit(${o.id})">Save as To Be Paid Later</button>
@@ -2142,14 +2551,14 @@ Amount Total: ${formatMoney(target.amount)}`;
 
     async function settleKitchenOrderPaid(id) {
       const method = document.getElementById("payMethod_" + id)?.value || "Cash";
-      const allOrders = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]");
+      const allOrders = readSharedArray(ORDERS_KEY);
       const target = allOrders.find(o => o.id === id);
       if (!target) return;
       target.stage = "paid";
       target.statusText = `Paid (${method})`;
       target.paymentMethod = method;
       target.paidAt = new Date().toLocaleString();
-      localStorage.setItem(ORDERS_KEY, JSON.stringify(allOrders));
+      writeSharedKey(ORDERS_KEY, allOrders);
       const receiptBody =
 `Food Eaten: ${target.food}
 Amount Paid: ${formatMoney(target.amount)} (${method})`;
@@ -2159,21 +2568,24 @@ Amount Paid: ${formatMoney(target.amount)} (${method})`;
     }
 
     function moveOrderToCredit(id) {
-      const who = (document.getElementById("creditWho_" + id)?.value || "").trim();
-      const contact = (document.getElementById("creditContact_" + id)?.value || "").trim();
+      const whoInp = document.getElementById("creditWho_" + id);
+      const contactInp = document.getElementById("creditContact_" + id);
+      const who = (whoInp?.value || "").trim();
+      const contact = (contactInp?.value || "").trim();
       if (!who || !contact) {
         alert("Please enter both Who Will Pay and the Contact of the person to pay.");
         return;
       }
-      const allOrders = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]");
+      const allOrders = readSharedArray(ORDERS_KEY);
       const target = allOrders.find(o => o.id === id);
       if (!target) return;
       target.stage = "to_be_paid";
       target.statusText = `To Be Paid Later · Payer: ${who} (${contact})`;
       target.payerName = who;
       target.payerContact = contact;
-      localStorage.setItem(ORDERS_KEY, JSON.stringify(allOrders));
-      const creditList = JSON.parse(localStorage.getItem(CREDIT_ORDERS_KEY) || "[]");
+      writeSharedKey(ORDERS_KEY, allOrders);
+
+      const creditList = readSharedArray(CREDIT_ORDERS_KEY);
       creditList.unshift({
         id: target.id,
         spot: target.spot,
@@ -2183,7 +2595,9 @@ Amount Paid: ${formatMoney(target.amount)} (${method})`;
         payerContact: contact,
         savedAt: new Date().toLocaleString()
       });
-      localStorage.setItem(CREDIT_ORDERS_KEY, JSON.stringify(creditList));
+      writeSharedKey(CREDIT_ORDERS_KEY, creditList);
+      if (whoInp) whoInp.value = "";
+      if (contactInp) contactInp.value = "";
       renderCashierOrders();
       renderCashierCreditOrders();
       renderAdminLiveFlow();
@@ -2191,7 +2605,7 @@ Amount Paid: ${formatMoney(target.amount)} (${method})`;
 
     function renderCashierCreditOrders() {
       const q = (document.getElementById("searchCashierCredit")?.value || "").trim().toLowerCase();
-      const list = JSON.parse(localStorage.getItem(CREDIT_ORDERS_KEY) || "[]")
+      const list = readSharedArray(CREDIT_ORDERS_KEY)
         .filter(c => !q || `${c.spot} ${c.food} ${c.payerName} ${c.payerContact}`.toLowerCase().includes(q));
       const container = document.getElementById("cashierCreditOrdersList");
       if (!container) return;
@@ -2205,7 +2619,7 @@ Amount Paid: ${formatMoney(target.amount)} (${method})`;
           <div class="row-meta"><strong>Food Eaten:</strong> ${escapeHtml(c.food)}</div>
           <div class="row-meta"><strong>Payer:</strong> ${escapeHtml(c.payerName)} · <strong>Contact:</strong> ${escapeHtml(c.payerContact)}</div>
           <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-            <select id="clearMethod_${c.id}" style="width:auto; min-width:150px; margin-bottom:0; padding:8px 10px; font-size:13px;">
+            <select id="clearMethod_${c.id}" autocomplete="off" style="width:auto; min-width:150px; margin-bottom:0; padding:8px 10px; font-size:13px;">
               <option value="Cash">Paid in Cash</option>
               <option value="Till">Paid via Till</option>
             </select>
@@ -2221,11 +2635,12 @@ Amount Paid: ${formatMoney(target.amount)} (${method})`;
         alert("Select whether paid in Cash or Till.");
         return;
       }
-      const creditList = JSON.parse(localStorage.getItem(CREDIT_ORDERS_KEY) || "[]");
+      const creditList = readSharedArray(CREDIT_ORDERS_KEY);
       const item = creditList.find(c => c.id === id);
       const remainingCredit = creditList.filter(c => c.id !== id);
-      localStorage.setItem(CREDIT_ORDERS_KEY, JSON.stringify(remainingCredit));
-      const allOrders = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]");
+      writeSharedKey(CREDIT_ORDERS_KEY, remainingCredit);
+
+      const allOrders = readSharedArray(ORDERS_KEY);
       allOrders.forEach(o => {
         if (o.id === id) {
           o.stage = "paid";
@@ -2234,7 +2649,7 @@ Amount Paid: ${formatMoney(target.amount)} (${method})`;
           o.statusText = `Paid (${method}) — Cleared from To-Be-Paid`;
         }
       });
-      localStorage.setItem(ORDERS_KEY, JSON.stringify(allOrders));
+      writeSharedKey(ORDERS_KEY, allOrders);
       if (item) {
         const receiptBody =
 `Food Eaten: ${item.food}
@@ -2245,148 +2660,48 @@ Amount Paid: ${formatMoney(item.amount)} (${method})`;
       renderAdminLiveFlow();
     }
 
-    /* PROMPT UPDATE (MAIN ADMIN -> CASHIER POP-UP) */
-    function sendPromptUpdateToCashier() {
-      const note = (document.getElementById("adminPromptNote")?.value || "").trim();
-      const queue = JSON.parse(localStorage.getItem(PROMPT_QUEUE_KEY) || "[]");
-      queue.push({
-        id: Date.now(),
-        note: note || "Admin random check prompt",
-        sentAt: new Date().toLocaleString()
-      });
-      localStorage.setItem(PROMPT_QUEUE_KEY, JSON.stringify(queue));
-      document.getElementById("adminPromptNote").value = "";
-      alert("Prompt update sent to Cashier!");
-    }
-
-    function checkPendingCashierPrompt() {
-      if (document.getElementById("cashierBox").style.display !== "block") return;
-      const queue = JSON.parse(localStorage.getItem(PROMPT_QUEUE_KEY) || "[]");
-      if (queue.length === 0) return;
-      const nextPrompt = queue[0];
-      activePromptId = nextPrompt.id;
-      document.getElementById("promptModalMeta").textContent = `${nextPrompt.note} · Sent: ${nextPrompt.sentAt}`;
-      buildPromptStockChecklist();
-      document.getElementById("cashierPromptModal").classList.add("open");
-      playDistinctAlert("prompt");
-    }
-
-    function buildPromptStockChecklist() {
-      const box = document.getElementById("prStockChecklist");
-      if (!box) return;
-      box.innerHTML = STOCK_CHECKLIST_ITEMS.map((item, idx) => `
-        <label class="stock-check-item" for="prStock_${idx}">
-          <input type="checkbox" id="prStock_${idx}" value="${escapeHtml(item)}">
-          <span>${escapeHtml(item)}</span>
-        </label>
-      `).join("");
-    }
-
-    function togglePromptMissingStock() {
-      const val = document.getElementById("prStockState").value;
-      document.getElementById("prMissingStockBox").style.display =
-        val === "No, some stock is missing" ? "block" : "none";
-    }
-
-    document.getElementById("cashierPromptForm").addEventListener("submit", function(e) {
-      e.preventDefault();
-      const cash = parseFloat(document.getElementById("prCash").value);
-      const till = parseFloat(document.getElementById("prTill").value);
-      const businessWell = document.getElementById("prBusinessWell").value;
-      const stockState = document.getElementById("prStockState").value;
-      const otherStock = (document.getElementById("prStockOther").value || "").trim();
-      const selectedStock = Array.from(document.querySelectorAll("#prStockChecklist input[type='checkbox']:checked"))
-        .map(cb => cb.value);
-      if (otherStock) selectedStock.push(`Other: ${otherStock}`);
-      const submittedAt = new Date().toLocaleString();
-      const text =
-`[PROMPT UPDATE RESPONSE] — ${submittedAt}
-Cash: ${formatMoney(cash)} | Till: ${formatMoney(till)}
-Business Going On Well: ${businessWell}
-Stock Status: ${stockState}${selectedStock.length > 0 ? `\nMissing Stock: ${selectedStock.join(", ")}` : ""}`;
-      const responses = JSON.parse(localStorage.getItem(PROMPT_RESPONSES_KEY) || "[]");
-      responses.unshift({
-        id: Date.now(),
-        submittedAt,
-        text
-      });
-      localStorage.setItem(PROMPT_RESPONSES_KEY, JSON.stringify(responses));
-      const updates = JSON.parse(localStorage.getItem(CASHIER_UPDATES_KEY) || "[]");
-      updates.unshift({
-        id: Date.now() + 1,
-        shift: "PROMPT UPDATE",
-        date: new Date().toISOString().split("T")[0],
-        cashierName: "Cashier",
-        sentAt: submittedAt,
-        text
-      });
-      localStorage.setItem(CASHIER_UPDATES_KEY, JSON.stringify(updates));
-      const queue = JSON.parse(localStorage.getItem(PROMPT_QUEUE_KEY) || "[]").filter(p => p.id !== activePromptId);
-      localStorage.setItem(PROMPT_QUEUE_KEY, JSON.stringify(queue));
-      activePromptId = null;
-      this.reset();
-      document.getElementById("prMissingStockBox").style.display = "none";
-      document.getElementById("cashierPromptModal").classList.remove("open");
-      renderPromptResponses();
-      renderCashierUpdates();
-      checkPendingCashierPrompt();
-    });
-
-    function renderPromptResponses() {
-      const q = (document.getElementById("searchPromptResponses")?.value || "").trim().toLowerCase();
-      const list = JSON.parse(localStorage.getItem(PROMPT_RESPONSES_KEY) || "[]")
-        .filter(r => !q || `${r.text} ${r.submittedAt}`.toLowerCase().includes(q));
-      const container = document.getElementById("promptResponsesList");
-      if (!container) return;
-      if (list.length === 0) {
-        container.innerHTML = '<div class="row-meta" style="text-align:center; padding:12px;">No prompt responses submitted yet.</div>';
-        return;
-      }
-      container.innerHTML = list.map(r => `
-        <div class="update-text-box">
-          <div class="row-meta">Submitted: ${escapeHtml(r.submittedAt)}</div>
-          <pre class="update-text-pre">${escapeHtml(r.text)}</pre>
-        </div>
-      `).join("");
-    }
-
-    /* ITEMS LACKING */
+    /* =========================================================================
+       ITEMS LACKING
+       ========================================================================= */
     document.getElementById("cashierLackingForm").addEventListener("submit", function(e) {
       e.preventDefault();
-      const item = document.getElementById("lackItemName").value.trim();
-      const note = document.getElementById("lackItemNote").value.trim();
+      if (getLockedRoleForThisTab() !== "cashier") return;
+      const nameInp = document.getElementById("lackItemName");
+      const noteInp = document.getElementById("lackItemNote");
+      const item = nameInp.value.trim();
+      const note = noteInp.value.trim();
       if (!item) return;
-      const list = JSON.parse(localStorage.getItem(LACKING_KEY) || "[]");
+      const list = readSharedArray(LACKING_KEY);
       list.unshift({
         id: Date.now(),
         item,
         note,
-        sentAt: new Date().toLocaleString(),
-        status: "Pending Attention"
+        status: "Not Yet Worked On",
+        reportedAt: new Date().toLocaleString()
       });
-      localStorage.setItem(LACKING_KEY, JSON.stringify(list));
-      this.reset();
+      writeSharedKey(LACKING_KEY, list);
+      nameInp.value = "";
+      noteInp.value = "";
       renderCashierLackingSent();
       renderLackingItems();
-      syncContinuousLackingAlarm();
       alert("Lacking item sent to Main Admin!");
     });
 
     function renderCashierLackingSent() {
       const q = (document.getElementById("searchCashierLacking")?.value || "").trim().toLowerCase();
-      const list = JSON.parse(localStorage.getItem(LACKING_KEY) || "[]")
+      const list = readSharedArray(LACKING_KEY)
         .filter(x => !q || `${x.item} ${x.note} ${x.status}`.toLowerCase().includes(q));
       const container = document.getElementById("cashierLackingSentList");
       if (!container) return;
       if (list.length === 0) {
-        container.innerHTML = '<div class="row-meta" style="text-align:center; padding:12px;">No lacking items reported.</div>';
+        container.innerHTML = '<div class="row-meta" style="text-align:center; padding:12px;">No lacking items reported yet.</div>';
         return;
       }
       container.innerHTML = list.map(x => `
         <div class="row-card">
           <div>
             <div class="row-title">${escapeHtml(x.item)}</div>
-            ${x.note ? `<div class="row-meta">${escapeHtml(x.note)}</div>` : ""}
+            <div class="row-meta">${x.note ? escapeHtml(x.note) + " · " : ""}Reported: ${escapeHtml(x.reportedAt)}</div>
             <span class="${x.status === "Being Worked On" ? "pill-paid" : "pill-unpaid"}">${escapeHtml(x.status)}</span>
           </div>
         </div>
@@ -2395,7 +2710,7 @@ Stock Status: ${stockState}${selectedStock.length > 0 ? `\nMissing Stock: ${sele
 
     function renderLackingItems() {
       const q = (document.getElementById("searchLackingItems")?.value || "").trim().toLowerCase();
-      const list = JSON.parse(localStorage.getItem(LACKING_KEY) || "[]")
+      const list = readSharedArray(LACKING_KEY)
         .filter(x => !q || `${x.item} ${x.note} ${x.status}`.toLowerCase().includes(q));
       const container = document.getElementById("adminLackingList");
       if (!container) return;
@@ -2404,20 +2719,17 @@ Stock Status: ${stockState}${selectedStock.length > 0 ? `\nMissing Stock: ${sele
         return;
       }
       container.innerHTML = list.map(x => {
-        const working = x.status === "Being Worked On";
+        const isWorking = x.status === "Being Worked On";
         return `
-          <div class="order-card ${working ? "ready-pay" : "not-served"}">
-            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap;">
-              <div>
-                <div class="row-title">${escapeHtml(x.item)}</div>
-                ${x.note ? `<div class="row-meta">${escapeHtml(x.note)}</div>` : ""}
-                <div class="row-meta">Reported: ${escapeHtml(x.sentAt)}</div>
-                <span class="${working ? "pill-paid" : "pill-unpaid"}">${escapeHtml(x.status)}</span>
-              </div>
-              <div>
-                ${!working ? `<button type="button" class="btn-green" onclick="markLackingBeingWorkedOn(${x.id})">Being Worked On</button>` : ""}
-                <button type="button" class="btn-archive" onclick="archiveItem('lacking', ${x.id})">Archive</button>
-              </div>
+          <div class="row-card">
+            <div>
+              <div class="row-title">${escapeHtml(x.item)}</div>
+              <div class="row-meta">${x.note ? escapeHtml(x.note) + " · " : ""}Reported: ${escapeHtml(x.reportedAt)}</div>
+              <span class="${isWorking ? "pill-paid" : "pill-unpaid"}">${escapeHtml(x.status)}</span>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              ${!isWorking ? `<button type="button" class="btn-green" onclick="markLackingBeingWorkedOn(${x.id})">✓ Being Worked On</button>` : ""}
+              <button type="button" class="btn-archive" onclick="archiveItem('lacking', ${x.id})">Archive</button>
             </div>
           </div>
         `;
@@ -2425,45 +2737,343 @@ Stock Status: ${stockState}${selectedStock.length > 0 ? `\nMissing Stock: ${sele
     }
 
     function markLackingBeingWorkedOn(id) {
-      const list = JSON.parse(localStorage.getItem(LACKING_KEY) || "[]");
+      const list = readSharedArray(LACKING_KEY);
       list.forEach(item => {
         if (item.id === id) item.status = "Being Worked On";
       });
-      localStorage.setItem(LACKING_KEY, JSON.stringify(list));
+      writeSharedKey(LACKING_KEY, list);
       renderLackingItems();
       renderCashierLackingSent();
-      syncContinuousLackingAlarm();
+      lastNotifiedAdminSignature = computeAdminActivitySignature().sig;
+      if (!list.some(i => i.status !== "Being Worked On")) {
+        stopAllAlarms();
+      }
     }
 
-    /* MAIN ADMIN LIVE VIEWS */
+    /* =========================================================================
+       DAY & NIGHT SHIFTS
+       ========================================================================= */
+    function updateShiftTotals(shift) {
+      const openTill = parseFloat(document.getElementById(shift + "OpenTill")?.value) || 0;
+      const openCash = parseFloat(document.getElementById(shift + "OpenCash")?.value) || 0;
+      const closeTill = parseFloat(document.getElementById(shift + "CloseTill")?.value) || 0;
+      const closeCash = parseFloat(document.getElementById(shift + "CloseCash")?.value) || 0;
+      document.getElementById(shift + "OpenTotal").textContent = formatMoney(openTill + openCash);
+      document.getElementById(shift + "CloseTotal").textContent = formatMoney(closeTill + closeCash);
+      saveCashierDrafts();
+    }
+    function setExpensePaymentStatus(shift, isNotPaid) {
+      shiftState[shift].notPaid = isNotPaid;
+      document.getElementById(shift + "PaidBtn").classList.toggle("selected", !isNotPaid);
+      document.getElementById(shift + "NotPaidBtn").classList.toggle("unpaid-selected", isNotPaid);
+      document.getElementById(shift + "PaidSourceWrap").style.display = isNotPaid ? "none" : "block";
+      document.getElementById(shift + "UnpaidBox").classList.toggle("show", isNotPaid);
+      if (isNotPaid) {
+        shiftState[shift].source = "";
+        document.querySelectorAll(`#${shift}SourcePills .source-btn`).forEach(b => b.classList.remove("selected"));
+      }
+    }
+    function selectExpenseSource(shift, src, btnEl) {
+      shiftState[shift].source = src;
+      document.querySelectorAll(`#${shift}SourcePills .source-btn`).forEach(b => b.classList.remove("selected"));
+      if (btnEl) btnEl.classList.add("selected");
+    }
+    function addShiftExpense(shift) {
+      const itemInp = document.getElementById(shift + "ExpItem");
+      const amtInp = document.getElementById(shift + "ExpAmount");
+      const item = itemInp.value.trim();
+      const amount = parseFloat(amtInp.value);
+      if (!item || isNaN(amount) || amount <= 0) {
+        alert("Enter a valid expense description and amount.");
+        return;
+      }
+      if (shiftState[shift].notPaid) {
+        const who = (document.getElementById(shift + "NotPaidBy").value || "").trim();
+        const why = (document.getElementById(shift + "NotPaidWhy").value || "").trim();
+        if (!who || !why) {
+          alert("Enter both Not Paid By Who and Why Not Paid.");
+          return;
+        }
+        shiftState[shift].expenses.push({
+          id: Date.now(),
+          item,
+          amount: Number(amount.toFixed(2)),
+          paid: false,
+          source: "Not Paid",
+          notPaidBy: who,
+          notPaidWhy: why
+        });
+        document.getElementById(shift + "NotPaidBy").value = "";
+        document.getElementById(shift + "NotPaidWhy").value = "";
+      } else {
+        if (!shiftState[shift].source) {
+          alert("Select which source the money was used from (Lilian, Cash, or Till).");
+          return;
+        }
+        shiftState[shift].expenses.push({
+          id: Date.now(),
+          item,
+          amount: Number(amount.toFixed(2)),
+          paid: true,
+          source: shiftState[shift].source,
+          notPaidBy: "",
+          notPaidWhy: ""
+        });
+      }
+      itemInp.value = "";
+      amtInp.value = "";
+      renderShiftExpenses(shift);
+      saveCashierDrafts();
+    }
+    function removeShiftExpense(shift, id) {
+      shiftState[shift].expenses = shiftState[shift].expenses.filter(e => e.id !== id);
+      renderShiftExpenses(shift);
+      saveCashierDrafts();
+    }
+    function renderShiftExpenses(shift) {
+      const list = shiftState[shift].expenses;
+      const container = document.getElementById(shift + "ExpenseList");
+      if (!container) return;
+      if (list.length === 0) {
+        container.innerHTML = '<div class="row-meta">No expenses added yet.</div>';
+        return;
+      }
+      container.innerHTML = list.map(e => `
+        <div class="row-card">
+          <div>
+            <div class="row-title">${escapeHtml(e.item)} — ${formatMoney(e.amount)}</div>
+            <div class="row-meta">${e.paid ? `Paid from: <strong>${escapeHtml(e.source)}</strong>` : `Not Paid · By: <strong>${escapeHtml(e.notPaidBy)}</strong> · Why: ${escapeHtml(e.notPaidWhy)}`}</div>
+          </div>
+          <button type="button" class="btn-red" onclick="removeShiftExpense('${shift}', ${e.id})">Remove</button>
+        </div>
+      `).join("");
+    }
+    function saveCashierDrafts() {
+      const payload = {
+        day: {
+          cashierName: document.getElementById("dayCashierName")?.value || "",
+          openTill: parseFloat(document.getElementById("dayOpenTill")?.value) || 0,
+          openCash: parseFloat(document.getElementById("dayOpenCash")?.value) || 0,
+          closeTill: parseFloat(document.getElementById("dayCloseTill")?.value) || 0,
+          closeCash: parseFloat(document.getElementById("dayCloseCash")?.value) || 0,
+          expenses: shiftState.day.expenses
+        },
+        night: {
+          cashierName: document.getElementById("nightCashierName")?.value || "",
+          openTill: parseFloat(document.getElementById("nightOpenTill")?.value) || 0,
+          openCash: parseFloat(document.getElementById("nightOpenCash")?.value) || 0,
+          closeTill: parseFloat(document.getElementById("nightCloseTill")?.value) || 0,
+          closeCash: parseFloat(document.getElementById("nightCloseCash")?.value) || 0,
+          expenses: shiftState.night.expenses
+        }
+      };
+      localStorage.setItem(CASHIER_DRAFT_KEY, JSON.stringify(payload));
+    }
+    function sendShiftToMainAdmin(shift) {
+      const cashierName = (document.getElementById(shift + "CashierName")?.value || "").trim();
+      if (!cashierName) {
+        alert("Cashier Name is required before sending the shift report.");
+        document.getElementById(shift + "CashierName")?.focus();
+        return;
+      }
+      const dateStr = document.getElementById(shift + "Date").value || new Date().toISOString().split("T")[0];
+      const openTill = parseFloat(document.getElementById(shift + "OpenTill").value) || 0;
+      const openCash = parseFloat(document.getElementById(shift + "OpenCash").value) || 0;
+      const closeTill = parseFloat(document.getElementById(shift + "CloseTill").value) || 0;
+      const closeCash = parseFloat(document.getElementById(shift + "CloseCash").value) || 0;
+      const openTotal = openTill + openCash;
+      const closeTotal = closeTill + closeCash;
+      const expenses = shiftState[shift].expenses || [];
+      const totalExp = expenses.reduce((sum, x) => sum + x.amount, 0);
+      const expLines = expenses.length === 0
+        ? "  None"
+        : expenses.map(e => e.paid
+            ? `  - ${e.item}: ${formatMoney(e.amount)} [Paid from: ${e.source}]`
+            : `  - ${e.item}: ${formatMoney(e.amount)} [NOT PAID · By: ${e.notPaidBy} · Reason: ${e.notPaidWhy}]`
+          ).join("\n");
+      const shiftLabel = shift === "day" ? "DAY SHIFT" : "NIGHT SHIFT";
+      const sentAt = new Date().toLocaleString();
+      const reportText =
+`[${shiftLabel}] — Date: ${dateStr} · Cashier: ${cashierName} (Sent: ${sentAt})
+Opening Valuation: Till ${formatMoney(openTill)} + Cash ${formatMoney(openCash)} = ${formatMoney(openTotal)}
+Closing Valuation: Till ${formatMoney(closeTill)} + Cash ${formatMoney(closeCash)} = ${formatMoney(closeTotal)}
+Total Expenses (${expenses.length}): ${formatMoney(totalExp)}
+${expLines}`;
+      const updates = readSharedArray(CASHIER_UPDATES_KEY);
+      updates.unshift({
+        id: Date.now(),
+        shift: shiftLabel,
+        date: dateStr,
+        cashierName,
+        sentAt,
+        text: reportText
+      });
+      writeSharedKey(CASHIER_UPDATES_KEY, updates);
+
+      shiftState[shift].expenses = [];
+      document.getElementById(shift + "OpenTill").value = 0;
+      document.getElementById(shift + "OpenCash").value = 0;
+      document.getElementById(shift + "CloseTill").value = 0;
+      document.getElementById(shift + "CloseCash").value = 0;
+      updateShiftTotals(shift);
+      renderShiftExpenses(shift);
+      renderCashierUpdates();
+      alert(`${shiftLabel} report sent to Main Admin!`);
+    }
+
+    /* =========================================================================
+       MISTAKES & ACCIDENTS
+       ========================================================================= */
+    function setIncidentChargeable(yes) {
+      incidentChargeable = yes;
+      document.getElementById("incChargeYesBtn").classList.toggle("selected", yes);
+      document.getElementById("incChargeNoBtn").classList.toggle("unpaid-selected", !yes);
+      document.getElementById("incChargeAmountArea").style.display = yes ? "block" : "none";
+      if (!yes) document.getElementById("incAmount").value = "";
+    }
+    function setIncidentAmountMode(mode) {
+      incidentAmountMode = mode;
+      document.getElementById("incAmountModeBtn").classList.toggle("selected", mode === "amount");
+      document.getElementById("incLilianModeBtn").classList.toggle("selected", mode === "lilian");
+      document.getElementById("incAmountInputWrap").style.display = mode === "amount" ? "block" : "none";
+      if (mode !== "amount") document.getElementById("incAmount").value = "";
+    }
+    function sendMistakeToMainAdmin() {
+      const shift = document.getElementById("incShift").value;
+      const dateStr = document.getElementById("incDate").value || new Date().toISOString().split("T")[0];
+      const person = document.getElementById("incPerson").value.trim();
+      const reportedBy = document.getElementById("incReportedBy").value.trim();
+      const desc = document.getElementById("incDesc").value.trim();
+      if (!person || !reportedBy || !desc) {
+        alert("Please fill in Who Did It, Cashier Reporting, and the Mistake / Accident Description.");
+        return;
+      }
+      let chargeText = "Not Chargeable";
+      if (incidentChargeable) {
+        if (incidentAmountMode === "lilian") {
+          chargeText = "Chargeable — To Be Decided by Lilian";
+        } else {
+          const amt = parseFloat(document.getElementById("incAmount").value);
+          if (isNaN(amt) || amt <= 0) {
+            alert("Enter a valid charge amount or choose 'To Be Decided by Lilian'.");
+            return;
+          }
+          chargeText = `Chargeable — Amount: ${formatMoney(amt)}`;
+        }
+      }
+      const sentAt = new Date().toLocaleString();
+      const text =
+`[${shift}] — Date: ${dateStr} (Reported: ${sentAt})
+Who Did It: ${person} · Reported By: ${reportedBy}
+Details: ${desc}
+Status: ${chargeText}`;
+      const mistakes = readSharedArray(MISTAKES_KEY);
+      mistakes.unshift({
+        id: Date.now(),
+        shift,
+        date: dateStr,
+        person,
+        reportedBy,
+        desc,
+        chargeText,
+        sentAt,
+        text
+      });
+      writeSharedKey(MISTAKES_KEY, mistakes);
+      document.getElementById("incPerson").value = "";
+      document.getElementById("incReportedBy").value = "";
+      document.getElementById("incDesc").value = "";
+      document.getElementById("incAmount").value = "";
+      renderAdminMistakes();
+      alert("Mistake / Accident report sent to Main Admin Mistakes tab.");
+    }
+    function renderAdminMistakes() {
+      const q = (document.getElementById("searchAdminMistakes")?.value || "").trim().toLowerCase();
+      const list = readSharedArray(MISTAKES_KEY)
+        .filter(m => !q || `${m.text} ${m.person} ${m.desc} ${m.shift}`.toLowerCase().includes(q));
+      const container = document.getElementById("adminMistakesList");
+      if (!container) return;
+      if (list.length === 0) {
+        container.innerHTML = '<div class="row-meta" style="text-align:center; padding:16px;">No mistakes or accidents reported yet.</div>';
+        return;
+      }
+      container.innerHTML = list.map(m => `
+        <div class="update-text-box incident-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="pill-info">${escapeHtml(m.shift)} · ${escapeHtml(m.date)}</span>
+            <button type="button" class="btn-archive" onclick="archiveItem('mistakes', ${m.id})">Archive</button>
+          </div>
+          <pre class="update-text-pre">${escapeHtml(m.text)}</pre>
+        </div>
+      `).join("");
+    }
+    function renderCashierUpdates() {
+      const q = (document.getElementById("searchCashierUpdates")?.value || "").trim().toLowerCase();
+      const list = readSharedArray(CASHIER_UPDATES_KEY)
+        .filter(u => !q || `${u.text} ${u.shift} ${u.cashierName} ${u.date}`.toLowerCase().includes(q));
+      const container = document.getElementById("cashierUpdatesList");
+      if (!container) return;
+      if (list.length === 0) {
+        container.innerHTML = '<div class="row-meta" style="text-align:center; padding:16px;">No cashier updates sent yet.</div>';
+        return;
+      }
+      container.innerHTML = list.map(u => `
+        <div class="update-text-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="pill-paid">${escapeHtml(u.shift)} · ${escapeHtml(u.date || "")}</span>
+            <button type="button" class="btn-archive" onclick="archiveItem('cashierUpdates', ${u.id})">Archive</button>
+          </div>
+          <pre class="update-text-pre">${escapeHtml(u.text)}</pre>
+        </div>
+      `).join("");
+    }
+    function downloadCashierUpdates() {
+      const list = readSharedArray(CASHIER_UPDATES_KEY);
+      if (list.length === 0) {
+        alert("No cashier updates to download.");
+        return;
+      }
+      const content = list.map(u => u.text).join("\n\n----------------------------------------\n\n");
+      const blob = new Blob([content], { type: "text/plain;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "alfresco-cashier-updates.txt";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    /* =========================================================================
+       MAIN ADMIN LIVE FLOW & NOT SERVED
+       ========================================================================= */
     function renderAdminLiveFlow() {
       const q = (document.getElementById("searchLiveOrders")?.value || "").trim().toLowerCase();
-      const orders = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]")
+      const orders = readSharedArray(ORDERS_KEY)
         .filter(o => !q || `${o.spot} ${o.food} ${o.takenBy} ${o.statusText} ${o.amount}`.toLowerCase().includes(q));
       const container = document.getElementById("adminLiveOrdersList");
       if (!container) return;
       if (orders.length === 0) {
-        container.innerHTML = '<div class="row-meta" style="text-align:center; padding:16px;">No orders recorded by service or kitchen yet.</div>';
+        container.innerHTML = '<div class="row-meta" style="text-align:center; padding:14px;">No orders in system yet.</div>';
         return;
       }
-      container.innerHTML = orders.map(o => `
-        <div class="update-text-box kitchen-box">
-          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:wrap;">
+      container.innerHTML = orders.map(o => {
+        const badgeClass = o.stage === "paid" ? "pill-paid" : (o.stage === "to_be_paid" ? "pill-unpaid" : "pill-info");
+        return `
+          <div class="row-card">
             <div>
-              <div class="row-title">${escapeHtml(o.spot)} — ${formatMoney(o.amount)}</div>
+              <div class="row-title">${escapeHtml(o.spot)} · Total: ${formatMoney(o.amount)}</div>
               <div class="row-meta"><strong>Food:</strong> ${escapeHtml(o.food)} · <strong>Service By:</strong> ${escapeHtml(o.takenBy)}</div>
-              <span class="pill-info">${escapeHtml(o.statusText || o.stage)}</span>
-              ${o.paidAt ? `<span class="pill-paid">Settled: ${escapeHtml(o.paidAt)}</span>` : ""}
+              <div class="row-meta">Sent: ${escapeHtml(o.sentAt)}${o.servedAt ? ` · Served: ${escapeHtml(o.servedAt)}` : ""}${o.paidAt ? ` · Paid: ${escapeHtml(o.paidAt)}` : ""}</div>
+              <span class="${badgeClass}">${escapeHtml(o.statusText)}</span>
             </div>
             <button type="button" class="btn-archive" onclick="archiveItem('orders', ${o.id})">Archive</button>
           </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
     }
-
     function renderAdminNotServed() {
       const q = (document.getElementById("searchAdminNotServed")?.value || "").trim().toLowerCase();
-      const list = JSON.parse(localStorage.getItem(NOT_SERVED_KEY) || "[]")
+      const list = readSharedArray(NOT_SERVED_KEY)
         .filter(n => !q || `${n.spot} ${n.food} ${n.reason} ${n.loggedAt}`.toLowerCase().includes(q));
       const container = document.getElementById("adminNotServedList");
       if (!container) return;
@@ -2472,397 +3082,52 @@ Stock Status: ${stockState}${selectedStock.length > 0 ? `\nMissing Stock: ${sele
         return;
       }
       container.innerHTML = list.map(n => `
-        <div class="update-text-box incident-box">
-          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:wrap;">
-            <div>
-              <div class="row-title">${escapeHtml(n.spot)} — ${formatMoney(n.amount)}</div>
-              <div class="row-meta"><strong>Food:</strong> ${escapeHtml(n.food)} · <strong>Reason:</strong> ${escapeHtml(n.reason)}</div>
-              <div class="row-meta"><strong>Logged:</strong> ${escapeHtml(n.loggedAt)}</div>
-            </div>
-            <button type="button" class="btn-archive" onclick="archiveItem('notServed', ${n.id})">Archive</button>
-          </div>
-        </div>
-      `).join("");
-    }
-
-    /* SHIFT REPORTS, MISTAKES, SUPPLIERS, DEBTS, CALCULATOR, FEEDBACK */
-    function saveCashierDrafts() {
-      const data = {};
-      ["day", "night"].forEach(shift => {
-        data[shift] = {
-          cashierName: document.getElementById(shift + "CashierName").value.trim(),
-          openTill: parseFloat(document.getElementById(shift + "OpenTill").value) || 0,
-          openCash: parseFloat(document.getElementById(shift + "OpenCash").value) || 0,
-          closeTill: parseFloat(document.getElementById(shift + "CloseTill").value) || 0,
-          closeCash: parseFloat(document.getElementById(shift + "CloseCash").value) || 0,
-          expenses: shiftState[shift].expenses
-        };
-      });
-      localStorage.setItem(CASHIER_DRAFT_KEY, JSON.stringify(data));
-    }
-
-    function updateShiftTotals(shift) {
-      const openTill = parseFloat(document.getElementById(shift + "OpenTill").value) || 0;
-      const openCash = parseFloat(document.getElementById(shift + "OpenCash").value) || 0;
-      const closeTill = parseFloat(document.getElementById(shift + "CloseTill").value) || 0;
-      const closeCash = parseFloat(document.getElementById(shift + "CloseCash").value) || 0;
-      document.getElementById(shift + "OpenTotal").textContent = formatMoney(openTill + openCash);
-      document.getElementById(shift + "CloseTotal").textContent = formatMoney(closeTill + closeCash);
-      saveCashierDrafts();
-    }
-
-    function selectExpenseSource(shift, source, btnEl) {
-      shiftState[shift].source = source;
-      const wrap = document.getElementById(shift + "SourcePills");
-      wrap.querySelectorAll(".source-btn").forEach(b => b.classList.remove("selected"));
-      btnEl.classList.add("selected");
-    }
-
-    function setExpensePaymentStatus(shift, isNotPaid) {
-      shiftState[shift].notPaid = isNotPaid;
-      const paidBtn = document.getElementById(shift + "PaidBtn");
-      const notPaidBtn = document.getElementById(shift + "NotPaidBtn");
-      const box = document.getElementById(shift + "UnpaidBox");
-      const sourceWrap = document.getElementById(shift + "PaidSourceWrap");
-      if (isNotPaid) {
-        paidBtn.classList.remove("selected");
-        notPaidBtn.classList.add("unpaid-selected");
-        box.classList.add("show");
-        sourceWrap.style.display = "none";
-        shiftState[shift].source = "";
-        document.getElementById(shift + "SourcePills").querySelectorAll(".source-btn").forEach(b => b.classList.remove("selected"));
-      } else {
-        notPaidBtn.classList.remove("unpaid-selected");
-        paidBtn.classList.add("selected");
-        box.classList.remove("show");
-        sourceWrap.style.display = "block";
-      }
-    }
-
-    function addShiftExpense(shift) {
-      const descEl = document.getElementById(shift + "ExpItem");
-      const amtEl = document.getElementById(shift + "ExpAmount");
-      const desc = descEl.value.trim();
-      const amount = parseFloat(amtEl.value);
-      const source = shiftState[shift].source;
-      const isNotPaid = shiftState[shift].notPaid;
-      const notPaidByEl = document.getElementById(shift + "NotPaidBy");
-      const notPaidWhyEl = document.getElementById(shift + "NotPaidWhy");
-      const notPaidBy = notPaidByEl.value.trim();
-      const notPaidWhy = notPaidWhyEl.value.trim();
-      if (!desc) { alert("Please enter the expense description."); return; }
-      if (isNaN(amount) || amount <= 0) { alert("Please enter a valid expense amount."); return; }
-      if (!isNotPaid && !source) { alert("Please click whether the money used was from Lilian, Cash, or Till."); return; }
-      if (isNotPaid && (!notPaidBy || !notPaidWhy)) {
-        alert("Because Not Paid is selected, please fill in both 'Not Paid By Who' and 'Why Not Paid'.");
-        return;
-      }
-      shiftState[shift].expenses.push({
-        id: Date.now() + Math.random(),
-        desc,
-        amount: Number(amount.toFixed(2)),
-        source: isNotPaid ? "" : source,
-        notPaid: isNotPaid,
-        notPaidBy: isNotPaid ? notPaidBy : "",
-        notPaidWhy: isNotPaid ? notPaidWhy : ""
-      });
-      descEl.value = "";
-      amtEl.value = "";
-      notPaidByEl.value = "";
-      notPaidWhyEl.value = "";
-      shiftState[shift].source = "";
-      document.getElementById(shift + "SourcePills").querySelectorAll(".source-btn").forEach(b => b.classList.remove("selected"));
-      setExpensePaymentStatus(shift, false);
-      saveCashierDrafts();
-      renderShiftExpenses(shift);
-    }
-
-    function renderShiftExpenses(shift) {
-      const container = document.getElementById(shift + "ExpenseList");
-      const list = shiftState[shift].expenses;
-      if (list.length === 0) {
-        container.innerHTML = '<div class="row-meta" style="text-align:center; padding:8px;">No expenses recorded for this shift yet.</div>';
-        return;
-      }
-      const totalExp = list.reduce((sum, item) => sum + item.amount, 0);
-      container.innerHTML = list.map(item => `
         <div class="row-card">
           <div>
-            <div class="row-title">${escapeHtml(item.desc)} — ${formatMoney(item.amount)}</div>
-            ${item.notPaid
-              ? `<span class="pill-unpaid">Not Paid · By: ${escapeHtml(item.notPaidBy)} (${escapeHtml(item.notPaidWhy)})</span>`
-              : `<span class="pill-info">Source: ${escapeHtml(item.source)}</span><span class="pill-paid">Paid</span>`
-            }
+            <div class="row-title">${escapeHtml(n.spot)} — ${formatMoney(n.amount)}</div>
+            <div class="row-meta"><strong>Food:</strong> ${escapeHtml(n.food)} · <strong>Reason:</strong> ${escapeHtml(n.reason)}</div>
+            <span class="pill-unpaid">${escapeHtml(n.loggedAt)}</span>
           </div>
-        </div>
-      `).join("") + `
-        <div class="val-total-bar" style="margin-top:6px;">
-          <span>Total ${shift === "day" ? "Day" : "Night"} Expenses</span>
-          <span class="num">${formatMoney(totalExp)}</span>
-        </div>
-      `;
-    }
-
-    function clearShiftForm(shift) {
-      document.getElementById(shift + "CashierName").value = "";
-      document.getElementById(shift + "OpenTill").value = "0";
-      document.getElementById(shift + "OpenCash").value = "0";
-      document.getElementById(shift + "CloseTill").value = "0";
-      document.getElementById(shift + "CloseCash").value = "0";
-      document.getElementById(shift + "ExpItem").value = "";
-      document.getElementById(shift + "ExpAmount").value = "";
-      document.getElementById(shift + "NotPaidBy").value = "";
-      document.getElementById(shift + "NotPaidWhy").value = "";
-      shiftState[shift].source = "";
-      shiftState[shift].expenses = [];
-      document.getElementById(shift + "SourcePills").querySelectorAll(".source-btn").forEach(b => b.classList.remove("selected"));
-      setExpensePaymentStatus(shift, false);
-      updateShiftTotals(shift);
-      renderShiftExpenses(shift);
-      saveCashierDrafts();
-    }
-
-    function sendShiftToMainAdmin(shift) {
-      const cashierName = document.getElementById(shift + "CashierName").value.trim();
-      if (!cashierName) {
-        alert("Please write the cashier's name before sending the shift report.");
-        document.getElementById(shift + "CashierName").focus();
-        return;
-      }
-      const shiftLabel = shift === "day" ? "DAY SHIFT" : "NIGHT SHIFT";
-      const dateVal = document.getElementById(shift + "Date").value || new Date().toISOString().split("T")[0];
-      const openTill = parseFloat(document.getElementById(shift + "OpenTill").value) || 0;
-      const openCash = parseFloat(document.getElementById(shift + "OpenCash").value) || 0;
-      const openTotal = openTill + openCash;
-      const closeTill = parseFloat(document.getElementById(shift + "CloseTill").value) || 0;
-      const closeCash = parseFloat(document.getElementById(shift + "CloseCash").value) || 0;
-      const closeTotal = closeTill + closeCash;
-      const expenses = shiftState[shift].expenses;
-      const totalExp = expenses.reduce((sum, e) => sum + e.amount, 0);
-      let expLines = "  None recorded";
-      if (expenses.length > 0) {
-        expLines = expenses.map((e, i) => {
-          const statusPart = e.notPaid
-            ? `NOT PAID | By: ${e.notPaidBy} | Why: ${e.notPaidWhy}`
-            : `PAID [From: ${e.source}]`;
-          return `  ${i + 1}. ${e.desc}: ${formatMoney(e.amount)} (${statusPart})`;
-        }).join("\n");
-      }
-      const reportText =
-`[${shiftLabel} UPDATE] — Date: ${dateVal}
-Cashier: ${cashierName} | Sent: ${new Date().toLocaleString()}
-OPENING VALUATION:
-  Till: ${formatMoney(openTill)} | Cash: ${formatMoney(openCash)} | Total: ${formatMoney(openTotal)}
-CLOSING VALUATION:
-  Till: ${formatMoney(closeTill)} | Cash: ${formatMoney(closeCash)} | Total: ${formatMoney(closeTotal)}
-EXPENSES (Total: ${formatMoney(totalExp)}):
-${expLines}`;
-      const updates = JSON.parse(localStorage.getItem(CASHIER_UPDATES_KEY) || "[]");
-      updates.unshift({
-        id: Date.now(),
-        shift: shiftLabel,
-        date: dateVal,
-        cashierName,
-        sentAt: new Date().toLocaleString(),
-        text: reportText
-      });
-      localStorage.setItem(CASHIER_UPDATES_KEY, JSON.stringify(updates));
-      clearShiftForm(shift);
-      alert(`${shiftLabel} report from ${cashierName} has been sent to Main Admin and cleared for a new report.`);
-    }
-
-    function renderCashierUpdates() {
-      const q = (document.getElementById("searchCashierUpdates")?.value || "").trim().toLowerCase();
-      const updates = JSON.parse(localStorage.getItem(CASHIER_UPDATES_KEY) || "[]")
-        .filter(u => !q || `${u.shift} ${u.date} ${u.cashierName} ${u.text}`.toLowerCase().includes(q));
-      const container = document.getElementById("cashierUpdatesList");
-      if (!container) return;
-      if (updates.length === 0) {
-        container.innerHTML = '<div class="row-meta" style="text-align:center; padding:18px;">No updates sent from the Cashier portal yet.</div>';
-        return;
-      }
-      container.innerHTML = updates.map(u => `
-        <div class="update-text-box">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-            <div>
-              <span class="badge acted-badge">${escapeHtml(u.shift)}</span>
-              <strong style="margin-left:6px;">${escapeHtml(u.date)}</strong>
-              <span style="font-size:12px; color:#777; margin-left:6px;">(${escapeHtml(u.sentAt)})</span>
-            </div>
-            <div>
-              <button type="button" class="btn-archive" style="margin-top:0;" onclick="archiveItem('cashierUpdates', ${u.id})">Archive</button>
-              <button type="button" class="small-btn del-btn" style="margin-top:0;" onclick="deleteCashierUpdate(${u.id})">Delete</button>
-            </div>
-          </div>
-          <pre class="update-text-pre">${escapeHtml(u.text)}</pre>
+          <button type="button" class="btn-archive" onclick="archiveItem('notServed', ${n.id})">Archive</button>
         </div>
       `).join("");
     }
 
-    function deleteCashierUpdate(id) {
-      if (!confirm("Delete this cashier update?")) return;
-      const updates = JSON.parse(localStorage.getItem(CASHIER_UPDATES_KEY) || "[]").filter(u => u.id !== id);
-      localStorage.setItem(CASHIER_UPDATES_KEY, JSON.stringify(updates));
-      renderCashierUpdates();
+    /* =========================================================================
+       SUPPLIERS & DEBTS
+       ========================================================================= */
+    function getSuppliers() {
+      return readSharedArray(SUPPLIERS_KEY);
     }
-
-    function downloadCashierUpdates() {
-      const updates = JSON.parse(localStorage.getItem(CASHIER_UPDATES_KEY) || "[]");
-      if (updates.length === 0) { alert("No cashier updates to download yet."); return; }
-      let txt = "AL-FRESCO DELI DISHES — CASHIER SHIFT UPDATES\n";
-      txt += "==============================================\n\n";
-      updates.forEach((u, i) => {
-        txt += `${i + 1}. ${u.text}\n`;
-        txt += "----------------------------------------------\n";
-      });
-      const blob = new Blob([txt], { type: "text/plain" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "Al-Fresco-Deli-Cashier-Updates.txt";
-      a.click();
+    function saveSuppliers(list) {
+      writeSharedKey(SUPPLIERS_KEY, list);
+      syncSupplierDatalist();
     }
-
-    function setIncidentChargeable(isChargeable) {
-      incidentChargeable = isChargeable;
-      document.getElementById("incChargeYesBtn").classList.toggle("selected", isChargeable);
-      document.getElementById("incChargeNoBtn").classList.toggle("selected", !isChargeable);
-      document.getElementById("incChargeAmountArea").style.display = isChargeable ? "block" : "none";
+    function syncSupplierDatalist() {
+      const dl = document.getElementById("supplierDatalist");
+      if (!dl) return;
+      dl.innerHTML = getSuppliers().map(s => `<option value="${escapeHtml(s.name)}"></option>`).join("");
     }
-
-    function setIncidentAmountMode(mode) {
-      incidentAmountMode = mode;
-      const isAmount = mode === "amount";
-      document.getElementById("incAmountModeBtn").classList.toggle("selected", isAmount);
-      document.getElementById("incLilianModeBtn").classList.toggle("selected", !isAmount);
-      document.getElementById("incAmountInputWrap").style.display = isAmount ? "block" : "none";
-    }
-
-    function sendMistakeToMainAdmin() {
-      const shift = document.getElementById("incShift").value;
-      const dateVal = document.getElementById("incDate").value || new Date().toISOString().split("T")[0];
-      const person = document.getElementById("incPerson").value.trim();
-      const reportedBy = document.getElementById("incReportedBy").value.trim();
-      const desc = document.getElementById("incDesc").value.trim();
-      if (!person) { alert("Please enter who did the mistake or accident."); return; }
-      if (!reportedBy) { alert("Please enter the cashier's name."); return; }
-      if (!desc) { alert("Please describe the mistake or accident."); return; }
-      let chargeSummary = "Not Chargeable";
-      let chargeAmount = null;
-      let decideByLilian = false;
-      if (incidentChargeable) {
-        if (incidentAmountMode === "lilian") {
-          decideByLilian = true;
-          chargeSummary = "Chargeable — To Be Decided by Lilian";
-        } else {
-          const amt = parseFloat(document.getElementById("incAmount").value);
-          if (isNaN(amt) || amt <= 0) {
-            alert("Please enter a valid charge amount or click 'To Be Decided by Lilian'.");
-            return;
-          }
-          chargeAmount = Number(amt.toFixed(2));
-          chargeSummary = `Chargeable — Amount: ${formatMoney(chargeAmount)}`;
-        }
-      }
-      const sentAt = new Date().toLocaleString();
-      const text =
-`[${shift.toUpperCase()} — MISTAKE / ACCIDENT] Date: ${dateVal}
-Who Did It: ${person} | Reported By Cashier: ${reportedBy} | Sent: ${sentAt}
-Details: ${desc}
-Status: ${chargeSummary}`;
-      const mistakes = JSON.parse(localStorage.getItem(MISTAKES_KEY) || "[]");
-      mistakes.unshift({
-        id: Date.now(),
-        shift,
-        date: dateVal,
-        person,
-        reportedBy,
-        desc,
-        chargeable: incidentChargeable,
-        chargeAmount,
-        decideByLilian,
-        chargeSummary,
-        sentAt,
-        text
-      });
-      localStorage.setItem(MISTAKES_KEY, JSON.stringify(mistakes));
-      document.getElementById("incPerson").value = "";
-      document.getElementById("incReportedBy").value = "";
-      document.getElementById("incDesc").value = "";
-      document.getElementById("incAmount").value = "";
-      setIncidentChargeable(true);
-      setIncidentAmountMode("amount");
-      alert("Mistake/accident report sent to Main Admin Mistakes tab!");
-    }
-
-    function clearPaidMistake(id) {
-      if (!confirm("Confirm this person has paid and delete this mistake/accident history?")) return;
-      const list = JSON.parse(localStorage.getItem(MISTAKES_KEY) || "[]").filter(m => m.id !== id);
-      localStorage.setItem(MISTAKES_KEY, JSON.stringify(list));
-      renderAdminMistakes();
-    }
-
-    function renderAdminMistakes() {
-      const q = (document.getElementById("searchAdminMistakes")?.value || "").trim().toLowerCase();
-      const list = JSON.parse(localStorage.getItem(MISTAKES_KEY) || "[]")
-        .filter(m => !q || `${m.shift} ${m.person} ${m.desc} ${m.text}`.toLowerCase().includes(q));
-      const container = document.getElementById("adminMistakesList");
-      if (!container) return;
-      if (list.length === 0) {
-        container.innerHTML = '<div class="row-meta" style="text-align:center; padding:18px;">No active mistake or accident records.</div>';
-        return;
-      }
-      container.innerHTML = list.map(m => `
-        <div class="update-text-box incident-box">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-            <div>
-              <span class="badge pending">${escapeHtml(m.shift)}</span>
-              <strong style="margin-left:6px;">${escapeHtml(m.person)}</strong>
-              <span style="font-size:12px; color:#777; margin-left:6px;">(${escapeHtml(m.date)})</span>
-            </div>
-            <div>
-              ${m.chargeable
-                ? `<button type="button" class="small-btn act-btn" style="margin-top:0;" onclick="clearPaidMistake(${m.id})">Paid &amp; Clear</button>`
-                : `<button type="button" class="small-btn del-btn" style="margin-top:0;" onclick="clearPaidMistake(${m.id})">Clear Record</button>`
-              }
-              <button type="button" class="btn-archive" style="margin-top:0;" onclick="archiveItem('mistakes', ${m.id})">Archive</button>
-            </div>
-          </div>
-          <pre class="update-text-pre">${escapeHtml(m.text)}</pre>
-        </div>
-      `).join("");
-    }
-
     document.getElementById("supplierForm").addEventListener("submit", function(e) {
       e.preventDefault();
       const name = document.getElementById("supName").value.trim();
       const stock = document.getElementById("supStock").value.trim();
       const contact = document.getElementById("supContact").value.trim();
       if (!name || !stock) return;
-      const list = JSON.parse(localStorage.getItem(SUPPLIERS_KEY) || "[]");
-      list.unshift({ id: Date.now(), name, stock, contact });
-      localStorage.setItem(SUPPLIERS_KEY, JSON.stringify(list));
+      const list = getSuppliers();
+      list.unshift({ id: Date.now(), name, stock, contact, addedAt: new Date().toLocaleDateString() });
+      saveSuppliers(list);
       this.reset();
       renderSuppliers();
     });
-
-    function deleteSupplier(id) {
-      if (!confirm("Remove this supplier from your saved list?")) return;
-      const list = JSON.parse(localStorage.getItem(SUPPLIERS_KEY) || "[]").filter(s => s.id !== id);
-      localStorage.setItem(SUPPLIERS_KEY, JSON.stringify(list));
-      renderSuppliers();
-    }
-
     function renderSuppliers() {
+      syncSupplierDatalist();
       const q = (document.getElementById("searchSuppliers")?.value || "").trim().toLowerCase();
-      const list = JSON.parse(localStorage.getItem(SUPPLIERS_KEY) || "[]")
-        .filter(s => !q || `${s.name} ${s.stock} ${s.contact || ""}`.toLowerCase().includes(q));
+      const list = getSuppliers().filter(s => !q || `${s.name} ${s.stock} ${s.contact}`.toLowerCase().includes(q));
       const container = document.getElementById("supplierList");
-      const datalist = document.getElementById("supplierDatalist");
-      if (!container || !datalist) return;
-      const allSup = JSON.parse(localStorage.getItem(SUPPLIERS_KEY) || "[]");
-      datalist.innerHTML = allSup.map(s => `<option value="${escapeHtml(s.name)}"></option>`).join("");
+      if (!container) return;
       if (list.length === 0) {
-        container.innerHTML = '<div class="row-meta" style="text-align:center; padding:10px;">No stock suppliers saved yet.</div>';
+        container.innerHTML = '<div class="row-meta" style="text-align:center; padding:14px;">No stock suppliers added yet.</div>';
         return;
       }
       container.innerHTML = list.map(s => `
@@ -2870,15 +3135,19 @@ Status: ${chargeSummary}`;
           <div>
             <div class="row-title">${escapeHtml(s.name)}</div>
             <div class="row-meta">Stock: <strong>${escapeHtml(s.stock)}</strong>${s.contact ? ` · ${escapeHtml(s.contact)}` : ""}</div>
+            <div class="row-meta">Added: ${escapeHtml(s.addedAt)}</div>
           </div>
-          <div>
-            <button type="button" class="btn-archive" onclick="archiveItem('suppliers', ${s.id})">Archive</button>
-            <button type="button" class="small-btn del-btn" style="margin-top:0;" onclick="deleteSupplier(${s.id})">Delete</button>
-          </div>
+          <button type="button" class="btn-archive" onclick="archiveItem('suppliers', ${s.id})">Archive</button>
         </div>
       `).join("");
     }
 
+    function getDebts() {
+      return readSharedArray(DEBTS_KEY);
+    }
+    function saveDebts(list) {
+      writeSharedKey(DEBTS_KEY, list);
+    }
     document.getElementById("debtForm").addEventListener("submit", function(e) {
       e.preventDefault();
       const party = document.getElementById("debtParty").value.trim();
@@ -2886,7 +3155,7 @@ Status: ${chargeSummary}`;
       const asAt = document.getElementById("debtAsAt").value;
       const note = document.getElementById("debtNote").value.trim();
       if (!party || isNaN(amount) || amount <= 0 || !asAt) return;
-      const list = JSON.parse(localStorage.getItem(DEBTS_KEY) || "[]");
+      const list = getDebts();
       list.unshift({
         id: Date.now(),
         party,
@@ -2894,420 +3163,251 @@ Status: ${chargeSummary}`;
         paidAmount: 0,
         asAt,
         note,
-        lastUpdated: new Date().toLocaleDateString()
+        payments: []
       });
-      localStorage.setItem(DEBTS_KEY, JSON.stringify(list));
+      saveDebts(list);
       this.reset();
-      document.getElementById("debtAsAt").value = new Date().toISOString().split("T")[0];
+      document.getElementById("debtAsAt").value = asAt;
       renderDebts();
     });
-
-    function recordPayment(id) {
-      const list = JSON.parse(localStorage.getItem(DEBTS_KEY) || "[]");
-      const item = list.find(d => d.id === id);
-      if (!item) return;
-      const remaining = Math.max(0, Number((item.initialAmount - item.paidAmount).toFixed(2)));
-      const input = prompt(`Remaining balance for ${item.party}: ${formatMoney(remaining)}\nEnter amount paid now:`);
-      if (input === null) return;
-      const paidNow = parseFloat(input);
-      if (isNaN(paidNow) || paidNow <= 0) {
-        alert("Please enter a valid positive payment amount.");
+    function recordDebtPayment(id) {
+      const inp = document.getElementById("payInp_" + id);
+      const val = parseFloat(inp?.value);
+      if (isNaN(val) || val <= 0) {
+        alert("Enter a valid payment amount greater than 0.");
         return;
       }
-      item.paidAmount = Number((item.paidAmount + paidNow).toFixed(2));
-      item.lastUpdated = new Date().toLocaleDateString();
-      localStorage.setItem(DEBTS_KEY, JSON.stringify(list));
+      const list = getDebts();
+      const target = list.find(d => d.id === id);
+      if (!target) return;
+      const remaining = Math.max(0, Number((target.initialAmount - target.paidAmount).toFixed(2)));
+      if (val > remaining) {
+        alert(`Payment cannot exceed remaining balance (${formatMoney(remaining)}).`);
+        return;
+      }
+      target.paidAmount = Number((target.paidAmount + val).toFixed(2));
+      target.payments.push({ amount: Number(val.toFixed(2)), date: new Date().toLocaleDateString() });
+      saveDebts(list);
       renderDebts();
     }
-
-    function deleteDebt(id) {
-      if (!confirm("Delete this debt record?")) return;
-      const list = JSON.parse(localStorage.getItem(DEBTS_KEY) || "[]").filter(d => d.id !== id);
-      localStorage.setItem(DEBTS_KEY, JSON.stringify(list));
-      renderDebts();
-    }
-
     function renderDebts() {
       const q = (document.getElementById("searchDebts")?.value || "").trim().toLowerCase();
-      const allList = JSON.parse(localStorage.getItem(DEBTS_KEY) || "[]");
+      const all = getDebts();
+      const filtered = all.filter(d => !q || `${d.party} ${d.note} ${d.asAt}`.toLowerCase().includes(q));
       const container = document.getElementById("debtList");
-      if (!container) return;
-      let totalRemaining = 0;
-      let totalPaidAll = 0;
-      let activeCount = 0;
-      allList.forEach(d => {
-        const rem = Math.max(0, Number((d.initialAmount - d.paidAmount).toFixed(2)));
-        totalRemaining += rem;
-        totalPaidAll += Number(d.paidAmount || 0);
-        if (rem > 0) activeCount++;
-      });
-      document.getElementById("totalOwedAmount").textContent = formatMoney(totalRemaining);
-      document.getElementById("totalOwedBreakdown").innerHTML =
-        `Unpaid / Remaining records: <strong>${activeCount}</strong><br>Total paid so far: <strong>${formatMoney(totalPaidAll)}</strong>`;
-      const list = allList.filter(d => !q || `${d.party} ${d.note || ""} ${d.asAt || ""}`.toLowerCase().includes(q));
-      if (list.length === 0) {
-        container.innerHTML = '<div class="row-meta" style="text-align:center; padding:10px;">No debt records entered yet.</div>';
-        return;
-      }
-      container.innerHTML = list.map(d => {
-        const paid = Number(d.paidAmount || 0);
-        const rem = Math.max(0, Number((d.initialAmount - paid).toFixed(2)));
-        return `
-          <div class="row-card">
-            <div>
-              <div class="row-title">${escapeHtml(d.party)} <span style="font-weight:600; color:#777; font-size:13px;">(As at: ${escapeHtml(d.asAt)})</span></div>
-              <div class="row-meta">
-                Original: <strong>${formatMoney(d.initialAmount)}</strong> ·
-                Paid: <strong style="color:#1e7e34;">${formatMoney(paid)}</strong> ·
-                Balance: <strong style="color:${rem > 0 ? "#c96914" : "#1e7e34"};">${formatMoney(rem)}</strong>
-              </div>
-              ${d.note ? `<div class="row-meta">Note: ${escapeHtml(d.note)}</div>` : ""}
-              <span class="pill-info">${rem > 0 ? `Balance: ${formatMoney(rem)}` : "Cleared / Settled"}</span>
-              <span class="pill-paid">Paid: ${formatMoney(paid)}</span>
-            </div>
-            <div>
-              ${rem > 0 ? `<button type="button" class="small-btn pay-btn" onclick="recordPayment(${d.id})">Record Payment</button>` : ""}
-              <button type="button" class="btn-archive" onclick="archiveItem('debts', ${d.id})">Archive</button>
-              <button type="button" class="small-btn del-btn" onclick="deleteDebt(${d.id})">Delete</button>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    let calcResetNext = false;
-    function calcInput(val) {
-      const screen = document.getElementById("calcScreen");
-      if (screen.value === "Error") screen.value = "0";
-      if (calcResetNext && /[0-9.]/.test(val)) {
-        screen.value = val === "." ? "0." : val;
-        calcResetNext = false;
-        return;
-      }
-      calcResetNext = false;
-      if (screen.value === "0" && /[0-9(]/.test(val)) {
-        screen.value = val;
-      } else {
-        screen.value += val;
-      }
-    }
-
-    function calcClear() {
-      document.getElementById("calcScreen").value = "0";
-      calcResetNext = false;
-    }
-
-    function calcBack() {
-      const screen = document.getElementById("calcScreen");
-      if (screen.value === "Error" || screen.value.length <= 1) {
-        screen.value = "0";
-      } else {
-        screen.value = screen.value.slice(0, -1);
-      }
-    }
-
-    function calcSolve() {
-      const screen = document.getElementById("calcScreen");
-      const expr = screen.value.trim();
-      if (!/^[0-9+\-*/().\s]+$/.test(expr)) {
-        screen.value = "Error";
-        calcResetNext = true;
-        return;
-      }
-      try {
-        const result = Function('"use strict"; return (' + expr + ')')();
-        if (typeof result !== "number" || !isFinite(result)) {
-          screen.value = "Error";
+      if (container) {
+        if (filtered.length === 0) {
+          container.innerHTML = '<div class="row-meta" style="text-align:center; padding:14px;">No debt records found.</div>';
         } else {
-          screen.value = String(Math.round(result * 1000000) / 1000000);
+          container.innerHTML = filtered.map(d => {
+            const rem = Math.max(0, Number((d.initialAmount - d.paidAmount).toFixed(2)));
+            const isCleared = rem <= 0;
+            return `
+              <div class="row-card">
+                <div style="flex:1; min-width:220px;">
+                  <div class="row-title">${escapeHtml(d.party)} · Balance: ${formatMoney(rem)}</div>
+                  <div class="row-meta">Original: ${formatMoney(d.initialAmount)} · Paid: ${formatMoney(d.paidAmount)} · As at: ${escapeHtml(d.asAt)}</div>
+                  ${d.note ? `<div class="row-meta">Note: ${escapeHtml(d.note)}</div>` : ""}
+                  <span class="${isCleared ? "pill-paid" : "pill-unpaid"}">${isCleared ? "Cleared" : "Owed: " + formatMoney(rem)}</span>
+                </div>
+                <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+                  ${!isCleared ? `
+                    <input type="number" id="payInp_${d.id}" step="0.01" min="0.01" placeholder="Pay amt" autocomplete="off" style="width:105px; margin-bottom:0; padding:7px 9px; font-size:13px;">
+                    <button type="button" class="btn-green" onclick="recordDebtPayment(${d.id})">Pay</button>
+                  ` : ""}
+                  <button type="button" class="btn-archive" onclick="archiveItem('debts', ${d.id})">Archive</button>
+                </div>
+              </div>
+            `;
+          }).join("");
+        }
+      }
+      let totalOwed = 0;
+      let totalPaid = 0;
+      let unpaidCount = 0;
+      all.forEach(d => {
+        const rem = Math.max(0, Number((d.initialAmount - d.paidAmount).toFixed(2)));
+        totalOwed += rem;
+        totalPaid += Number(d.paidAmount || 0);
+        if (rem > 0) unpaidCount++;
+      });
+      document.getElementById("totalOwedAmount").textContent = formatMoney(totalOwed);
+      document.getElementById("totalOwedBreakdown").innerHTML =
+        `Unpaid / Remaining records: <strong>${unpaidCount}</strong><br>Total paid so far: <strong>${formatMoney(totalPaid)}</strong>`;
+    }
+
+    /* =========================================================================
+       CALCULATOR
+       ========================================================================= */
+    let calcExpr = "";
+    function syncCalcScreen() {
+      const scr = document.getElementById("calcScreen");
+      if (scr) scr.value = calcExpr || "0";
+    }
+    function calcInput(ch) {
+      calcExpr += ch;
+      syncCalcScreen();
+    }
+    function calcClear() {
+      calcExpr = "";
+      syncCalcScreen();
+    }
+    function calcBack() {
+      calcExpr = calcExpr.slice(0, -1);
+      syncCalcScreen();
+    }
+    function calcSolve() {
+      try {
+        if (!/^[0-9+\-*/().\s]+$/.test(calcExpr)) {
+          calcExpr = "";
+          syncCalcScreen();
+          return;
+        }
+        const res = Function(`"use strict"; return (${calcExpr});`)();
+        if (typeof res === "number" && isFinite(res)) {
+          calcExpr = String(Number(res.toFixed(4)));
+        } else {
+          calcExpr = "0";
         }
       } catch {
-        screen.value = "Error";
+        calcExpr = "Error";
       }
-      calcResetNext = true;
+      syncCalcScreen();
+      if (calcExpr === "Error") calcExpr = "";
     }
 
-    function setFilter(status, btn, role) {
-      if (role === "cashier") {
+    /* =========================================================================
+       FEEDBACK ("ACTED UPON" ASKS ACTION TAKEN + CASHIER LABEL)
+       ========================================================================= */
+    function setFilter(status, btn, target) {
+      if (target === "cashier") {
         cashierFilter = status;
         document.querySelectorAll("#csection-feedback .tab-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
+        if (btn) btn.classList.add("active");
         renderCashierFeedback();
       } else {
         currentFilter = status;
         document.querySelectorAll("#section-feedback .tab-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
+        if (btn) btn.classList.add("active");
         renderFeedback();
       }
     }
 
-    function buildFeedbackCards(list, filterStatus, searchText, role) {
-      const isCashier = role === "cashier";
-      const filtered = list.filter(item => {
-        const matchesStatus = filterStatus === "all" || item.status === filterStatus;
-        const hay = `${item.spot || ""} ${item.comment || ""} ${item.service || ""} ${item.food || ""} ${item.overall || ""} ${item.actionNote || ""} ${item.actedBy || ""}`.toLowerCase();
-        const matchesQuery = !searchText || hay.includes(searchText);
-        return matchesStatus && matchesQuery;
-      });
-      if (filtered.length === 0) {
-        return '<div class="card" style="text-align:center; color:#777;">No feedback records in this view.</div>';
-      }
-      return filtered.map(item => {
-        const isActed = item.status === "Acted Upon";
-        const actorLabel = item.actedBy ? escapeHtml(item.actedBy) : "Cashier";
-        return `
-          <div class="fb-item ${isActed ? "acted" : ""}">
-            <span class="badge ${isActed ? "acted-badge" : "pending"}">${item.status}</span>
-            <div style="font-size:13px; color:#777; margin-bottom:6px;">${item.date}</div>
-            <div class="meta-tag">📍 ${item.spot || "Anonymous Guest"}</div>
-            <div class="ratings-pill">
-              <strong>Service:</strong> ${item.service} &nbsp;·&nbsp;
-              <strong>Food:</strong> ${item.food} &nbsp;·&nbsp;
-              <strong>Overall:</strong> ${item.overall}
-            </div>
-            ${item.comment ? `<p style="margin-top:10px; font-style:italic; color:#333;">"${item.comment}"</p>` : ""}
-            ${item.actionNote ? `<p style="margin-top:10px; color:#1e7e34; font-size:14px;"><strong>✓ Action Taken${item.actedBy ? ` (by ${actorLabel})` : ""}:</strong> ${item.actionNote}</p>` : ""}
-            <div>
-              ${!isActed ? `<button type="button" class="small-btn act-btn" onclick="markActed(${item.id}, '${role}')">Mark Acted Upon</button>` : ""}
-              ${!isCashier ? `<button type="button" class="btn-archive" onclick="archiveItem('feedback', ${item.id})">Archive</button>` : ""}
-              ${!isCashier ? `<button type="button" class="small-btn del-btn" onclick="removeFb(${item.id})">Delete</button>` : ""}
-            </div>
+    function getActedLabel(f) {
+      if (f.status !== "Acted Upon") return f.status || "Pending";
+      if (f.actedBy === "Cashier") return "Acted Upon by Cashier";
+      if (f.actedBy) return `Acted Upon by ${f.actedBy}`;
+      return "Acted Upon";
+    }
+
+    function buildFeedbackCardHtml(f, isAdmin) {
+      const isActed = f.status === "Acted Upon";
+      const badgeLabel = getActedLabel(f);
+      const actorRole = isAdmin ? "Main Admin" : "Cashier";
+      return `
+        <div class="fb-item ${isActed ? "acted" : ""}">
+          <span class="badge ${isActed ? "acted-badge" : "pending"}">${escapeHtml(badgeLabel)}</span>
+          <div class="meta-tag">Guest: ${escapeHtml(f.name || "Anonymous")} · Spot: ${escapeHtml(f.spot || "N/A")} · ${escapeHtml(f.date || "")}</div>
+          <div class="ratings-pill">Service: <strong>${escapeHtml(f.service)}</strong> · Food: <strong>${escapeHtml(f.food)}</strong> · Overall: <strong>${escapeHtml(f.overall)}</strong></div>
+          ${f.comment ? `<p style="margin-top:10px; font-size:14px;">${escapeHtml(f.comment)}</p>` : ""}
+          ${isActed && f.actionTaken ? `<div class="action-taken-box">Action Taken: ${escapeHtml(f.actionTaken)}${f.actedAt ? ` · ${escapeHtml(f.actedAt)}` : ""}</div>` : ""}
+          <div style="margin-top:8px;">
+            ${!isActed ? `<button type="button" class="small-btn act-btn" onclick="markFeedbackActed(${f.id}, '${actorRole}')">✓ Mark Acted Upon</button>` : ""}
+            ${isAdmin ? `
+              <button type="button" class="btn-archive" style="margin-top:8px; margin-right:6px;" onclick="archiveItem('feedback', ${f.id})">Archive</button>
+              <button type="button" class="small-btn del-btn" onclick="deleteFeedback(${f.id})">Delete</button>
+            ` : ""}
           </div>
-        `;
-      }).join("");
+        </div>
+      `;
     }
 
     function renderFeedback() {
-      const list = JSON.parse(localStorage.getItem("alfresco_deli_feedback") || "[]");
-      const query = (document.getElementById("fbSearch")?.value || "").trim().toLowerCase();
+      const list = readSharedArray(FEEDBACK_KEY);
+      const q = (document.getElementById("fbSearch")?.value || "").trim().toLowerCase();
       document.getElementById("statTotal").textContent = list.length;
-      document.getElementById("statPending").textContent = list.filter(x => x.status === "Pending").length;
+      document.getElementById("statPending").textContent = list.filter(x => x.status !== "Acted Upon").length;
       document.getElementById("statActed").textContent = list.filter(x => x.status === "Acted Upon").length;
-      document.getElementById("listArea").innerHTML = buildFeedbackCards(list, currentFilter, query, "main");
+      const filtered = list
+        .filter(x => currentFilter === "all" || (x.status || "Pending") === currentFilter)
+        .filter(x => !q || `${x.name || ""} ${x.spot || ""} ${x.comment || ""} ${x.actionTaken || ""}`.toLowerCase().includes(q));
+      const area = document.getElementById("listArea");
+      if (!area) return;
+      area.innerHTML = filtered.length === 0
+        ? '<div class="card" style="text-align:center; color:#777;">No feedback matching this filter.</div>'
+        : filtered.map(f => buildFeedbackCardHtml(f, true)).join("");
     }
 
     function renderCashierFeedback() {
-      const list = JSON.parse(localStorage.getItem("alfresco_deli_feedback") || "[]");
-      const query = (document.getElementById("cFbSearch")?.value || "").trim().toLowerCase();
+      const list = readSharedArray(FEEDBACK_KEY);
+      const q = (document.getElementById("cFbSearch")?.value || "").trim().toLowerCase();
       document.getElementById("cStatTotal").textContent = list.length;
-      document.getElementById("cStatPending").textContent = list.filter(x => x.status === "Pending").length;
+      document.getElementById("cStatPending").textContent = list.filter(x => x.status !== "Acted Upon").length;
       document.getElementById("cStatActed").textContent = list.filter(x => x.status === "Acted Upon").length;
-      document.getElementById("cashierFbListArea").innerHTML = buildFeedbackCards(list, cashierFilter, query, "cashier");
+      const filtered = list
+        .filter(x => cashierFilter === "all" || (x.status || "Pending") === cashierFilter)
+        .filter(x => !q || `${x.name || ""} ${x.spot || ""} ${x.comment || ""} ${x.actionTaken || ""}`.toLowerCase().includes(q));
+      const area = document.getElementById("cashierFbListArea");
+      if (!area) return;
+      area.innerHTML = filtered.length === 0
+        ? '<div class="card" style="text-align:center; color:#777;">No feedback matching this filter.</div>'
+        : filtered.map(f => buildFeedbackCardHtml(f, false)).join("");
     }
 
-    function markActed(id, role) {
-      const note = prompt("What action did you take?");
-      if (note === null) return;
-      let actor = "";
-      if (role === "cashier") {
-        const typedName = (
-          document.getElementById("dayCashierName")?.value.trim() ||
-          document.getElementById("nightCashierName")?.value.trim() ||
-          document.getElementById("incReportedBy")?.value.trim() ||
-          ""
-        );
-        actor = typedName ? `Cashier (${typedName})` : "Cashier";
+    function markFeedbackActed(id, actorRole = "Main Admin") {
+      const actionTaken = prompt("What action was taken? (Required)");
+      if (actionTaken === null) return;
+      const trimmedAction = actionTaken.trim();
+      if (!trimmedAction) {
+        alert("Please enter what action was taken before marking as Acted Upon.");
+        return;
       }
-      const list = JSON.parse(localStorage.getItem("alfresco_deli_feedback") || "[]");
-      for (let i = 0; i < list.length; i++) {
-        if (list[i].id === id) {
-          list[i].status = "Acted Upon";
-          list[i].actionNote = note.trim() || "Acted upon.";
-          if (actor) list[i].actedBy = actor;
+      const list = readSharedArray(FEEDBACK_KEY);
+      list.forEach(item => {
+        if (item.id === id) {
+          item.status = "Acted Upon";
+          item.actedBy = actorRole;
+          item.actionTaken = trimmedAction;
+          item.actedAt = new Date().toLocaleString();
         }
-      }
-      localStorage.setItem("alfresco_deli_feedback", JSON.stringify(list));
+      });
+      writeSharedKey(FEEDBACK_KEY, list);
       renderFeedback();
       renderCashierFeedback();
     }
 
-    function removeFb(id) {
-      if (!confirm("Delete this feedback entry?")) return;
-      const list = JSON.parse(localStorage.getItem("alfresco_deli_feedback") || "[]").filter(x => x.id !== id);
-      localStorage.setItem("alfresco_deli_feedback", JSON.stringify(list));
+    function deleteFeedback(id) {
+      const list = readSharedArray(FEEDBACK_KEY).filter(item => item.id !== id);
+      writeSharedKey(FEEDBACK_KEY, list);
       renderFeedback();
       renderCashierFeedback();
     }
 
     function downloadLog() {
-      const list = JSON.parse(localStorage.getItem("alfresco_deli_feedback") || "[]");
-      if (list.length === 0) { alert("No feedback records to download yet."); return; }
-      let txt = "AL-FRESCO DELI DISHES — CUSTOMER FEEDBACK LOG\n";
-      txt += "==============================================\n\n";
-      list.forEach((item, i) => {
-        txt += `${i + 1}. [${item.status.toUpperCase()}] ${item.date}\n`;
-        txt += `   Guest: ${item.spot || "Anonymous Guest"}\n`;
-        txt += `   Service: ${item.service} | Food: ${item.food} | Overall: ${item.overall}\n`;
-        if (item.comment) txt += `   Comment: ${item.comment}\n`;
-        if (item.actionNote) txt += `   Action Taken${item.actedBy ? ` (${item.actedBy})` : ""}: ${item.actionNote}\n`;
-        txt += "----------------------------------------------\n";
+      const list = readSharedArray(FEEDBACK_KEY);
+      if (list.length === 0) {
+        alert("No feedback records to export.");
+        return;
+      }
+      const rows = [["ID", "Date", "Guest", "Spot", "Service", "Food", "Overall", "Status", "Acted By", "Action Taken", "Comment"]];
+      list.forEach(f => {
+        rows.push([
+          f.id, f.date || "", f.name || "Anonymous", f.spot || "",
+          f.service || "", f.food || "", f.overall || "", f.status || "Pending",
+          f.actedBy || "", (f.actionTaken || "").replace(/"/g, '""'),
+          (f.comment || "").replace(/"/g, '""')
+        ]);
       });
-      const blob = new Blob([txt], { type: "text/plain" });
+      const csv = rows.map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "Al-Fresco-Deli-Dishes-Feedback.txt";
+      a.href = url;
+      a.download = "alfresco-feedback-log.csv";
       a.click();
+      URL.revokeObjectURL(url);
     }
-
-    function formatMoney(num) {
-      return Number(num || 0).toLocaleString(undefined, {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
-      });
-    }
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    /* CROSS-TAB LIVE SYNC & ALERTS */
-    window.addEventListener("storage", function(e) {
-      if (e.key === ORDERS_KEY) {
-        if (document.getElementById("kitchenBox").style.display === "block") {
-          const kOrders = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]").filter(o => o.stage === "kitchen");
-          if (kOrders.length > 0) playDistinctAlert("kitchen");
-        }
-        if (document.getElementById("cashierBox").style.display === "block") {
-          const cOrders = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]").filter(o => o.stage === "awaiting_payment");
-          if (cOrders.length > 0) playDistinctAlert("cashier");
-        }
-        renderKitchenOrders();
-        renderCashierOrders();
-        renderServiceOrders();
-        renderAdminLiveFlow();
-      }
-      if (e.key === PROMPT_QUEUE_KEY) {
-        checkPendingCashierPrompt();
-      }
-      if (e.key === PROMPT_RESPONSES_KEY) {
-        renderPromptResponses();
-      }
-      if (e.key === LACKING_KEY) {
-        renderLackingItems();
-        renderCashierLackingSent();
-        if (document.getElementById("dashBox").style.display === "block") {
-          syncContinuousLackingAlarm();
-        }
-      }
-      if (e.key === NOT_SERVED_KEY) {
-        renderKitchenNotServed();
-        renderAdminNotServed();
-        renderServiceOrders();
-      }
-      if (e.key === CREDIT_ORDERS_KEY) {
-        renderCashierCreditOrders();
-        renderAdminLiveFlow();
-      }
-      if (e.key === MISTAKES_KEY) {
-        renderAdminMistakes();
-      }
-      if (e.key === CASHIER_UPDATES_KEY) {
-        renderCashierUpdates();
-      }
-      if (e.key === ARCHIVE_KEY) {
-        renderArchive();
-      }
-    });
-
-    if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js").catch(() => {});
-    }
-
-    /* FULL CROSS-DEVICE FIREBASE REALTIME DATABASE SYNC */
-    const CLOUD_DB_URL = "https://alfresco-deli-sync-default-rtdb.firebaseio.com";
-    const SYNCED_KEYS = [
-      ORDERS_KEY,
-      NOT_SERVED_KEY,
-      CREDIT_ORDERS_KEY,
-      CASHIER_UPDATES_KEY,
-      MISTAKES_KEY,
-      LACKING_KEY,
-      PROMPT_QUEUE_KEY,
-      PROMPT_RESPONSES_KEY,
-      SUPPLIERS_KEY,
-      DEBTS_KEY,
-      ARCHIVE_KEY,
-      "alfresco_deli_feedback"
-    ];
-
-    let isApplyingCloudSync = false;
-
-    const _origSetItem = localStorage.setItem.bind(localStorage);
-    localStorage.setItem = function(key, value) {
-      _origSetItem(key, value);
-      if (!isApplyingCloudSync && SYNCED_KEYS.includes(key)) {
-        fetch(`${CLOUD_DB_URL}/shared_state/${encodeURIComponent(key)}.json`, {
-          method: "PUT",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            raw: value,
-            updatedAt: Date.now()
-          })
-        }).catch(err => console.warn("Cloud sync push pending:", err));
-      }
-    };
-
-    function refreshAllVisibleViews() {
-      if (typeof renderAdminLiveFlow === "function") renderAdminLiveFlow();
-      if (typeof renderAdminNotServed === "function") renderAdminNotServed();
-      if (typeof renderCashierUpdates === "function") renderCashierUpdates();
-      if (typeof renderAdminMistakes === "function") renderAdminMistakes();
-      if (typeof renderPromptResponses === "function") renderPromptResponses();
-      if (typeof renderLackingItems === "function") renderLackingItems();
-      if (typeof renderSuppliers === "function") renderSuppliers();
-      if (typeof renderDebts === "function") renderDebts();
-      if (typeof renderFeedback === "function") renderFeedback();
-      if (typeof renderArchive === "function") renderArchive();
-      if (typeof renderCashierOrders === "function") renderCashierOrders();
-      if (typeof renderCashierCreditOrders === "function") renderCashierCreditOrders();
-      if (typeof renderCashierLackingSent === "function") renderCashierLackingSent();
-      if (typeof renderCashierFeedback === "function") renderCashierFeedback();
-      if (typeof renderKitchenOrders === "function") renderKitchenOrders();
-      if (typeof renderKitchenNotServed === "function") renderKitchenNotServed();
-      if (typeof renderServiceOrders === "function") renderServiceOrders();
-
-      if (document.getElementById("dashBox")?.style.display === "block" && typeof syncContinuousLackingAlarm === "function") {
-        syncContinuousLackingAlarm();
-      }
-      if (document.getElementById("cashierBox")?.style.display === "block" && typeof checkPendingCashierPrompt === "function") {
-        checkPendingCashierPrompt();
-      }
-    }
-
-    async function pullFullStateFromCloud() {
-      try {
-        const res = await fetch(`${CLOUD_DB_URL}/shared_state.json`, { cache: "no-store" });
-        if (!res.ok) return;
-        const data = await res.json();
-        if (!data || typeof data !== "object") return;
-
-        let changed = false;
-        isApplyingCloudSync = true;
-
-        SYNCED_KEYS.forEach(key => {
-          const node = data[key];
-          if (node && typeof node.raw === "string" && node.raw !== localStorage.getItem(key)) {
-            _origSetItem(key, node.raw);
-            changed = true;
-          }
-        });
-
-        isApplyingCloudSync = false;
-
-        if (changed) {
-          refreshAllVisibleViews();
-        }
-      } catch (err) {
-        isApplyingCloudSync = false;
-      }
-    }
-
-    pullFullStateFromCloud();
-    setInterval(pullFullStateFromCloud, 2500);
   </script>
 </body>
 </html>
+```[cite: 7]
