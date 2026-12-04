@@ -112,7 +112,6 @@
     }
     .footer-note { text-align: center; font-size: 13px; color: #888; margin-top: 20px; }
     .back-link { display: block; text-align: center; margin-top: 14px; color: #e07a1f; text-decoration: none; font-size: 14px; }
-
     /* DASHBOARD SHELL & LEFT COLLAPSIBLE SIDE PANEL */
     .dash-wrap { max-width: 1180px; margin: 0 auto; display: none; }
     .welcome-banner {
@@ -176,7 +175,6 @@
       font-weight: 700;
       cursor: pointer;
     }
-
     /* Left-anchored sidebar layout */
     .dash-body {
       direction: ltr;
@@ -240,7 +238,6 @@
     .kitchen-nav .nav-tile.active { background: #c9521e; border-color: #c9521e; }
     .service-nav .nav-tile.active { background: #2563eb; border-color: #2563eb; }
     .dash-main { order: 2; min-width: 0; }
-
     /* ARCHIVE LEFT SUB-SIDEBAR LAYOUT */
     .archive-layout {
       direction: ltr;
@@ -288,7 +285,6 @@
     .archive-nav-btn.active { background: #334155; color: #fff; border-color: #334155; }
     .archive-panel { display: none; }
     .archive-panel.active { display: block; }
-
     @media (max-width: 820px) {
       .dash-body,
       .dash-body.sidebar-collapsed,
@@ -321,7 +317,6 @@
       .dash-nav,
       .archive-nav { grid-template-columns: 1fr; }
     }
-
     .section-heading { font-size: 21px; color: #222; margin-bottom: 6px; }
     .section-sub { font-size: 13px; color: #777; margin-bottom: 16px; }
     .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -558,6 +553,16 @@
       font-size: 14px;
       margin-top: 4px;
     }
+    .action-taken-box {
+      background: #f2fbf5;
+      border: 1px solid #c9ebd4;
+      color: #185c2d;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 8px;
+    }
     .small-btn { padding: 8px 13px; border: none; border-radius: 10px; font-weight: 700; cursor: pointer; margin-top: 8px; margin-right: 6px; font-size: 13px; }
     .act-btn { background: #27ae60; color: #fff; }
     .del-btn { background: #e74c3c; color: #fff; }
@@ -604,7 +609,6 @@
     .total-owed-banner .label { font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: #f5a65b; font-weight: 700; }
     .total-owed-banner .amount { font-family: 'Fredoka', sans-serif; font-size: 32px; color: #fff; margin-top: 4px; }
     .total-owed-banner .sub-breakdown { font-size: 13px; color: #d6cfc7; text-align: right; }
-
     /* CASHIER PROMPT POP-UP MODAL */
     .prompt-modal {
       position: fixed;
@@ -628,7 +632,6 @@
       padding: 24px 20px;
       box-shadow: 0 20px 50px rgba(0,0,0,0.3);
     }
-
     /* PRINT RECEIPT LAYER */
     #receiptPrintLayer { display: none; }
     .receipt-paper {
@@ -676,7 +679,6 @@
       <div class="receipt-welcome" id="receiptFooterWelcome" style="display:none;">Welcome back to Al-Fresco Deli Dishes!</div>
     </div>
   </div>
-
   <!-- CASHIER PROMPT POP-UP MODAL -->
   <div class="prompt-modal" id="cashierPromptModal" role="dialog" aria-modal="true" aria-labelledby="promptModalTitle">
     <div class="prompt-card">
@@ -716,7 +718,6 @@
       </form>
     </div>
   </div>
-
   <!-- LOGIN PORTAL -->
   <div class="login-wrap" id="loginBox">
     <div class="card">
@@ -736,7 +737,6 @@
       <a href="index.html" class="back-link">← Back to Al-Fresco Deli Dishes</a>
     </div>
   </div>
-
   <!-- MAIN ADMIN DASHBOARD -->
   <div class="dash-wrap" id="dashBox">
     <div class="welcome-banner">
@@ -786,7 +786,6 @@
             <div id="adminNotServedList" class="list-stack"></div>
           </div>
         </section>
-
         <section id="section-feedback" class="workspace-panel">
           <div class="stats-grid">
             <div class="stat-box">
@@ -812,7 +811,6 @@
           </div>
           <div id="listArea"></div>
         </section>
-
         <section id="section-cashier-updates" class="workspace-panel">
           <div class="card">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
@@ -826,7 +824,6 @@
             <div id="cashierUpdatesList" style="margin-top:10px;"></div>
           </div>
         </section>
-
         <section id="section-mistakes" class="workspace-panel">
           <div class="card">
             <h2 class="section-heading">⚠️ Mistakes &amp; Accidents Reports</h2>
@@ -835,7 +832,6 @@
             <div id="adminMistakesList" style="margin-top:10px;"></div>
           </div>
         </section>
-
         <section id="section-prompt-update" class="workspace-panel">
           <div class="card">
             <h2 class="section-heading">📣 Prompt Update</h2>
@@ -848,7 +844,6 @@
             <div id="promptResponsesList" class="list-stack"></div>
           </div>
         </section>
-
         <section id="section-lacking-items" class="workspace-panel">
           <div class="card">
             <h2 class="section-heading">📉 Items Lacking</h2>
@@ -857,7 +852,6 @@
             <div id="adminLackingList" class="list-stack"></div>
           </div>
         </section>
-
         <section id="section-suppliers" class="workspace-panel">
           <div class="card">
             <h2 class="section-heading">🚚 Stock Suppliers</h2>
@@ -881,7 +875,6 @@
             <div id="supplierList" class="list-stack"></div>
           </div>
         </section>
-
         <section id="section-debts" class="workspace-panel">
           <div class="card">
             <h2 class="section-heading">💳 Debts &amp; Supplier Payments</h2>
@@ -923,7 +916,6 @@
             </div>
           </div>
         </section>
-
         <section id="section-calculator" class="workspace-panel">
           <div class="card">
             <h2 class="section-heading">🧮 Manager Calculator</h2>
@@ -955,7 +947,6 @@
             </div>
           </div>
         </section>
-
         <section id="section-archive" class="workspace-panel">
           <div class="card">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:6px;">
@@ -1020,7 +1011,6 @@
       </div>
     </div>
   </div>
-
   <!-- CASHIER DASHBOARD -->
   <div class="dash-wrap" id="cashierBox">
     <div class="welcome-banner cashier-theme">
@@ -1074,7 +1064,6 @@
             <input type="text" class="search-input" id="searchCashierOrders" placeholder="Search awaiting payment orders..." oninput="renderCashierOrders()" autocomplete="off" autocorrect="off" spellcheck="false">
             <div id="cashierPendingOrdersList" class="list-stack"></div>
           </div>
-
           <div class="card">
             <h2 class="section-heading">⏳ To Be Paid Later (Credit / Unpaid Orders)</h2>
             <p class="section-sub">Automatically removed once marked Paid in Cash or Till.</p>
@@ -1082,7 +1071,6 @@
             <div id="cashierCreditOrdersList" class="list-stack"></div>
           </div>
         </section>
-
         <section id="csection-lacking" class="cashier-panel">
           <div class="card">
             <h2 class="section-heading">📉 Items Lacking</h2>
@@ -1098,7 +1086,6 @@
             <div id="cashierLackingSentList" class="list-stack"></div>
           </div>
         </section>
-
         <section id="csection-feedback" class="cashier-panel">
           <div class="stats-grid">
             <div class="stat-box">
@@ -1124,7 +1111,6 @@
           </div>
           <div id="cashierFbListArea"></div>
         </section>
-
         <section id="csection-day" class="cashier-panel">
           <div class="card">
             <h2 class="section-heading">☀️ Day Shift — Valuations &amp; Expenses</h2>
@@ -1216,7 +1202,6 @@
             <button type="button" class="btn-orange" onclick="sendShiftToMainAdmin('day')">📤 Send Day Shift Report to Main Admin</button>
           </div>
         </section>
-
         <section id="csection-night" class="cashier-panel">
           <div class="card">
             <h2 class="section-heading">🌙 Night Shift — Valuations &amp; Expenses</h2>
@@ -1308,7 +1293,6 @@
             <button type="button" class="btn-orange" onclick="sendShiftToMainAdmin('night')">📤 Send Night Shift Report to Main Admin</button>
           </div>
         </section>
-
         <section id="csection-mistakes" class="cashier-panel">
           <div class="card">
             <h2 class="section-heading">⚠️ Mistakes &amp; Accidents (Day &amp; Night)</h2>
@@ -1360,7 +1344,6 @@
       </div>
     </div>
   </div>
-
   <!-- KITCHEN DASHBOARD -->
   <div class="dash-wrap" id="kitchenBox">
     <div class="welcome-banner kitchen-theme">
@@ -1411,7 +1394,6 @@
             <div id="kitchenOrdersList" class="list-stack"></div>
           </div>
         </section>
-
         <section id="ksection-notserved" class="kitchen-panel">
           <div class="card">
             <h2 class="section-heading">🚫 Not Served Orders (Permanent Record)</h2>
@@ -1423,7 +1405,6 @@
       </div>
     </div>
   </div>
-
   <!-- SERVICE TEAM DASHBOARD -->
   <div class="dash-wrap" id="serviceBox">
     <div class="welcome-banner service-theme">
@@ -1471,7 +1452,6 @@
             </form>
           </div>
         </section>
-
         <section id="ssection-sent-orders" class="service-panel">
           <div class="card">
             <h2 class="section-heading">📤 Sent Orders Status</h2>
@@ -1483,7 +1463,6 @@
       </div>
     </div>
   </div>
-
   <script>
     const SUPPLIERS_KEY = "alfresco_deli_suppliers";
     const DEBTS_KEY = "alfresco_deli_debts";
@@ -1504,7 +1483,6 @@
     const ARCHIVE_SIDEBAR_KEY = "alfresco_deli_archive_sidebar_collapsed";
     const ARCHIVE_CAT_KEY = "alfresco_deli_archive_active_cat";
     const ROLE_SECTION_KEY = "alfresco_deli_role_sections";
-
     const NOT_SERVED_REASONS = [
       "Delayed cooking",
       "Food was not ready",
@@ -1512,7 +1490,6 @@
       "Customer was in a hurry",
       "Other"
     ];
-
     const STOCK_CHECKLIST_ITEMS = [
       "Dola for ugali",
       "Dola for chapati/maandazi",
@@ -1533,7 +1510,6 @@
       "Eggs",
       "Cooking oil"
     ];
-
     let currentFilter = "all";
     let cashierFilter = "all";
     let incidentChargeable = true;
@@ -1544,17 +1520,16 @@
     let activePromptId = null;
     let isSubmittingPrompt = false;
     let lastNotifiedAdminSignature = "";
+    const syncChannel = ("BroadcastChannel" in window) ? new BroadcastChannel("alfresco_deli_portal_sync") : null;
 
     const btState = JSON.parse(localStorage.getItem(BT_STATE_KEY) || "null") || {
       kitchen: { on: false, devices: [], selected: "" },
       cashier: { on: false, devices: [], selected: "" }
     };
-
     const shiftState = {
       day: { source: "", notPaid: false, expenses: [] },
       night: { source: "", notPaid: false, expenses: [] }
     };
-
     function escapeHtml(str) {
       return String(str ?? "")
         .replace(/&/g, "&amp;")
@@ -1563,31 +1538,30 @@
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#39;");
     }
-
     function formatMoney(num) {
       const n = Number(num || 0);
       return isNaN(n) ? "0.00" : n.toFixed(2);
     }
-
     function saveBtState() {
       localStorage.setItem(BT_STATE_KEY, JSON.stringify(btState));
     }
-
+    function notifyOtherTabs(key) {
+      try {
+        if (syncChannel) syncChannel.postMessage({ key, at: Date.now() });
+      } catch {}
+    }
     function getLockedRoleForThisTab() {
       const stored = (sessionStorage.getItem(ACTIVE_ROLE_KEY) || localStorage.getItem(ACTIVE_ROLE_KEY) || "").trim().toLowerCase();
       return ["admin", "cashier", "kitchen", "service"].includes(stored) ? stored : null;
     }
-
     function setLockedRole(role) {
       sessionStorage.setItem(ACTIVE_ROLE_KEY, role);
       localStorage.setItem(ACTIVE_ROLE_KEY, role);
     }
-
     function clearLockedRole() {
       sessionStorage.removeItem(ACTIVE_ROLE_KEY);
       localStorage.removeItem(ACTIVE_ROLE_KEY);
     }
-
     function getSavedSubSection(role, fallback) {
       try {
         const map = JSON.parse(localStorage.getItem(ROLE_SECTION_KEY) || "{}");
@@ -1596,7 +1570,6 @@
         return fallback;
       }
     }
-
     function saveSubSection(role, sectionName) {
       try {
         const map = JSON.parse(localStorage.getItem(ROLE_SECTION_KEY) || "{}");
@@ -1604,7 +1577,6 @@
         localStorage.setItem(ROLE_SECTION_KEY, JSON.stringify(map));
       } catch {}
     }
-
     /* LEFT SIDEBAR FOLDING HELPERS */
     function setSidebarCollapsed(role, collapsed) {
       const map = {
@@ -1620,7 +1592,6 @@
       saved[role] = Boolean(collapsed);
       localStorage.setItem(SIDEBAR_STATE_KEY, JSON.stringify(saved));
     }
-
     function toggleSidebar(role) {
       const map = {
         admin: "adminBodyLayout",
@@ -1633,20 +1604,17 @@
       const nextState = !el.classList.contains("sidebar-collapsed");
       setSidebarCollapsed(role, nextState);
     }
-
     function setArchiveSidebarCollapsed(collapsed) {
       const layout = document.getElementById("archiveBodyLayout");
       if (!layout) return;
       layout.classList.toggle("archive-sidebar-collapsed", Boolean(collapsed));
       localStorage.setItem(ARCHIVE_SIDEBAR_KEY, String(Boolean(collapsed)));
     }
-
     function toggleArchiveSidebar() {
       const layout = document.getElementById("archiveBodyLayout");
       if (!layout) return;
       setArchiveSidebarCollapsed(!layout.classList.contains("archive-sidebar-collapsed"));
     }
-
     function restoreSidebarStates() {
       const saved = JSON.parse(localStorage.getItem(SIDEBAR_STATE_KEY) || "{}");
       ["admin", "cashier", "kitchen", "service"].forEach(role => {
@@ -1655,7 +1623,6 @@
       const archCollapsed = localStorage.getItem(ARCHIVE_SIDEBAR_KEY) === "true";
       setArchiveSidebarCollapsed(archCollapsed);
     }
-
     function openArchiveCategory(catName, btnEl, shouldFold = false) {
       document.querySelectorAll(".archive-panel").forEach(p => p.classList.remove("active"));
       const panel = document.getElementById("asec-" + catName);
@@ -1668,7 +1635,6 @@
       renderArchive();
       if (shouldFold) setArchiveSidebarCollapsed(true);
     }
-
     /* NOTIFICATIONS & SOUND */
     function speakPhrase(text) {
       try {
@@ -1682,7 +1648,6 @@
         }
       } catch {}
     }
-
     function playChimeOrDingPattern(kind, repeatCount = 2, intervalMs = 600) {
       if (chimeRepeatTimer) {
         clearInterval(chimeRepeatTimer);
@@ -1741,23 +1706,19 @@
         }, intervalMs);
       }
     }
-
     function triggerNewOrderVoiceAndChime() {
       speakPhrase("New order");
       setTimeout(() => playChimeOrDingPattern("chime", 2, 600), 400);
     }
-
     function triggerOrderCompleteVoiceAndDing() {
       speakPhrase("Order complete");
       setTimeout(() => playChimeOrDingPattern("ding", 2, 550), 400);
     }
-
     function triggerAdminNotificationVoiceAndAlert(detailText = "") {
       speakPhrase("New notification");
       setTimeout(() => playChimeOrDingPattern("chime", 2, 550), 400);
       sendPhoneDeviceNotification("Al-Fresco Deli — Main Admin", "New notification: " + (detailText || "New update received"));
     }
-
     async function requestPhoneNotificationPermission() {
       if (!("Notification" in window)) {
         alert("This browser does not support system phone notifications.");
@@ -1775,7 +1736,6 @@
         alert("Could not request notification permission: " + (err.message || err));
       }
     }
-
     function sendPhoneDeviceNotification(title, body) {
       try {
         if (!("Notification" in window) || Notification.permission !== "granted") return;
@@ -1799,7 +1759,6 @@
         }
       } catch {}
     }
-
     function computeAdminActivitySignature() {
       const lacking = JSON.parse(localStorage.getItem(LACKING_KEY) || "[]");
       const updates = JSON.parse(localStorage.getItem(CASHIER_UPDATES_KEY) || "[]");
@@ -1816,7 +1775,6 @@
         latestOrderId: orders[0]?.id || 0
       };
     }
-
     function evaluateMainAdminNotifications(forceAnnounce = false) {
       if (getLockedRoleForThisTab() !== "admin") return;
       const info = computeAdminActivitySignature();
@@ -1847,7 +1805,6 @@
         alarmLoopTimer = null;
       }
     }
-
     function stopAllAlarms() {
       if (alarmLoopTimer) {
         clearInterval(alarmLoopTimer);
@@ -1861,7 +1818,6 @@
         if ("speechSynthesis" in window) window.speechSynthesis.cancel();
       } catch {}
     }
-
     /* ROLE ACTIVATION & LOGIN */
     function activateRoleDashboard(role, opts = {}) {
       if (!["admin", "cashier", "kitchen", "service"].includes(role)) return;
@@ -1902,7 +1858,6 @@
         openServiceSection(savedServiceSec, serviceBtn, false);
       }
     }
-
     document.getElementById("loginForm").addEventListener("submit", function(e) {
       e.preventDefault();
       const u = document.getElementById("user").value.trim().toLowerCase();
@@ -1924,13 +1879,11 @@
         document.getElementById("errMsg").style.display = "block";
       }
     });
-
     function hideAllDashboards() {
       ["dashBox", "cashierBox", "kitchenBox", "serviceBox"].forEach(id => {
         document.getElementById(id).style.display = "none";
       });
     }
-
     function logoutAdmin() {
       clearLockedRole();
       activePromptId = null;
@@ -1942,7 +1895,27 @@
       document.getElementById("loginForm").reset();
       document.getElementById("errMsg").style.display = "none";
     }
-
+    function handleExternalDataUpdate(key) {
+      const role = getLockedRoleForThisTab();
+      if (!role) return;
+      if (role === "cashier" && (!key || key === PROMPT_QUEUE_KEY || key === ANSWERED_PROMPTS_KEY)) {
+        checkPendingCashierPrompt();
+      }
+      if (role === "admin") {
+        renderAllMainAdmin();
+        evaluateMainAdminNotifications(false);
+      } else if (role === "kitchen" && (!key || key === ORDERS_KEY || key === NOT_SERVED_KEY)) {
+        renderKitchenOrders();
+        renderKitchenNotServed();
+      } else if (role === "service" && (!key || key === ORDERS_KEY || key === NOT_SERVED_KEY)) {
+        renderServiceOrders();
+      } else if (role === "cashier" && (!key || key === ORDERS_KEY || key === CREDIT_ORDERS_KEY || key === LACKING_KEY || key === "alfresco_deli_feedback")) {
+        renderCashierOrders();
+        renderCashierCreditOrders();
+        renderCashierLackingSent();
+        renderCashierFeedback();
+      }
+    }
     window.addEventListener("DOMContentLoaded", function() {
       restoreSidebarStates();
       const savedCat = localStorage.getItem(ARCHIVE_CAT_KEY) || "mistakes";
@@ -1952,24 +1925,19 @@
       if (lockedRole) {
         activateRoleDashboard(lockedRole, { keepSection: true });
       }
+      if (syncChannel) {
+        syncChannel.onmessage = (ev) => handleExternalDataUpdate(ev?.data?.key || null);
+      }
+      setInterval(() => {
+        if (getLockedRoleForThisTab() === "admin") {
+          evaluateMainAdminNotifications(false);
+        }
+      }, 2000);
     });
-
     window.addEventListener("storage", function(e) {
       if (!e || !e.key) return;
-      const role = getLockedRoleForThisTab();
-      if (role === "cashier" && (e.key === PROMPT_QUEUE_KEY || e.key === ANSWERED_PROMPTS_KEY)) {
-        checkPendingCashierPrompt();
-      } else if (role === "admin") {
-        renderAllMainAdmin();
-        evaluateMainAdminNotifications(false);
-      } else if (role === "kitchen" && (e.key === ORDERS_KEY || e.key === NOT_SERVED_KEY)) {
-        renderKitchenOrders();
-        renderKitchenNotServed();
-      } else if (role === "service" && (e.key === ORDERS_KEY || e.key === NOT_SERVED_KEY)) {
-        renderServiceOrders();
-      }
+      handleExternalDataUpdate(e.key);
     });
-
     function openSection(sectionName, btnEl, shouldFold = true) {
       if (getLockedRoleForThisTab() && getLockedRoleForThisTab() !== "admin") return;
       document.querySelectorAll(".workspace-panel").forEach(panel => panel.classList.remove("active"));
@@ -1995,7 +1963,6 @@
       }
       if (shouldFold) setSidebarCollapsed("admin", true);
     }
-
     function openCashierSection(sectionName, btnEl, shouldFold = true) {
       if (getLockedRoleForThisTab() && getLockedRoleForThisTab() !== "cashier") return;
       document.querySelectorAll(".cashier-panel").forEach(panel => panel.classList.remove("active"));
@@ -2012,7 +1979,6 @@
       if (shouldFold) setSidebarCollapsed("cashier", true);
       checkPendingCashierPrompt();
     }
-
     function openKitchenSection(sectionName, btnEl, shouldFold = true) {
       if (getLockedRoleForThisTab() && getLockedRoleForThisTab() !== "kitchen") return;
       document.querySelectorAll(".kitchen-panel").forEach(panel => panel.classList.remove("active"));
@@ -2027,7 +1993,6 @@
       if (sectionName === "notserved") renderKitchenNotServed();
       if (shouldFold) setSidebarCollapsed("kitchen", true);
     }
-
     function openServiceSection(sectionName, btnEl, shouldFold = true) {
       if (getLockedRoleForThisTab() && getLockedRoleForThisTab() !== "service") return;
       document.querySelectorAll(".service-panel").forEach(panel => panel.classList.remove("active"));
@@ -2041,7 +2006,6 @@
       if (sectionName === "sent-orders") renderServiceOrders();
       if (shouldFold) setSidebarCollapsed("service", true);
     }
-
     function renderAllMainAdmin() {
       renderSuppliers();
       renderDebts();
@@ -2054,7 +2018,6 @@
       renderLackingItems();
       renderArchive();
     }
-
     /* ARCHIVE */
     function getArchive() {
       return JSON.parse(localStorage.getItem(ARCHIVE_KEY) || "null") || {
@@ -2068,11 +2031,9 @@
         debts: []
       };
     }
-
     function saveArchive(arch) {
       localStorage.setItem(ARCHIVE_KEY, JSON.stringify(arch));
     }
-
     function archiveItem(category, id) {
       const arch = getArchive();
       const map = {
@@ -2099,7 +2060,6 @@
       if (category === "lacking") { renderCashierLackingSent(); lastNotifiedAdminSignature = computeAdminActivitySignature().sig; evaluateMainAdminNotifications(false); }
       renderArchive();
     }
-
     function renderArchive() {
       const arch = getArchive();
       const q = (document.getElementById("searchArchive")?.value || "").trim().toLowerCase();
@@ -2131,7 +2091,6 @@
         `).join("");
       });
     }
-
     /* BLUETOOTH & RECEIPT PRINTING */
     function renderBtUi(role) {
       const state = btState[role];
@@ -2152,7 +2111,6 @@
         .concat(state.devices.map(d => `<option value="${escapeHtml(d)}" ${state.selected === d ? "selected" : ""}>${escapeHtml(d)}</option>`))
         .join("");
     }
-
     function setBtPower(role, turnOn) {
       btState[role].on = turnOn;
       if (!turnOn) {
@@ -2162,7 +2120,6 @@
       saveBtState();
       renderBtUi(role);
     }
-
     async function scanBluetoothDevices(role) {
       if (!btState[role].on) btState[role].on = true;
       if (!navigator.bluetooth || typeof navigator.bluetooth.requestDevice !== "function") {
@@ -2198,12 +2155,10 @@
         }
       }
     }
-
     function selectBtDevice(role, val) {
       btState[role].selected = val;
       saveBtState();
     }
-
     async function printReceiptImmediate(role, bodyText, isCustomerWelcome) {
       document.getElementById("receiptBodyText").textContent = bodyText;
       document.getElementById("receiptFooterWelcome").style.display = isCustomerWelcome ? "block" : "none";
@@ -2226,7 +2181,6 @@
       }
       window.print();
     }
-
     /* SERVICE ORDERS */
     document.getElementById("serviceOrderForm").addEventListener("submit", function(e) {
       e.preventDefault();
@@ -2254,13 +2208,13 @@
       const orders = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]");
       orders.unshift(order);
       localStorage.setItem(ORDERS_KEY, JSON.stringify(orders));
+      notifyOtherTabs(ORDERS_KEY);
       this.reset();
       renderServiceOrders();
       renderAdminLiveFlow();
       triggerNewOrderVoiceAndChime();
       alert("Order sent to Kitchen for preparation!");
     });
-
     function renderServiceOrders() {
       const orders = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]");
       const notServed = JSON.parse(localStorage.getItem(NOT_SERVED_KEY) || "[]");
@@ -2293,14 +2247,12 @@
         </div>
       `).join("");
     }
-
     /* KITCHEN */
     function initKitchenPortal() {
       renderBtUi("kitchen");
       renderKitchenOrders();
       renderKitchenNotServed();
     }
-
     function renderKitchenOrders() {
       const q = (document.getElementById("searchKitchenOrders")?.value || "").trim().toLowerCase();
       const orders = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]")
@@ -2331,7 +2283,6 @@
         `;
       }).join("");
     }
-
     function toggleCustomReason(id, val) {
       const inp = document.getElementById("customReason_" + id);
       if (inp) {
@@ -2339,7 +2290,6 @@
         if (val !== "Other") inp.value = "";
       }
     }
-
     async function markOrderServed(id) {
       const allOrders = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]");
       const target = allOrders.find(o => o.id === id);
@@ -2352,13 +2302,13 @@ Amount Total: ${formatMoney(target.amount)}`;
       target.statusText = "Served by Kitchen — Awaiting Payment at Cashier";
       target.servedAt = new Date().toLocaleString();
       localStorage.setItem(ORDERS_KEY, JSON.stringify(allOrders));
+      notifyOtherTabs(ORDERS_KEY);
       await printReceiptImmediate("kitchen", receiptText, false);
       renderKitchenOrders();
       renderCashierOrders();
       renderAdminLiveFlow();
       triggerOrderCompleteVoiceAndDing();
     }
-
     function markOrderNotServed(id) {
       const allOrders = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]");
       const target = allOrders.find(o => o.id === id);
@@ -2389,12 +2339,12 @@ Amount Total: ${formatMoney(target.amount)}`;
       localStorage.setItem(NOT_SERVED_KEY, JSON.stringify(notServedList));
       const updatedOrders = allOrders.filter(o => o.id !== id);
       localStorage.setItem(ORDERS_KEY, JSON.stringify(updatedOrders));
+      notifyOtherTabs(NOT_SERVED_KEY);
       renderKitchenOrders();
       renderKitchenNotServed();
       renderAdminLiveFlow();
       renderAdminNotServed();
     }
-
     function renderKitchenNotServed() {
       const q = (document.getElementById("searchKitchenNotServed")?.value || "").trim().toLowerCase();
       const list = JSON.parse(localStorage.getItem(NOT_SERVED_KEY) || "[]")
@@ -2414,7 +2364,6 @@ Amount Total: ${formatMoney(target.amount)}`;
         </div>
       `).join("");
     }
-
     /* CASHIER */
     function initCashierPortal() {
       const today = new Date().toISOString().split("T")[0];
@@ -2445,7 +2394,6 @@ Amount Total: ${formatMoney(target.amount)}`;
       renderShiftExpenses("night");
       renderCashierFeedback();
     }
-
     function renderCashierOrders() {
       const q = (document.getElementById("searchCashierOrders")?.value || "").trim().toLowerCase();
       const orders = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]")
@@ -2484,7 +2432,6 @@ Amount Total: ${formatMoney(target.amount)}`;
         </div>
       `).join("");
     }
-
     async function settleKitchenOrderPaid(id) {
       const method = document.getElementById("payMethod_" + id)?.value || "Cash";
       const allOrders = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]");
@@ -2495,6 +2442,7 @@ Amount Total: ${formatMoney(target.amount)}`;
       target.paymentMethod = method;
       target.paidAt = new Date().toLocaleString();
       localStorage.setItem(ORDERS_KEY, JSON.stringify(allOrders));
+      notifyOtherTabs(ORDERS_KEY);
       const receiptBody =
 `Food Eaten: ${target.food}
 Amount Paid: ${formatMoney(target.amount)} (${method})`;
@@ -2502,7 +2450,6 @@ Amount Paid: ${formatMoney(target.amount)} (${method})`;
       renderCashierOrders();
       renderAdminLiveFlow();
     }
-
     function moveOrderToCredit(id) {
       const whoInp = document.getElementById("creditWho_" + id);
       const contactInp = document.getElementById("creditContact_" + id);
@@ -2531,13 +2478,13 @@ Amount Paid: ${formatMoney(target.amount)} (${method})`;
         savedAt: new Date().toLocaleString()
       });
       localStorage.setItem(CREDIT_ORDERS_KEY, JSON.stringify(creditList));
+      notifyOtherTabs(CREDIT_ORDERS_KEY);
       if (whoInp) whoInp.value = "";
       if (contactInp) contactInp.value = "";
       renderCashierOrders();
       renderCashierCreditOrders();
       renderAdminLiveFlow();
     }
-
     function renderCashierCreditOrders() {
       const q = (document.getElementById("searchCashierCredit")?.value || "").trim().toLowerCase();
       const list = JSON.parse(localStorage.getItem(CREDIT_ORDERS_KEY) || "[]")
@@ -2563,7 +2510,6 @@ Amount Paid: ${formatMoney(target.amount)} (${method})`;
         </div>
       `).join("");
     }
-
     async function clearCreditOrderPaid(id) {
       const method = document.getElementById("clearMethod_" + id)?.value;
       if (!method) {
@@ -2584,6 +2530,7 @@ Amount Paid: ${formatMoney(target.amount)} (${method})`;
         }
       });
       localStorage.setItem(ORDERS_KEY, JSON.stringify(allOrders));
+      notifyOtherTabs(ORDERS_KEY);
       if (item) {
         const receiptBody =
 `Food Eaten: ${item.food}
@@ -2593,44 +2540,45 @@ Amount Paid: ${formatMoney(item.amount)} (${method})`;
       renderCashierCreditOrders();
       renderAdminLiveFlow();
     }
-
     /* PROMPT UPDATE (ONE-SHOT PER ADMIN SEND) */
     function getAnsweredPromptIds() {
       try {
-        const raw = JSON.parse(sessionStorage.getItem(ANSWERED_PROMPTS_KEY) || localStorage.getItem(ANSWERED_PROMPTS_KEY) || "[]");
-        return Array.isArray(raw) ? raw.map(String) : [];
+        const sRaw = JSON.parse(sessionStorage.getItem(ANSWERED_PROMPTS_KEY) || "[]");
+        const lRaw = JSON.parse(localStorage.getItem(ANSWERED_PROMPTS_KEY) || "[]");
+        const merged = [...(Array.isArray(sRaw) ? sRaw : []), ...(Array.isArray(lRaw) ? lRaw : [])].map(String);
+        return Array.from(new Set(merged));
       } catch {
         return [];
       }
     }
-
     function markPromptIdAnswered(promptId) {
       if (promptId === null || promptId === undefined || promptId === "") return;
       const idStr = String(promptId);
       const existing = getAnsweredPromptIds();
       if (!existing.includes(idStr)) {
         existing.push(idStr);
-        const trimmed = existing.slice(-200);
-        sessionStorage.setItem(ANSWERED_PROMPTS_KEY, JSON.stringify(trimmed));
-        localStorage.setItem(ANSWERED_PROMPTS_KEY, JSON.stringify(trimmed));
       }
+      const trimmed = existing.slice(-300);
+      sessionStorage.setItem(ANSWERED_PROMPTS_KEY, JSON.stringify(trimmed));
+      localStorage.setItem(ANSWERED_PROMPTS_KEY, JSON.stringify(trimmed));
     }
-
     function sendPromptUpdateToCashier() {
       const noteInp = document.getElementById("adminPromptNote");
       const note = (noteInp?.value || "").trim();
-      const queue = JSON.parse(localStorage.getItem(PROMPT_QUEUE_KEY) || "[]");
-      const newId = `${Date.now()}_${Math.floor(Math.random() * 100000)}`;
+      const answeredSet = new Set(getAnsweredPromptIds());
+      const queue = JSON.parse(localStorage.getItem(PROMPT_QUEUE_KEY) || "[]")
+        .filter(p => p && p.id !== undefined && !answeredSet.has(String(p.id)));
+      const newId = `prompt_${Date.now()}_${Math.floor(Math.random() * 100000)}`;
       queue.push({
         id: newId,
         note: note || "Admin random check prompt",
         sentAt: new Date().toLocaleString()
       });
       localStorage.setItem(PROMPT_QUEUE_KEY, JSON.stringify(queue));
+      notifyOtherTabs(PROMPT_QUEUE_KEY);
       if (noteInp) noteInp.value = "";
       alert("Prompt update sent to Cashier!");
     }
-
     function closeCashierPromptModal() {
       activePromptId = null;
       isSubmittingPrompt = false;
@@ -2643,7 +2591,6 @@ Amount Paid: ${formatMoney(item.amount)} (${method})`;
       document.getElementById("prMissingStockBox").style.display = "none";
       document.querySelectorAll("#prStockChecklist input[type='checkbox']").forEach(cb => { cb.checked = false; });
     }
-
     function checkPendingCashierPrompt() {
       if (isSubmittingPrompt) return;
       if (getLockedRoleForThisTab() !== "cashier" || document.getElementById("cashierBox").style.display !== "block") {
@@ -2651,26 +2598,29 @@ Amount Paid: ${formatMoney(item.amount)} (${method})`;
         return;
       }
       const answered = getAnsweredPromptIds();
-      const queue = JSON.parse(localStorage.getItem(PROMPT_QUEUE_KEY) || "[]")
-        .filter(p => p && p.id !== undefined && !answered.includes(String(p.id)));
-      if (!Array.isArray(queue) || queue.length === 0) {
-        if (activePromptId !== null) closeCashierPromptModal();
-        return;
-      }
-      if (activePromptId !== null) {
-        if (!queue.some(p => String(p.id) === String(activePromptId))) {
+      const rawQueue = JSON.parse(localStorage.getItem(PROMPT_QUEUE_KEY) || "[]");
+      const validQueue = Array.isArray(rawQueue)
+        ? rawQueue.filter(p => p && p.id !== undefined && String(p.id) !== "" && !answered.includes(String(p.id)))
+        : [];
+      if (validQueue.length === 0) {
+        if (activePromptId !== null || document.getElementById("cashierPromptModal")?.classList.contains("open")) {
           closeCashierPromptModal();
         }
         return;
       }
-      const nextPrompt = queue[0];
+      if (activePromptId !== null) {
+        if (answered.includes(String(activePromptId)) || !validQueue.some(p => String(p.id) === String(activePromptId))) {
+          closeCashierPromptModal();
+        }
+        return;
+      }
+      const nextPrompt = validQueue[0];
       activePromptId = String(nextPrompt.id);
       document.getElementById("promptModalMeta").textContent = `${nextPrompt.note} · Sent: ${nextPrompt.sentAt}`;
       buildPromptStockChecklist();
       document.getElementById("cashierPromptModal").classList.add("open");
       playChimeOrDingPattern("chime", 2, 550);
     }
-
     function buildPromptStockChecklist() {
       const box = document.getElementById("prStockChecklist");
       if (!box) return;
@@ -2681,7 +2631,6 @@ Amount Paid: ${formatMoney(item.amount)} (${method})`;
         </label>
       `).join("");
     }
-
     function togglePromptMissingStock() {
       const val = document.getElementById("prStockState").value;
       document.getElementById("prMissingStockBox").style.display =
@@ -2691,17 +2640,14 @@ Amount Paid: ${formatMoney(item.amount)} (${method})`;
         document.querySelectorAll("#prStockChecklist input[type='checkbox']").forEach(cb => { cb.checked = false; });
       }
     }
-
     document.getElementById("cashierPromptForm").addEventListener("submit", function(e) {
       e.preventDefault();
       if (getLockedRoleForThisTab() !== "cashier" || isSubmittingPrompt) return;
       isSubmittingPrompt = true;
       const submitBtn = document.getElementById("prSubmitBtn");
       if (submitBtn) submitBtn.disabled = true;
-
       const submittedPromptId = activePromptId;
       markPromptIdAnswered(submittedPromptId);
-
       const cash = parseFloat(document.getElementById("prCash").value);
       const till = parseFloat(document.getElementById("prTill").value);
       const businessWell = document.getElementById("prBusinessWell").value;
@@ -2716,11 +2662,9 @@ Amount Paid: ${formatMoney(item.amount)} (${method})`;
 Cash: ${formatMoney(cash)} | Till: ${formatMoney(till)}
 Business Going On Well: ${businessWell}
 Stock Status: ${stockState}${selectedStock.length > 0 ? `\nMissing Stock: ${selectedStock.join(", ")}` : ""}`;
-
       const responses = JSON.parse(localStorage.getItem(PROMPT_RESPONSES_KEY) || "[]");
       responses.unshift({ id: Date.now(), submittedAt, text });
       localStorage.setItem(PROMPT_RESPONSES_KEY, JSON.stringify(responses));
-
       const updates = JSON.parse(localStorage.getItem(CASHIER_UPDATES_KEY) || "[]");
       updates.unshift({
         id: Date.now() + 1,
@@ -2731,7 +2675,6 @@ Stock Status: ${stockState}${selectedStock.length > 0 ? `\nMissing Stock: ${sele
         text
       });
       localStorage.setItem(CASHIER_UPDATES_KEY, JSON.stringify(updates));
-
       const answeredSet = new Set(getAnsweredPromptIds());
       let queue = JSON.parse(localStorage.getItem(PROMPT_QUEUE_KEY) || "[]");
       queue = queue.filter(p => {
@@ -2741,13 +2684,12 @@ Stock Status: ${stockState}${selectedStock.length > 0 ? `\nMissing Stock: ${sele
         return true;
       });
       localStorage.setItem(PROMPT_QUEUE_KEY, JSON.stringify(queue));
-
+      notifyOtherTabs(ANSWERED_PROMPTS_KEY);
       closeCashierPromptModal();
       renderPromptResponses();
       renderCashierUpdates();
       alert("Prompt update submitted. It will not pop up again unless Main Admin sends a new prompt update.");
     });
-
     function renderPromptResponses() {
       const q = (document.getElementById("searchPromptResponses")?.value || "").trim().toLowerCase();
       const list = JSON.parse(localStorage.getItem(PROMPT_RESPONSES_KEY) || "[]")
@@ -2765,7 +2707,6 @@ Stock Status: ${stockState}${selectedStock.length > 0 ? `\nMissing Stock: ${sele
         </div>
       `).join("");
     }
-
     /* ITEMS LACKING */
     document.getElementById("cashierLackingForm").addEventListener("submit", function(e) {
       e.preventDefault();
@@ -2784,13 +2725,13 @@ Stock Status: ${stockState}${selectedStock.length > 0 ? `\nMissing Stock: ${sele
         reportedAt: new Date().toLocaleString()
       });
       localStorage.setItem(LACKING_KEY, JSON.stringify(list));
+      notifyOtherTabs(LACKING_KEY);
       nameInp.value = "";
       noteInp.value = "";
       renderCashierLackingSent();
       renderLackingItems();
       alert("Lacking item sent to Main Admin!");
     });
-
     function renderCashierLackingSent() {
       const q = (document.getElementById("searchCashierLacking")?.value || "").trim().toLowerCase();
       const list = JSON.parse(localStorage.getItem(LACKING_KEY) || "[]")
@@ -2811,7 +2752,6 @@ Stock Status: ${stockState}${selectedStock.length > 0 ? `\nMissing Stock: ${sele
         </div>
       `).join("");
     }
-
     function renderLackingItems() {
       const q = (document.getElementById("searchLackingItems")?.value || "").trim().toLowerCase();
       const list = JSON.parse(localStorage.getItem(LACKING_KEY) || "[]")
@@ -2839,13 +2779,13 @@ Stock Status: ${stockState}${selectedStock.length > 0 ? `\nMissing Stock: ${sele
         `;
       }).join("");
     }
-
     function markLackingBeingWorkedOn(id) {
       const list = JSON.parse(localStorage.getItem(LACKING_KEY) || "[]");
       list.forEach(item => {
         if (item.id === id) item.status = "Being Worked On";
       });
       localStorage.setItem(LACKING_KEY, JSON.stringify(list));
+      notifyOtherTabs(LACKING_KEY);
       renderLackingItems();
       renderCashierLackingSent();
       lastNotifiedAdminSignature = computeAdminActivitySignature().sig;
@@ -2853,7 +2793,6 @@ Stock Status: ${stockState}${selectedStock.length > 0 ? `\nMissing Stock: ${sele
         stopAllAlarms();
       }
     }
-
     /* DAY & NIGHT SHIFTS */
     function updateShiftTotals(shift) {
       const openTill = parseFloat(document.getElementById(shift + "OpenTill")?.value) || 0;
@@ -2864,7 +2803,6 @@ Stock Status: ${stockState}${selectedStock.length > 0 ? `\nMissing Stock: ${sele
       document.getElementById(shift + "CloseTotal").textContent = formatMoney(closeTill + closeCash);
       saveCashierDrafts();
     }
-
     function setExpensePaymentStatus(shift, isNotPaid) {
       shiftState[shift].notPaid = isNotPaid;
       document.getElementById(shift + "PaidBtn").classList.toggle("selected", !isNotPaid);
@@ -2876,13 +2814,11 @@ Stock Status: ${stockState}${selectedStock.length > 0 ? `\nMissing Stock: ${sele
         document.querySelectorAll(`#${shift}SourcePills .source-btn`).forEach(b => b.classList.remove("selected"));
       }
     }
-
     function selectExpenseSource(shift, src, btnEl) {
       shiftState[shift].source = src;
       document.querySelectorAll(`#${shift}SourcePills .source-btn`).forEach(b => b.classList.remove("selected"));
       if (btnEl) btnEl.classList.add("selected");
     }
-
     function addShiftExpense(shift) {
       const itemInp = document.getElementById(shift + "ExpItem");
       const amtInp = document.getElementById(shift + "ExpAmount");
@@ -2930,13 +2866,11 @@ Stock Status: ${stockState}${selectedStock.length > 0 ? `\nMissing Stock: ${sele
       renderShiftExpenses(shift);
       saveCashierDrafts();
     }
-
     function removeShiftExpense(shift, id) {
       shiftState[shift].expenses = shiftState[shift].expenses.filter(e => e.id !== id);
       renderShiftExpenses(shift);
       saveCashierDrafts();
     }
-
     function renderShiftExpenses(shift) {
       const list = shiftState[shift].expenses;
       const container = document.getElementById(shift + "ExpenseList");
@@ -2955,7 +2889,6 @@ Stock Status: ${stockState}${selectedStock.length > 0 ? `\nMissing Stock: ${sele
         </div>
       `).join("");
     }
-
     function saveCashierDrafts() {
       const payload = {
         day: {
@@ -2977,7 +2910,6 @@ Stock Status: ${stockState}${selectedStock.length > 0 ? `\nMissing Stock: ${sele
       };
       localStorage.setItem(CASHIER_DRAFT_KEY, JSON.stringify(payload));
     }
-
     function sendShiftToMainAdmin(shift) {
       const cashierName = (document.getElementById(shift + "CashierName")?.value || "").trim();
       if (!cashierName) {
@@ -3000,7 +2932,6 @@ Stock Status: ${stockState}${selectedStock.length > 0 ? `\nMissing Stock: ${sele
             ? `  - ${e.item}: ${formatMoney(e.amount)} [Paid from: ${e.source}]`
             : `  - ${e.item}: ${formatMoney(e.amount)} [NOT PAID · By: ${e.notPaidBy} · Reason: ${e.notPaidWhy}]`
           ).join("\n");
-
       const shiftLabel = shift === "day" ? "DAY SHIFT" : "NIGHT SHIFT";
       const sentAt = new Date().toLocaleString();
       const reportText =
@@ -3009,7 +2940,6 @@ Opening Valuation: Till ${formatMoney(openTill)} + Cash ${formatMoney(openCash)}
 Closing Valuation: Till ${formatMoney(closeTill)} + Cash ${formatMoney(closeCash)} = ${formatMoney(closeTotal)}
 Total Expenses (${expenses.length}): ${formatMoney(totalExp)}
 ${expLines}`;
-
       const updates = JSON.parse(localStorage.getItem(CASHIER_UPDATES_KEY) || "[]");
       updates.unshift({
         id: Date.now(),
@@ -3020,7 +2950,7 @@ ${expLines}`;
         text: reportText
       });
       localStorage.setItem(CASHIER_UPDATES_KEY, JSON.stringify(updates));
-
+      notifyOtherTabs(CASHIER_UPDATES_KEY);
       shiftState[shift].expenses = [];
       document.getElementById(shift + "OpenTill").value = 0;
       document.getElementById(shift + "OpenCash").value = 0;
@@ -3031,7 +2961,6 @@ ${expLines}`;
       renderCashierUpdates();
       alert(`${shiftLabel} report sent to Main Admin!`);
     }
-
     /* MISTAKES & ACCIDENTS */
     function setIncidentChargeable(yes) {
       incidentChargeable = yes;
@@ -3040,7 +2969,6 @@ ${expLines}`;
       document.getElementById("incChargeAmountArea").style.display = yes ? "block" : "none";
       if (!yes) document.getElementById("incAmount").value = "";
     }
-
     function setIncidentAmountMode(mode) {
       incidentAmountMode = mode;
       document.getElementById("incAmountModeBtn").classList.toggle("selected", mode === "amount");
@@ -3048,7 +2976,6 @@ ${expLines}`;
       document.getElementById("incAmountInputWrap").style.display = mode === "amount" ? "block" : "none";
       if (mode !== "amount") document.getElementById("incAmount").value = "";
     }
-
     function sendMistakeToMainAdmin() {
       const shift = document.getElementById("incShift").value;
       const dateStr = document.getElementById("incDate").value || new Date().toISOString().split("T")[0];
@@ -3078,7 +3005,6 @@ ${expLines}`;
 Who Did It: ${person} · Reported By: ${reportedBy}
 Details: ${desc}
 Status: ${chargeText}`;
-
       const mistakes = JSON.parse(localStorage.getItem(MISTAKES_KEY) || "[]");
       mistakes.unshift({
         id: Date.now(),
@@ -3092,7 +3018,7 @@ Status: ${chargeText}`;
         text
       });
       localStorage.setItem(MISTAKES_KEY, JSON.stringify(mistakes));
-
+      notifyOtherTabs(MISTAKES_KEY);
       document.getElementById("incPerson").value = "";
       document.getElementById("incReportedBy").value = "";
       document.getElementById("incDesc").value = "";
@@ -3100,7 +3026,6 @@ Status: ${chargeText}`;
       renderAdminMistakes();
       alert("Mistake / Accident report sent to Main Admin Mistakes tab.");
     }
-
     function renderAdminMistakes() {
       const q = (document.getElementById("searchAdminMistakes")?.value || "").trim().toLowerCase();
       const list = JSON.parse(localStorage.getItem(MISTAKES_KEY) || "[]")
@@ -3121,7 +3046,6 @@ Status: ${chargeText}`;
         </div>
       `).join("");
     }
-
     function renderCashierUpdates() {
       const q = (document.getElementById("searchCashierUpdates")?.value || "").trim().toLowerCase();
       const list = JSON.parse(localStorage.getItem(CASHIER_UPDATES_KEY) || "[]")
@@ -3142,7 +3066,6 @@ Status: ${chargeText}`;
         </div>
       `).join("");
     }
-
     function downloadCashierUpdates() {
       const list = JSON.parse(localStorage.getItem(CASHIER_UPDATES_KEY) || "[]");
       if (list.length === 0) {
@@ -3158,7 +3081,6 @@ Status: ${chargeText}`;
       a.click();
       URL.revokeObjectURL(url);
     }
-
     /* MAIN ADMIN LIVE FLOW & NOT SERVED */
     function renderAdminLiveFlow() {
       const q = (document.getElementById("searchLiveOrders")?.value || "").trim().toLowerCase();
@@ -3185,7 +3107,6 @@ Status: ${chargeText}`;
         `;
       }).join("");
     }
-
     function renderAdminNotServed() {
       const q = (document.getElementById("searchAdminNotServed")?.value || "").trim().toLowerCase();
       const list = JSON.parse(localStorage.getItem(NOT_SERVED_KEY) || "[]")
@@ -3207,23 +3128,19 @@ Status: ${chargeText}`;
         </div>
       `).join("");
     }
-
     /* SUPPLIERS */
     function getSuppliers() {
       return JSON.parse(localStorage.getItem(SUPPLIERS_KEY) || "[]");
     }
-
     function saveSuppliers(list) {
       localStorage.setItem(SUPPLIERS_KEY, JSON.stringify(list));
       syncSupplierDatalist();
     }
-
     function syncSupplierDatalist() {
       const dl = document.getElementById("supplierDatalist");
       if (!dl) return;
       dl.innerHTML = getSuppliers().map(s => `<option value="${escapeHtml(s.name)}"></option>`).join("");
     }
-
     document.getElementById("supplierForm").addEventListener("submit", function(e) {
       e.preventDefault();
       const name = document.getElementById("supName").value.trim();
@@ -3236,7 +3153,6 @@ Status: ${chargeText}`;
       this.reset();
       renderSuppliers();
     });
-
     function renderSuppliers() {
       syncSupplierDatalist();
       const q = (document.getElementById("searchSuppliers")?.value || "").trim().toLowerCase();
@@ -3258,16 +3174,13 @@ Status: ${chargeText}`;
         </div>
       `).join("");
     }
-
     /* DEBTS */
     function getDebts() {
       return JSON.parse(localStorage.getItem(DEBTS_KEY) || "[]");
     }
-
     function saveDebts(list) {
       localStorage.setItem(DEBTS_KEY, JSON.stringify(list));
     }
-
     document.getElementById("debtForm").addEventListener("submit", function(e) {
       e.preventDefault();
       const party = document.getElementById("debtParty").value.trim();
@@ -3290,7 +3203,6 @@ Status: ${chargeText}`;
       document.getElementById("debtAsAt").value = asAt;
       renderDebts();
     });
-
     function recordDebtPayment(id) {
       const inp = document.getElementById("payInp_" + id);
       const val = parseFloat(inp?.value);
@@ -3311,7 +3223,6 @@ Status: ${chargeText}`;
       saveDebts(list);
       renderDebts();
     }
-
     function renderDebts() {
       const q = (document.getElementById("searchDebts")?.value || "").trim().toLowerCase();
       const all = getDebts();
@@ -3357,7 +3268,6 @@ Status: ${chargeText}`;
       document.getElementById("totalOwedBreakdown").innerHTML =
         `Unpaid / Remaining records: <strong>${unpaidCount}</strong><br>Total paid so far: <strong>${formatMoney(totalPaid)}</strong>`;
     }
-
     /* CALCULATOR */
     let calcExpr = "";
     function syncCalcScreen() {
@@ -3395,7 +3305,6 @@ Status: ${chargeText}`;
       syncCalcScreen();
       if (calcExpr === "Error") calcExpr = "";
     }
-
     /* FEEDBACK */
     function setFilter(status, btn, target) {
       if (target === "cashier") {
@@ -3410,17 +3319,24 @@ Status: ${chargeText}`;
         renderFeedback();
       }
     }
-
+    function getActedLabel(f) {
+      if (f.status !== "Acted Upon") return f.status || "Pending";
+      if (f.actedBy === "Cashier") return "Acted Upon by Cashier";
+      if (f.actedBy) return `Acted Upon by ${f.actedBy}`;
+      return "Acted Upon";
+    }
     function buildFeedbackCardHtml(f, isAdmin) {
       const isActed = f.status === "Acted Upon";
+      const badgeLabel = getActedLabel(f);
       return `
         <div class="fb-item ${isActed ? "acted" : ""}">
-          <span class="badge ${isActed ? "acted-badge" : "pending"}">${escapeHtml(f.status || "Pending")}</span>
+          <span class="badge ${isActed ? "acted-badge" : "pending"}">${escapeHtml(badgeLabel)}</span>
           <div class="meta-tag">Guest: ${escapeHtml(f.name || "Anonymous")} · Spot: ${escapeHtml(f.spot || "N/A")} · ${escapeHtml(f.date || "")}</div>
           <div class="ratings-pill">Service: <strong>${escapeHtml(f.service)}</strong> · Food: <strong>${escapeHtml(f.food)}</strong> · Overall: <strong>${escapeHtml(f.overall)}</strong></div>
           ${f.comment ? `<p style="margin-top:10px; font-size:14px;">${escapeHtml(f.comment)}</p>` : ""}
+          ${isActed && f.actionTaken ? `<div class="action-taken-box">Action Taken: ${escapeHtml(f.actionTaken)}${f.actedAt ? ` · ${escapeHtml(f.actedAt)}` : ""}</div>` : ""}
           <div style="margin-top:8px;">
-            ${!isActed ? `<button type="button" class="small-btn act-btn" onclick="markFeedbackActed(${f.id})">✓ Mark Acted Upon</button>` : ""}
+            ${!isActed ? `<button type="button" class="small-btn act-btn" onclick="markFeedbackActed(${f.id}, '${isAdmin ? "Main Admin" : "Cashier"}')">✓ Mark Acted Upon</button>` : ""}
             ${isAdmin ? `
               <button type="button" class="btn-archive" style="margin-top:8px; margin-right:6px;" onclick="archiveItem('feedback', ${f.id})">Archive</button>
               <button type="button" class="small-btn del-btn" onclick="deleteFeedback(${f.id})">Delete</button>
@@ -3429,7 +3345,6 @@ Status: ${chargeText}`;
         </div>
       `;
     }
-
     function renderFeedback() {
       const list = JSON.parse(localStorage.getItem("alfresco_deli_feedback") || "[]");
       const q = (document.getElementById("fbSearch")?.value || "").trim().toLowerCase();
@@ -3438,14 +3353,13 @@ Status: ${chargeText}`;
       document.getElementById("statActed").textContent = list.filter(x => x.status === "Acted Upon").length;
       const filtered = list
         .filter(x => currentFilter === "all" || (x.status || "Pending") === currentFilter)
-        .filter(x => !q || `${x.name || ""} ${x.spot || ""} ${x.comment || ""}`.toLowerCase().includes(q));
+        .filter(x => !q || `${x.name || ""} ${x.spot || ""} ${x.comment || ""} ${x.actionTaken || ""}`.toLowerCase().includes(q));
       const area = document.getElementById("listArea");
       if (!area) return;
       area.innerHTML = filtered.length === 0
         ? '<div class="card" style="text-align:center; color:#777;">No feedback matching this filter.</div>'
         : filtered.map(f => buildFeedbackCardHtml(f, true)).join("");
     }
-
     function renderCashierFeedback() {
       const list = JSON.parse(localStorage.getItem("alfresco_deli_feedback") || "[]");
       const q = (document.getElementById("cFbSearch")?.value || "").trim().toLowerCase();
@@ -3454,42 +3368,54 @@ Status: ${chargeText}`;
       document.getElementById("cStatActed").textContent = list.filter(x => x.status === "Acted Upon").length;
       const filtered = list
         .filter(x => cashierFilter === "all" || (x.status || "Pending") === cashierFilter)
-        .filter(x => !q || `${x.name || ""} ${x.spot || ""} ${x.comment || ""}`.toLowerCase().includes(q));
+        .filter(x => !q || `${x.name || ""} ${x.spot || ""} ${x.comment || ""} ${x.actionTaken || ""}`.toLowerCase().includes(q));
       const area = document.getElementById("cashierFbListArea");
       if (!area) return;
       area.innerHTML = filtered.length === 0
         ? '<div class="card" style="text-align:center; color:#777;">No feedback matching this filter.</div>'
         : filtered.map(f => buildFeedbackCardHtml(f, false)).join("");
     }
-
-    function markFeedbackActed(id) {
+    function markFeedbackActed(id, actorRole = "Cashier") {
+      const actionTaken = prompt("What action was taken? (Required)");
+      if (actionTaken === null) return;
+      const trimmedAction = actionTaken.trim();
+      if (!trimmedAction) {
+        alert("Please enter what action was taken before marking as Acted Upon.");
+        return;
+      }
       const list = JSON.parse(localStorage.getItem("alfresco_deli_feedback") || "[]");
       list.forEach(item => {
-        if (item.id === id) item.status = "Acted Upon";
+        if (item.id === id) {
+          item.status = "Acted Upon";
+          item.actedBy = actorRole;
+          item.actionTaken = trimmedAction;
+          item.actedAt = new Date().toLocaleString();
+        }
       });
       localStorage.setItem("alfresco_deli_feedback", JSON.stringify(list));
+      notifyOtherTabs("alfresco_deli_feedback");
       renderFeedback();
       renderCashierFeedback();
     }
-
     function deleteFeedback(id) {
       const list = JSON.parse(localStorage.getItem("alfresco_deli_feedback") || "[]").filter(item => item.id !== id);
       localStorage.setItem("alfresco_deli_feedback", JSON.stringify(list));
+      notifyOtherTabs("alfresco_deli_feedback");
       renderFeedback();
       renderCashierFeedback();
     }
-
     function downloadLog() {
       const list = JSON.parse(localStorage.getItem("alfresco_deli_feedback") || "[]");
       if (list.length === 0) {
         alert("No feedback records to export.");
         return;
       }
-      const rows = [["ID", "Date", "Guest", "Spot", "Service", "Food", "Overall", "Status", "Comment"]];
+      const rows = [["ID", "Date", "Guest", "Spot", "Service", "Food", "Overall", "Status", "Acted By", "Action Taken", "Comment"]];
       list.forEach(f => {
         rows.push([
           f.id, f.date || "", f.name || "Anonymous", f.spot || "",
           f.service || "", f.food || "", f.overall || "", f.status || "Pending",
+          f.actedBy || "", (f.actionTaken || "").replace(/"/g, '""'),
           (f.comment || "").replace(/"/g, '""')
         ]);
       });
