@@ -706,7 +706,7 @@
           <label for="prStockOther">Other Stock Not Available (Optional)</label>
           <input type="text" id="prStockOther" placeholder="Type any other item not available" autocomplete="off" autocorrect="off" spellcheck="false">
         </div>
-        <button type="submit" class="btn-orange" id="prSubmitBtn">Submit Prompt Update to Admin</button>
+        <button type="submit" class="btn-orange">Submit Prompt Update to Admin</button>
       </form>
     </div>
   </div>
@@ -1491,7 +1491,6 @@
     const LACKING_KEY = "alfresco_deli_lacking_items";
     const PROMPT_QUEUE_KEY = "alfresco_deli_prompt_queue";
     const PROMPT_RESPONSES_KEY = "alfresco_deli_prompt_responses";
-    const ANSWERED_PROMPTS_KEY = "alfresco_deli_answered_prompts";
     const BT_STATE_KEY = "alfresco_deli_bt_state";
     const ACTIVE_ROLE_KEY = "alfresco_deli_active_role";
     const SIDEBAR_STATE_KEY = "alfresco_deli_sidebar_collapsed";
@@ -1536,9 +1535,7 @@
     let alarmLoopTimer = null;
     let chimeRepeatTimer = null;
     let activePromptId = null;
-    let isSubmittingPrompt = false;
     let lastNotifiedAdminSignature = "";
-    const recentlyPushedAt = {};
 
     const btState = JSON.parse(localStorage.getItem(BT_STATE_KEY) || "null") || {
       kitchen: { on: false, devices: [], selected: "" },
@@ -1909,7 +1906,6 @@
     function logoutAdmin() {
       clearLockedRole();
       activePromptId = null;
-      isSubmittingPrompt = false;
       document.getElementById("cashierPromptModal").classList.remove("open");
       stopAllAlarms();
       hideAllDashboards();
@@ -2548,34 +2544,12 @@ Amount Paid: ${formatMoney(item.amount)} (${method})`;
     }
 
     /* PROMPT UPDATE */
-    function getAnsweredPromptIds() {
-      try {
-        const raw = JSON.parse(sessionStorage.getItem(ANSWERED_PROMPTS_KEY) || localStorage.getItem(ANSWERED_PROMPTS_KEY) || "[]");
-        return Array.isArray(raw) ? raw.map(String) : [];
-      } catch {
-        return [];
-      }
-    }
-
-    function markPromptIdAnswered(promptId) {
-      if (promptId === null || promptId === undefined) return;
-      const idStr = String(promptId);
-      const existing = getAnsweredPromptIds();
-      if (!existing.includes(idStr)) {
-        existing.push(idStr);
-        const trimmed = existing.slice(-100);
-        sessionStorage.setItem(ANSWERED_PROMPTS_KEY, JSON.stringify(trimmed));
-        localStorage.setItem(ANSWERED_PROMPTS_KEY, JSON.stringify(trimmed));
-      }
-    }
-
     function sendPromptUpdateToCashier() {
       const noteInp = document.getElementById("adminPromptNote");
       const note = (noteInp?.value || "").trim();
       const queue = JSON.parse(localStorage.getItem(PROMPT_QUEUE_KEY) || "[]");
-      const newId = Date.now() + Math.floor(Math.random() * 1000);
       queue.push({
-        id: newId,
+        id: Date.now() + Math.floor(Math.random() * 1000),
         note: note || "Admin random check prompt",
         sentAt: new Date().toLocaleString()
       });
@@ -2586,9 +2560,6 @@ Amount Paid: ${formatMoney(item.amount)} (${method})`;
 
     function closeCashierPromptModal() {
       activePromptId = null;
-      isSubmittingPrompt = false;
-      const submitBtn = document.getElementById("prSubmitBtn");
-      if (submitBtn) submitBtn.disabled = false;
       const modal = document.getElementById("cashierPromptModal");
       if (modal) modal.classList.remove("open");
       const form = document.getElementById("cashierPromptForm");
@@ -2598,22 +2569,17 @@ Amount Paid: ${formatMoney(item.amount)} (${method})`;
     }
 
     function checkPendingCashierPrompt() {
-      if (isSubmittingPrompt) return;
       if (getLockedRoleForThisTab() !== "cashier" || document.getElementById("cashierBox").style.display !== "block") {
         closeCashierPromptModal();
         return;
       }
-      const answered = getAnsweredPromptIds();
-      const queue = JSON.parse(localStorage.getItem(PROMPT_QUEUE_KEY) || "[]")
-        .filter(p => p && !answered.includes(String(p.id)));
+      const queue = JSON.parse(localStorage.getItem(PROMPT_QUEUE_KEY) || "[]");
       if (!Array.isArray(queue) || queue.length === 0) {
-        if (activePromptId !== null) closeCashierPromptModal();
+        closeCashierPromptModal();
         return;
       }
       if (activePromptId !== null) {
-        if (!queue.some(p => String(p.id) === String(activePromptId))) {
-          closeCashierPromptModal();
-        }
+        if (!queue.some(p => p.id === activePromptId)) closeCashierPromptModal();
         return;
       }
       const nextPrompt = queue[0];
@@ -2647,14 +2613,8 @@ Amount Paid: ${formatMoney(item.amount)} (${method})`;
 
     document.getElementById("cashierPromptForm").addEventListener("submit", function(e) {
       e.preventDefault();
-      if (getLockedRoleForThisTab() !== "cashier" || isSubmittingPrompt) return;
-      isSubmittingPrompt = true;
-      const submitBtn = document.getElementById("prSubmitBtn");
-      if (submitBtn) submitBtn.disabled = true;
-
+      if (getLockedRoleForThisTab() !== "cashier") return;
       const submittedPromptId = activePromptId;
-      markPromptIdAnswered(submittedPromptId);
-
       const cash = parseFloat(document.getElementById("prCash").value);
       const till = parseFloat(document.getElementById("prTill").value);
       const businessWell = document.getElementById("prBusinessWell").value;
@@ -2669,11 +2629,9 @@ Amount Paid: ${formatMoney(item.amount)} (${method})`;
 Cash: ${formatMoney(cash)} | Till: ${formatMoney(till)}
 Business Going On Well: ${businessWell}
 Stock Status: ${stockState}${selectedStock.length > 0 ? `\nMissing Stock: ${selectedStock.join(", ")}` : ""}`;
-
       const responses = JSON.parse(localStorage.getItem(PROMPT_RESPONSES_KEY) || "[]");
       responses.unshift({ id: Date.now(), submittedAt, text });
       localStorage.setItem(PROMPT_RESPONSES_KEY, JSON.stringify(responses));
-
       const updates = JSON.parse(localStorage.getItem(CASHIER_UPDATES_KEY) || "[]");
       updates.unshift({
         id: Date.now() + 1,
@@ -2684,17 +2642,9 @@ Stock Status: ${stockState}${selectedStock.length > 0 ? `\nMissing Stock: ${sele
         text
       });
       localStorage.setItem(CASHIER_UPDATES_KEY, JSON.stringify(updates));
-
-      const answeredSet = new Set(getAnsweredPromptIds());
       let queue = JSON.parse(localStorage.getItem(PROMPT_QUEUE_KEY) || "[]");
-      queue = queue.filter(p => {
-        if (!p) return false;
-        if (submittedPromptId !== null && String(p.id) === String(submittedPromptId)) return false;
-        if (answeredSet.has(String(p.id))) return false;
-        return true;
-      });
+      queue = submittedPromptId !== null ? queue.filter(p => p.id !== submittedPromptId) : queue.slice(1);
       localStorage.setItem(PROMPT_QUEUE_KEY, JSON.stringify(queue));
-
       closeCashierPromptModal();
       renderPromptResponses();
       renderCashierUpdates();
@@ -2727,3 +2677,953 @@ Stock Status: ${stockState}${selectedStock.length > 0 ? `\nMissing Stock: ${sele
       const noteInp = document.getElementById("lackItemNote");
       const item = nameInp.value.trim();
       const note = noteInp.value.trim();
+      if (!item) return;
+      const list = JSON.parse(localStorage.getItem(LACKING_KEY) || "[]");
+      list.unshift({ id: Date.now(), item, note, sentAt: new Date().toLocaleString(), status: "Pending Attention" });
+      localStorage.setItem(LACKING_KEY, JSON.stringify(list));
+      this.reset();
+      renderCashierLackingSent();
+      renderLackingItems();
+      evaluateMainAdminNotifications(true);
+      alert("Lacking item sent to Main Admin!");
+    });
+
+    function renderCashierLackingSent() {
+      const q = (document.getElementById("searchCashierLacking")?.value || "").trim().toLowerCase();
+      const list = JSON.parse(localStorage.getItem(LACKING_KEY) || "[]")
+        .filter(x => !q || `${x.item} ${x.note} ${x.status}`.toLowerCase().includes(q));
+      const container = document.getElementById("cashierLackingSentList");
+      if (!container) return;
+      if (list.length === 0) {
+        container.innerHTML = '<div class="row-meta" style="text-align:center; padding:12px;">No lacking items reported.</div>';
+        return;
+      }
+      container.innerHTML = list.map(x => `
+        <div class="row-card">
+          <div>
+            <div class="row-title">${escapeHtml(x.item)}</div>
+            ${x.note ? `<div class="row-meta">${escapeHtml(x.note)}</div>` : ""}
+            <span class="${x.status === "Being Worked On" ? "pill-paid" : "pill-unpaid"}">${escapeHtml(x.status)}</span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderLackingItems() {
+      const q = (document.getElementById("searchLackingItems")?.value || "").trim().toLowerCase();
+      const list = JSON.parse(localStorage.getItem(LACKING_KEY) || "[]")
+        .filter(x => !q || `${x.item} ${x.note} ${x.status}`.toLowerCase().includes(q));
+      const container = document.getElementById("adminLackingList");
+      if (!container) return;
+      if (list.length === 0) {
+        container.innerHTML = '<div class="row-meta" style="text-align:center; padding:14px;">No lacking items reported.</div>';
+        return;
+      }
+      container.innerHTML = list.map(x => {
+        const working = x.status === "Being Worked On";
+        return `
+          <div class="order-card ${working ? "ready-pay" : "not-served"}">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap;">
+              <div>
+                <div class="row-title">${escapeHtml(x.item)}</div>
+                ${x.note ? `<div class="row-meta">${escapeHtml(x.note)}</div>` : ""}
+                <div class="row-meta">Reported: ${escapeHtml(x.sentAt)}</div>
+                <span class="${working ? "pill-paid" : "pill-unpaid"}">${escapeHtml(x.status)}</span>
+              </div>
+              <div>
+                ${!working ? `<button type="button" class="btn-green" onclick="markLackingBeingWorkedOn(${x.id})">Being Worked On</button>` : ""}
+                <button type="button" class="btn-archive" onclick="archiveItem('lacking', ${x.id})">Archive</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function markLackingBeingWorkedOn(id) {
+      const list = JSON.parse(localStorage.getItem(LACKING_KEY) || "[]");
+      list.forEach(item => { if (item.id === id) item.status = "Being Worked On"; });
+      localStorage.setItem(LACKING_KEY, JSON.stringify(list));
+      renderLackingItems();
+      renderCashierLackingSent();
+      evaluateMainAdminNotifications(false);
+    }
+
+    /* MAIN ADMIN LIVE VIEWS */
+    function renderAdminLiveFlow() {
+      const q = (document.getElementById("searchLiveOrders")?.value || "").trim().toLowerCase();
+      const orders = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]")
+        .filter(o => !q || `${o.spot} ${o.food} ${o.takenBy} ${o.statusText} ${o.amount}`.toLowerCase().includes(q));
+      const container = document.getElementById("adminLiveOrdersList");
+      if (!container) return;
+      if (orders.length === 0) {
+        container.innerHTML = '<div class="row-meta" style="text-align:center; padding:16px;">No orders recorded by service or kitchen yet.</div>';
+        return;
+      }
+      container.innerHTML = orders.map(o => `
+        <div class="update-text-box kitchen-box">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:wrap;">
+            <div>
+              <div class="row-title">${escapeHtml(o.spot)} — ${formatMoney(o.amount)}</div>
+              <div class="row-meta"><strong>Food:</strong> ${escapeHtml(o.food)} · <strong>Service By:</strong> ${escapeHtml(o.takenBy)}</div>
+              <span class="pill-info">${escapeHtml(o.statusText || o.stage)}</span>
+              ${o.paidAt ? `<span class="pill-paid">Settled: ${escapeHtml(o.paidAt)}</span>` : ""}
+            </div>
+            <button type="button" class="btn-archive" onclick="archiveItem('orders', ${o.id})">Archive</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderAdminNotServed() {
+      const q = (document.getElementById("searchAdminNotServed")?.value || "").trim().toLowerCase();
+      const list = JSON.parse(localStorage.getItem(NOT_SERVED_KEY) || "[]")
+        .filter(n => !q || `${n.spot} ${n.food} ${n.reason} ${n.loggedAt}`.toLowerCase().includes(q));
+      const container = document.getElementById("adminNotServedList");
+      if (!container) return;
+      if (list.length === 0) {
+        container.innerHTML = '<div class="row-meta" style="text-align:center; padding:14px;">No not-served orders logged.</div>';
+        return;
+      }
+      container.innerHTML = list.map(n => `
+        <div class="update-text-box incident-box">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:wrap;">
+            <div>
+              <div class="row-title">${escapeHtml(n.spot)} — ${formatMoney(n.amount)}</div>
+              <div class="row-meta"><strong>Food:</strong> ${escapeHtml(n.food)} · <strong>Reason:</strong> ${escapeHtml(n.reason)}</div>
+              <div class="row-meta"><strong>Logged:</strong> ${escapeHtml(n.loggedAt)}</div>
+            </div>
+            <button type="button" class="btn-archive" onclick="archiveItem('notServed', ${n.id})">Archive</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    /* SHIFT REPORTS, MISTAKES, SUPPLIERS, DEBTS, CALCULATOR & FEEDBACK */
+    function saveCashierDrafts() {
+      const data = {};
+      ["day", "night"].forEach(shift => {
+        data[shift] = {
+          cashierName: document.getElementById(shift + "CashierName").value.trim(),
+          openTill: parseFloat(document.getElementById(shift + "OpenTill").value) || 0,
+          openCash: parseFloat(document.getElementById(shift + "OpenCash").value) || 0,
+          closeTill: parseFloat(document.getElementById(shift + "CloseTill").value) || 0,
+          closeCash: parseFloat(document.getElementById(shift + "CloseCash").value) || 0,
+          expenses: shiftState[shift].expenses
+        };
+      });
+      localStorage.setItem(CASHIER_DRAFT_KEY, JSON.stringify(data));
+    }
+
+    function updateShiftTotals(shift) {
+      const openTill = parseFloat(document.getElementById(shift + "OpenTill").value) || 0;
+      const openCash = parseFloat(document.getElementById(shift + "OpenCash").value) || 0;
+      const closeTill = parseFloat(document.getElementById(shift + "CloseTill").value) || 0;
+      const closeCash = parseFloat(document.getElementById(shift + "CloseCash").value) || 0;
+      document.getElementById(shift + "OpenTotal").textContent = formatMoney(openTill + openCash);
+      document.getElementById(shift + "CloseTotal").textContent = formatMoney(closeTill + closeCash);
+      saveCashierDrafts();
+    }
+
+    function selectExpenseSource(shift, source, btnEl) {
+      shiftState[shift].source = source;
+      const wrap = document.getElementById(shift + "SourcePills");
+      wrap.querySelectorAll(".source-btn").forEach(b => b.classList.remove("selected"));
+      btnEl.classList.add("selected");
+    }
+
+    function setExpensePaymentStatus(shift, isNotPaid) {
+      shiftState[shift].notPaid = isNotPaid;
+      const paidBtn = document.getElementById(shift + "PaidBtn");
+      const notPaidBtn = document.getElementById(shift + "NotPaidBtn");
+      const box = document.getElementById(shift + "UnpaidBox");
+      const sourceWrap = document.getElementById(shift + "PaidSourceWrap");
+      if (isNotPaid) {
+        paidBtn.classList.remove("selected");
+        notPaidBtn.classList.add("unpaid-selected");
+        box.classList.add("show");
+        sourceWrap.style.display = "none";
+        shiftState[shift].source = "";
+        document.getElementById(shift + "SourcePills").querySelectorAll(".source-btn").forEach(b => b.classList.remove("selected"));
+      } else {
+        notPaidBtn.classList.remove("unpaid-selected");
+        paidBtn.classList.add("selected");
+        box.classList.remove("show");
+        sourceWrap.style.display = "block";
+      }
+    }
+
+    function addShiftExpense(shift) {
+      const descEl = document.getElementById(shift + "ExpItem");
+      const amtEl = document.getElementById(shift + "ExpAmount");
+      const desc = descEl.value.trim();
+      const amount = parseFloat(amtEl.value);
+      const source = shiftState[shift].source;
+      const isNotPaid = shiftState[shift].notPaid;
+      const notPaidByEl = document.getElementById(shift + "NotPaidBy");
+      const notPaidWhyEl = document.getElementById(shift + "NotPaidWhy");
+      const notPaidBy = notPaidByEl.value.trim();
+      const notPaidWhy = notPaidWhyEl.value.trim();
+      if (!desc) { alert("Please enter the expense description."); return; }
+      if (isNaN(amount) || amount <= 0) { alert("Please enter a valid expense amount."); return; }
+      if (!isNotPaid && !source) { alert("Please click whether the money used was from Lilian, Cash, or Till."); return; }
+      if (isNotPaid && (!notPaidBy || !notPaidWhy)) {
+        alert("Because Not Paid is selected, please fill in both 'Not Paid By Who' and 'Why Not Paid'.");
+        return;
+      }
+      shiftState[shift].expenses.push({
+        id: Date.now() + Math.random(),
+        desc,
+        amount: Number(amount.toFixed(2)),
+        source: isNotPaid ? "" : source,
+        notPaid: isNotPaid,
+        notPaidBy: isNotPaid ? notPaidBy : "",
+        notPaidWhy: isNotPaid ? notPaidWhy : ""
+      });
+      descEl.value = "";
+      amtEl.value = "";
+      notPaidByEl.value = "";
+      notPaidWhyEl.value = "";
+      shiftState[shift].source = "";
+      document.getElementById(shift + "SourcePills").querySelectorAll(".source-btn").forEach(b => b.classList.remove("selected"));
+      setExpensePaymentStatus(shift, false);
+      saveCashierDrafts();
+      renderShiftExpenses(shift);
+    }
+
+    function renderShiftExpenses(shift) {
+      const container = document.getElementById(shift + "ExpenseList");
+      const list = shiftState[shift].expenses;
+      if (list.length === 0) {
+        container.innerHTML = '<div class="row-meta" style="text-align:center; padding:8px;">No expenses recorded for this shift yet.</div>';
+        return;
+      }
+      const totalExp = list.reduce((sum, item) => sum + item.amount, 0);
+      container.innerHTML = list.map(item => `
+        <div class="row-card">
+          <div>
+            <div class="row-title">${escapeHtml(item.desc)} — ${formatMoney(item.amount)}</div>
+            ${item.notPaid
+              ? `<span class="pill-unpaid">Not Paid · By: ${escapeHtml(item.notPaidBy)} (${escapeHtml(item.notPaidWhy)})</span>`
+              : `<span class="pill-info">Source: ${escapeHtml(item.source)}</span><span class="pill-paid">Paid</span>`
+            }
+          </div>
+        </div>
+      `).join("") + `
+        <div class="val-total-bar" style="margin-top:6px;">
+          <span>Total ${shift === "day" ? "Day" : "Night"} Expenses</span>
+          <span class="num">${formatMoney(totalExp)}</span>
+        </div>
+      `;
+    }
+
+    function clearShiftForm(shift) {
+      document.getElementById(shift + "CashierName").value = "";
+      document.getElementById(shift + "OpenTill").value = "0";
+      document.getElementById(shift + "OpenCash").value = "0";
+      document.getElementById(shift + "CloseTill").value = "0";
+      document.getElementById(shift + "CloseCash").value = "0";
+      document.getElementById(shift + "ExpItem").value = "";
+      document.getElementById(shift + "ExpAmount").value = "";
+      document.getElementById(shift + "NotPaidBy").value = "";
+      document.getElementById(shift + "NotPaidWhy").value = "";
+      shiftState[shift].source = "";
+      shiftState[shift].expenses = [];
+      document.getElementById(shift + "SourcePills").querySelectorAll(".source-btn").forEach(b => b.classList.remove("selected"));
+      setExpensePaymentStatus(shift, false);
+      updateShiftTotals(shift);
+      renderShiftExpenses(shift);
+      localStorage.removeItem(CASHIER_DRAFT_KEY);
+    }
+
+    function sendShiftToMainAdmin(shift) {
+      if (getLockedRoleForThisTab() !== "cashier") return;
+      const cashierName = document.getElementById(shift + "CashierName").value.trim();
+      if (!cashierName) {
+        alert("Please write the cashier's name before sending the shift report.");
+        document.getElementById(shift + "CashierName").focus();
+        return;
+      }
+      const shiftLabel = shift === "day" ? "DAY SHIFT" : "NIGHT SHIFT";
+      const dateVal = document.getElementById(shift + "Date").value || new Date().toISOString().split("T")[0];
+      const openTill = parseFloat(document.getElementById(shift + "OpenTill").value) || 0;
+      const openCash = parseFloat(document.getElementById(shift + "OpenCash").value) || 0;
+      const openTotal = openTill + openCash;
+      const closeTill = parseFloat(document.getElementById(shift + "CloseTill").value) || 0;
+      const closeCash = parseFloat(document.getElementById(shift + "CloseCash").value) || 0;
+      const closeTotal = closeTill + closeCash;
+      const expenses = shiftState[shift].expenses;
+      const totalExp = expenses.reduce((sum, e) => sum + e.amount, 0);
+      let expLines = "  None recorded";
+      if (expenses.length > 0) {
+        expLines = expenses.map((e, i) => {
+          const statusPart = e.notPaid
+            ? `NOT PAID | By: ${e.notPaidBy} | Why: ${e.notPaidWhy}`
+            : `PAID [From: ${e.source}]`;
+          return `  ${i + 1}. ${e.desc}: ${formatMoney(e.amount)} (${statusPart})`;
+        }).join("\n");
+      }
+      const reportText =
+`[${shiftLabel} UPDATE] — Date: ${dateVal}
+Cashier: ${cashierName} | Sent: ${new Date().toLocaleString()}
+OPENING VALUATION:
+  Till: ${formatMoney(openTill)} | Cash: ${formatMoney(openCash)} | Total: ${formatMoney(openTotal)}
+CLOSING VALUATION:
+  Till: ${formatMoney(closeTill)} | Cash: ${formatMoney(closeCash)} | Total: ${formatMoney(closeTotal)}
+EXPENSES (Total: ${formatMoney(totalExp)}):
+${expLines}`;
+      const updates = JSON.parse(localStorage.getItem(CASHIER_UPDATES_KEY) || "[]");
+      updates.unshift({
+        id: Date.now(),
+        shift: shiftLabel,
+        date: dateVal,
+        cashierName,
+        sentAt: new Date().toLocaleString(),
+        text: reportText
+      });
+      localStorage.setItem(CASHIER_UPDATES_KEY, JSON.stringify(updates));
+      clearShiftForm(shift);
+      renderCashierUpdates();
+      evaluateMainAdminNotifications(true);
+      alert(`${shiftLabel} report from ${cashierName} has been sent to Main Admin.`);
+    }
+
+    function renderCashierUpdates() {
+      const q = (document.getElementById("searchCashierUpdates")?.value || "").trim().toLowerCase();
+      const updates = JSON.parse(localStorage.getItem(CASHIER_UPDATES_KEY) || "[]")
+        .filter(u => !q || `${u.shift} ${u.date} ${u.cashierName} ${u.text}`.toLowerCase().includes(q));
+      const container = document.getElementById("cashierUpdatesList");
+      if (!container) return;
+      if (updates.length === 0) {
+        container.innerHTML = '<div class="row-meta" style="text-align:center; padding:18px;">No updates sent from the Cashier portal yet.</div>';
+        return;
+      }
+      container.innerHTML = updates.map(u => `
+        <div class="update-text-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <div>
+              <span class="badge acted-badge">${escapeHtml(u.shift)}</span>
+              <strong style="margin-left:6px;">${escapeHtml(u.date)}</strong>
+              <span style="font-size:12px; color:#777; margin-left:6px;">(${escapeHtml(u.sentAt)})</span>
+            </div>
+            <div>
+              <button type="button" class="btn-archive" style="margin-top:0;" onclick="archiveItem('cashierUpdates', ${u.id})">Archive</button>
+              <button type="button" class="small-btn del-btn" style="margin-top:0;" onclick="deleteCashierUpdate(${u.id})">Delete</button>
+            </div>
+          </div>
+          <pre class="update-text-pre">${escapeHtml(u.text)}</pre>
+        </div>
+      `).join("");
+    }
+
+    function deleteCashierUpdate(id) {
+      if (!confirm("Delete this cashier update?")) return;
+      const updates = JSON.parse(localStorage.getItem(CASHIER_UPDATES_KEY) || "[]").filter(u => u.id !== id);
+      localStorage.setItem(CASHIER_UPDATES_KEY, JSON.stringify(updates));
+      renderCashierUpdates();
+    }
+
+    function downloadCashierUpdates() {
+      const updates = JSON.parse(localStorage.getItem(CASHIER_UPDATES_KEY) || "[]");
+      if (updates.length === 0) { alert("No cashier updates to download yet."); return; }
+      let txt = "AL-FRESCO DELI DISHES — CASHIER SHIFT UPDATES\n==============================================\n\n";
+      updates.forEach((u, i) => {
+        txt += `${i + 1}. ${u.text}\n----------------------------------------------\n`;
+      });
+      const blob = new Blob([txt], { type: "text/plain" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "Al-Fresco-Deli-Cashier-Updates.txt";
+      a.click();
+    }
+
+    function setIncidentChargeable(isChargeable) {
+      incidentChargeable = isChargeable;
+      document.getElementById("incChargeYesBtn").classList.toggle("selected", isChargeable);
+      document.getElementById("incChargeNoBtn").classList.toggle("selected", !isChargeable);
+      document.getElementById("incChargeAmountArea").style.display = isChargeable ? "block" : "none";
+    }
+
+    function setIncidentAmountMode(mode) {
+      incidentAmountMode = mode;
+      const isAmount = mode === "amount";
+      document.getElementById("incAmountModeBtn").classList.toggle("selected", isAmount);
+      document.getElementById("incLilianModeBtn").classList.toggle("selected", !isAmount);
+      document.getElementById("incAmountInputWrap").style.display = isAmount ? "block" : "none";
+    }
+
+    function sendMistakeToMainAdmin() {
+      if (getLockedRoleForThisTab() !== "cashier") return;
+      const shift = document.getElementById("incShift").value;
+      const dateVal = document.getElementById("incDate").value || new Date().toISOString().split("T")[0];
+      const person = document.getElementById("incPerson").value.trim();
+      const reportedBy = document.getElementById("incReportedBy").value.trim();
+      const desc = document.getElementById("incDesc").value.trim();
+      if (!person) { alert("Please enter who did the mistake or accident."); return; }
+      if (!reportedBy) { alert("Please enter the cashier's name."); return; }
+      if (!desc) { alert("Please describe the mistake or accident."); return; }
+      let chargeSummary = "Not Chargeable";
+      let chargeAmount = null;
+      let decideByLilian = false;
+      if (incidentChargeable) {
+        if (incidentAmountMode === "lilian") {
+          decideByLilian = true;
+          chargeSummary = "Chargeable — To Be Decided by Lilian";
+        } else {
+          const amt = parseFloat(document.getElementById("incAmount").value);
+          if (isNaN(amt) || amt <= 0) {
+            alert("Please enter a valid charge amount or click 'To Be Decided by Lilian'.");
+            return;
+          }
+          chargeAmount = Number(amt.toFixed(2));
+          chargeSummary = `Chargeable — Amount: ${formatMoney(chargeAmount)}`;
+        }
+      }
+      const sentAt = new Date().toLocaleString();
+      const text =
+`[${shift.toUpperCase()} — MISTAKE / ACCIDENT] Date: ${dateVal}
+Who Did It: ${person} | Reported By Cashier: ${reportedBy} | Sent: ${sentAt}
+Details: ${desc}
+Status: ${chargeSummary}`;
+      const mistakes = JSON.parse(localStorage.getItem(MISTAKES_KEY) || "[]");
+      mistakes.unshift({
+        id: Date.now(),
+        shift,
+        date: dateVal,
+        person,
+        reportedBy,
+        desc,
+        chargeable: incidentChargeable,
+        chargeAmount,
+        decideByLilian,
+        chargeSummary,
+        sentAt,
+        text
+      });
+      localStorage.setItem(MISTAKES_KEY, JSON.stringify(mistakes));
+      document.getElementById("incPerson").value = "";
+      document.getElementById("incReportedBy").value = "";
+      document.getElementById("incDesc").value = "";
+      document.getElementById("incAmount").value = "";
+      setIncidentChargeable(true);
+      setIncidentAmountMode("amount");
+      renderAdminMistakes();
+      evaluateMainAdminNotifications(true);
+      alert("Mistake/accident report sent to Main Admin Mistakes tab!");
+    }
+
+    function clearPaidMistake(id) {
+      if (!confirm("Confirm this person has paid and delete this mistake/accident history?")) return;
+      const list = JSON.parse(localStorage.getItem(MISTAKES_KEY) || "[]").filter(m => m.id !== id);
+      localStorage.setItem(MISTAKES_KEY, JSON.stringify(list));
+      renderAdminMistakes();
+    }
+
+    function renderAdminMistakes() {
+      const q = (document.getElementById("searchAdminMistakes")?.value || "").trim().toLowerCase();
+      const list = JSON.parse(localStorage.getItem(MISTAKES_KEY) || "[]")
+        .filter(m => !q || `${m.shift} ${m.person} ${m.desc} ${m.text}`.toLowerCase().includes(q));
+      const container = document.getElementById("adminMistakesList");
+      if (!container) return;
+      if (list.length === 0) {
+        container.innerHTML = '<div class="row-meta" style="text-align:center; padding:18px;">No active mistake or accident records.</div>';
+        return;
+      }
+      container.innerHTML = list.map(m => `
+        <div class="update-text-box incident-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <div>
+              <span class="badge pending">${escapeHtml(m.shift)}</span>
+              <strong style="margin-left:6px;">${escapeHtml(m.person)}</strong>
+              <span style="font-size:12px; color:#777; margin-left:6px;">(${escapeHtml(m.date)})</span>
+            </div>
+            <div>
+              ${m.chargeable
+                ? `<button type="button" class="small-btn act-btn" style="margin-top:0;" onclick="clearPaidMistake(${m.id})">Paid &amp; Clear</button>`
+                : `<button type="button" class="small-btn del-btn" style="margin-top:0;" onclick="clearPaidMistake(${m.id})">Clear Record</button>`
+              }
+              <button type="button" class="btn-archive" style="margin-top:0;" onclick="archiveItem('mistakes', ${m.id})">Archive</button>
+            </div>
+          </div>
+          <pre class="update-text-pre">${escapeHtml(m.text)}</pre>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("supplierForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      if (getLockedRoleForThisTab() !== "admin") return;
+      const name = document.getElementById("supName").value.trim();
+      const stock = document.getElementById("supStock").value.trim();
+      const contact = document.getElementById("supContact").value.trim();
+      if (!name || !stock) return;
+      const list = JSON.parse(localStorage.getItem(SUPPLIERS_KEY) || "[]");
+      list.unshift({ id: Date.now(), name, stock, contact });
+      localStorage.setItem(SUPPLIERS_KEY, JSON.stringify(list));
+      this.reset();
+      renderSuppliers();
+    });
+
+    function deleteSupplier(id) {
+      if (!confirm("Remove this supplier from your saved list?")) return;
+      const list = JSON.parse(localStorage.getItem(SUPPLIERS_KEY) || "[]").filter(s => s.id !== id);
+      localStorage.setItem(SUPPLIERS_KEY, JSON.stringify(list));
+      renderSuppliers();
+    }
+
+    function renderSuppliers() {
+      const q = (document.getElementById("searchSuppliers")?.value || "").trim().toLowerCase();
+      const list = JSON.parse(localStorage.getItem(SUPPLIERS_KEY) || "[]")
+        .filter(s => !q || `${s.name} ${s.stock} ${s.contact || ""}`.toLowerCase().includes(q));
+      const container = document.getElementById("supplierList");
+      const datalist = document.getElementById("supplierDatalist");
+      if (!container || !datalist) return;
+      const allSup = JSON.parse(localStorage.getItem(SUPPLIERS_KEY) || "[]");
+      datalist.innerHTML = allSup.map(s => `<option value="${escapeHtml(s.name)}"></option>`).join("");
+      if (list.length === 0) {
+        container.innerHTML = '<div class="row-meta" style="text-align:center; padding:10px;">No stock suppliers saved yet.</div>';
+        return;
+      }
+      container.innerHTML = list.map(s => `
+        <div class="row-card">
+          <div>
+            <div class="row-title">${escapeHtml(s.name)}</div>
+            <div class="row-meta">Stock: <strong>${escapeHtml(s.stock)}</strong>${s.contact ? ` · ${escapeHtml(s.contact)}` : ""}</div>
+          </div>
+          <div>
+            <button type="button" class="btn-archive" onclick="archiveItem('suppliers', ${s.id})">Archive</button>
+            <button type="button" class="small-btn del-btn" style="margin-top:0;" onclick="deleteSupplier(${s.id})">Delete</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("debtForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      if (getLockedRoleForThisTab() !== "admin") return;
+      const party = document.getElementById("debtParty").value.trim();
+      const amount = parseFloat(document.getElementById("debtAmount").value);
+      const asAt = document.getElementById("debtAsAt").value;
+      const note = document.getElementById("debtNote").value.trim();
+      if (!party || isNaN(amount) || amount <= 0 || !asAt) return;
+      const list = JSON.parse(localStorage.getItem(DEBTS_KEY) || "[]");
+      list.unshift({
+        id: Date.now(),
+        party,
+        initialAmount: Number(amount.toFixed(2)),
+        paidAmount: 0,
+        asAt,
+        note,
+        lastUpdated: new Date().toLocaleDateString()
+      });
+      localStorage.setItem(DEBTS_KEY, JSON.stringify(list));
+      this.reset();
+      document.getElementById("debtAsAt").value = new Date().toISOString().split("T")[0];
+      renderDebts();
+    });
+
+    function recordPayment(id) {
+      const list = JSON.parse(localStorage.getItem(DEBTS_KEY) || "[]");
+      const item = list.find(d => d.id === id);
+      if (!item) return;
+      const remaining = Math.max(0, Number((item.initialAmount - item.paidAmount).toFixed(2)));
+      const input = prompt(`Remaining balance for ${item.party}: ${formatMoney(remaining)}\nEnter amount paid now:`);
+      if (input === null) return;
+      const paidNow = parseFloat(input);
+      if (isNaN(paidNow) || paidNow <= 0) {
+        alert("Please enter a valid positive payment amount.");
+        return;
+      }
+      item.paidAmount = Number((item.paidAmount + paidNow).toFixed(2));
+      item.lastUpdated = new Date().toLocaleDateString();
+      localStorage.setItem(DEBTS_KEY, JSON.stringify(list));
+      renderDebts();
+    }
+
+    function deleteDebt(id) {
+      if (!confirm("Delete this debt record?")) return;
+      const list = JSON.parse(localStorage.getItem(DEBTS_KEY) || "[]").filter(d => d.id !== id);
+      localStorage.setItem(DEBTS_KEY, JSON.stringify(list));
+      renderDebts();
+    }
+
+    function renderDebts() {
+      const q = (document.getElementById("searchDebts")?.value || "").trim().toLowerCase();
+      const allList = JSON.parse(localStorage.getItem(DEBTS_KEY) || "[]");
+      const container = document.getElementById("debtList");
+      if (!container) return;
+      let totalRemaining = 0;
+      let totalPaidAll = 0;
+      let activeCount = 0;
+      allList.forEach(d => {
+        const rem = Math.max(0, Number((d.initialAmount - d.paidAmount).toFixed(2)));
+        totalRemaining += rem;
+        totalPaidAll += Number(d.paidAmount || 0);
+        if (rem > 0) activeCount++;
+      });
+      document.getElementById("totalOwedAmount").textContent = formatMoney(totalRemaining);
+      document.getElementById("totalOwedBreakdown").innerHTML =
+        `Unpaid / Remaining records: <strong>${activeCount}</strong><br>Total paid so far: <strong>${formatMoney(totalPaidAll)}</strong>`;
+      const list = allList.filter(d => !q || `${d.party} ${d.note || ""} ${d.asAt || ""}`.toLowerCase().includes(q));
+      if (list.length === 0) {
+        container.innerHTML = '<div class="row-meta" style="text-align:center; padding:10px;">No debt records entered yet.</div>';
+        return;
+      }
+      container.innerHTML = list.map(d => {
+        const paid = Number(d.paidAmount || 0);
+        const rem = Math.max(0, Number((d.initialAmount - paid).toFixed(2)));
+        return `
+          <div class="row-card">
+            <div>
+              <div class="row-title">${escapeHtml(d.party)} <span style="font-weight:600; color:#777; font-size:13px;">(As at: ${escapeHtml(d.asAt)})</span></div>
+              <div class="row-meta">
+                Original: <strong>${formatMoney(d.initialAmount)}</strong> ·
+                Paid: <strong style="color:#1e7e34;">${formatMoney(paid)}</strong> ·
+                Balance: <strong style="color:${rem > 0 ? "#c96914" : "#1e7e34"};">${formatMoney(rem)}</strong>
+              </div>
+              ${d.note ? `<div class="row-meta">Note: ${escapeHtml(d.note)}</div>` : ""}
+              <span class="pill-info">${rem > 0 ? `Balance: ${formatMoney(rem)}` : "Cleared / Settled"}</span>
+              <span class="pill-paid">Paid: ${formatMoney(paid)}</span>
+            </div>
+            <div>
+              ${rem > 0 ? `<button type="button" class="small-btn pay-btn" onclick="recordPayment(${d.id})">Record Payment</button>` : ""}
+              <button type="button" class="btn-archive" onclick="archiveItem('debts', ${d.id})">Archive</button>
+              <button type="button" class="small-btn del-btn" onclick="deleteDebt(${d.id})">Delete</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    let calcResetNext = false;
+    function calcInput(val) {
+      const screen = document.getElementById("calcScreen");
+      if (screen.value === "Error") screen.value = "0";
+      if (calcResetNext && /[0-9.]/.test(val)) {
+        screen.value = val === "." ? "0." : val;
+        calcResetNext = false;
+        return;
+      }
+      calcResetNext = false;
+      if (screen.value === "0" && /[0-9(]/.test(val)) screen.value = val;
+      else screen.value += val;
+    }
+
+    function calcClear() {
+      document.getElementById("calcScreen").value = "0";
+      calcResetNext = false;
+    }
+
+    function calcBack() {
+      const screen = document.getElementById("calcScreen");
+      if (screen.value === "Error" || screen.value.length <= 1) screen.value = "0";
+      else screen.value = screen.value.slice(0, -1);
+    }
+
+    function calcSolve() {
+      const screen = document.getElementById("calcScreen");
+      const expr = screen.value.trim();
+      if (!/^[0-9+\-*/().\s]+$/.test(expr)) {
+        screen.value = "Error";
+        calcResetNext = true;
+        return;
+      }
+      try {
+        const result = Function('"use strict"; return (' + expr + ')')();
+        screen.value = (typeof result !== "number" || !isFinite(result))
+          ? "Error"
+          : String(Math.round(result * 1000000) / 1000000);
+      } catch {
+        screen.value = "Error";
+      }
+      calcResetNext = true;
+    }
+
+    function setFilter(status, btn, role) {
+      if (role === "cashier") {
+        cashierFilter = status;
+        document.querySelectorAll("#csection-feedback .tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderCashierFeedback();
+      } else {
+        currentFilter = status;
+        document.querySelectorAll("#section-feedback .tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderFeedback();
+      }
+    }
+
+    function buildFeedbackCards(list, filterStatus, searchText, role) {
+      const isCashier = role === "cashier";
+      const filtered = list.filter(item => {
+        const matchesStatus = filterStatus === "all" || item.status === filterStatus;
+        const hay = `${item.spot || ""} ${item.comment || ""} ${item.service || ""} ${item.food || ""} ${item.overall || ""} ${item.actionNote || ""} ${item.actedBy || ""}`.toLowerCase();
+        const matchesQuery = !searchText || hay.includes(searchText);
+        return matchesStatus && matchesQuery;
+      });
+      if (filtered.length === 0) {
+        return '<div class="card" style="text-align:center; color:#777;">No feedback records in this view.</div>';
+      }
+      return filtered.map(item => {
+        const isActed = item.status === "Acted Upon";
+        const actorLabel = item.actedBy ? escapeHtml(item.actedBy) : "Cashier";
+        return `
+          <div class="fb-item ${isActed ? "acted" : ""}">
+            <span class="badge ${isActed ? "acted-badge" : "pending"}">${escapeHtml(item.status)}</span>
+            <div style="font-size:13px; color:#777; margin-bottom:6px;">${escapeHtml(item.date)}</div>
+            <div class="meta-tag">📍 ${escapeHtml(item.spot || "Anonymous Guest")}</div>
+            <div class="ratings-pill">
+              <strong>Service:</strong> ${escapeHtml(item.service)} &nbsp;·&nbsp;
+              <strong>Food:</strong> ${escapeHtml(item.food)} &nbsp;·&nbsp;
+              <strong>Overall:</strong> ${escapeHtml(item.overall)}
+            </div>
+            ${item.comment ? `<p style="margin-top:10px; font-style:italic; color:#333;">"${escapeHtml(item.comment)}"</p>` : ""}
+            ${item.actionNote ? `<p style="margin-top:10px; color:#1e7e34; font-size:14px;"><strong>✓ Action Taken${item.actedBy ? ` (by ${actorLabel})` : ""}:</strong> ${escapeHtml(item.actionNote)}</p>` : ""}
+            <div>
+              ${!isActed ? `<button type="button" class="small-btn act-btn" onclick="markActed(${item.id}, '${role}')">Mark Acted Upon</button>` : ""}
+              ${!isCashier ? `<button type="button" class="btn-archive" onclick="archiveItem('feedback', ${item.id})">Archive</button>` : ""}
+              ${!isCashier ? `<button type="button" class="small-btn del-btn" onclick="removeFb(${item.id})">Delete</button>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderFeedback() {
+      const list = JSON.parse(localStorage.getItem("alfresco_deli_feedback") || "[]");
+      const query = (document.getElementById("fbSearch")?.value || "").trim().toLowerCase();
+      document.getElementById("statTotal").textContent = list.length;
+      document.getElementById("statPending").textContent = list.filter(x => x.status === "Pending").length;
+      document.getElementById("statActed").textContent = list.filter(x => x.status === "Acted Upon").length;
+      document.getElementById("listArea").innerHTML = buildFeedbackCards(list, currentFilter, query, "main");
+    }
+
+    function renderCashierFeedback() {
+      const list = JSON.parse(localStorage.getItem("alfresco_deli_feedback") || "[]");
+      const query = (document.getElementById("cFbSearch")?.value || "").trim().toLowerCase();
+      document.getElementById("cStatTotal").textContent = list.length;
+      document.getElementById("cStatPending").textContent = list.filter(x => x.status === "Pending").length;
+      document.getElementById("cStatActed").textContent = list.filter(x => x.status === "Acted Upon").length;
+      document.getElementById("cashierFbListArea").innerHTML = buildFeedbackCards(list, cashierFilter, query, "cashier");
+    }
+
+    function markActed(id, role) {
+      const note = prompt("What action did you take?");
+      if (note === null) return;
+      let actor = "";
+      if (role === "cashier") {
+        const typedName = (
+          document.getElementById("dayCashierName")?.value.trim() ||
+          document.getElementById("nightCashierName")?.value.trim() ||
+          document.getElementById("incReportedBy")?.value.trim() ||
+          ""
+        );
+        actor = typedName ? `Cashier (${typedName})` : "Cashier";
+      }
+      const list = JSON.parse(localStorage.getItem("alfresco_deli_feedback") || "[]");
+      for (let i = 0; i < list.length; i++) {
+        if (list[i].id === id) {
+          list[i].status = "Acted Upon";
+          list[i].actionNote = note.trim() || "Acted upon.";
+          if (actor) list[i].actedBy = actor;
+        }
+      }
+      localStorage.setItem("alfresco_deli_feedback", JSON.stringify(list));
+      renderFeedback();
+      renderCashierFeedback();
+    }
+
+    function removeFb(id) {
+      if (!confirm("Delete this feedback entry?")) return;
+      const list = JSON.parse(localStorage.getItem("alfresco_deli_feedback") || "[]").filter(x => x.id !== id);
+      localStorage.setItem("alfresco_deli_feedback", JSON.stringify(list));
+      renderFeedback();
+      renderCashierFeedback();
+    }
+
+    function downloadLog() {
+      const list = JSON.parse(localStorage.getItem("alfresco_deli_feedback") || "[]");
+      if (list.length === 0) { alert("No feedback records to download yet."); return; }
+      let txt = "AL-FRESCO DELI DISHES — CUSTOMER FEEDBACK LOG\n==============================================\n\n";
+      list.forEach((item, i) => {
+        txt += `${i + 1}. [${item.status.toUpperCase()}] ${item.date}\n`;
+        txt += `   Guest: ${item.spot || "Anonymous Guest"}\n`;
+        txt += `   Service: ${item.service} | Food: ${item.food} | Overall: ${item.overall}\n`;
+        if (item.comment) txt += `   Comment: ${item.comment}\n`;
+        if (item.actionNote) txt += `   Action Taken${item.actedBy ? ` (${item.actedBy})` : ""}: ${item.actionNote}\n`;
+        txt += "----------------------------------------------\n";
+      });
+      const blob = new Blob([txt], { type: "text/plain" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "Al-Fresco-Deli-Dishes-Feedback.txt";
+      a.click();
+    }
+
+    function formatMoney(num) {
+      return Number(num || 0).toLocaleString(undefined, {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    window.addEventListener("storage", function(e) {
+      const lockedRole = getLockedRoleForThisTab();
+      if (e.key === ACTIVE_ROLE_KEY && lockedRole) {
+        enforceRoleLock();
+        return;
+      }
+      if (e.key === ORDERS_KEY) {
+        if (lockedRole === "kitchen" && document.getElementById("kitchenBox").style.display === "block") {
+          const kOrders = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]").filter(o => o.stage === "kitchen");
+          if (kOrders.length > 0) triggerNewOrderVoiceAndChime();
+        }
+        if (lockedRole === "cashier" && document.getElementById("cashierBox").style.display === "block") {
+          const cOrders = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]").filter(o => o.stage === "awaiting_payment");
+          if (cOrders.length > 0) triggerOrderCompleteVoiceAndDing();
+        }
+        renderKitchenOrders();
+        renderCashierOrders();
+        renderServiceOrders();
+        renderAdminLiveFlow();
+      }
+      if (e.key === PROMPT_QUEUE_KEY) checkPendingCashierPrompt();
+      if (e.key === PROMPT_RESPONSES_KEY) renderPromptResponses();
+      if (e.key === LACKING_KEY || e.key === CASHIER_UPDATES_KEY || e.key === MISTAKES_KEY || e.key === "alfresco_deli_feedback") {
+        renderLackingItems();
+        renderCashierLackingSent();
+        renderCashierUpdates();
+        renderAdminMistakes();
+        renderFeedback();
+        renderCashierFeedback();
+        if (lockedRole === "admin" && document.getElementById("dashBox").style.display === "block") {
+          evaluateMainAdminNotifications(true);
+        }
+      }
+      if (e.key === NOT_SERVED_KEY) {
+        renderKitchenNotServed();
+        renderAdminNotServed();
+        renderServiceOrders();
+      }
+      if (e.key === CREDIT_ORDERS_KEY) {
+        renderCashierCreditOrders();
+        renderAdminLiveFlow();
+      }
+      if (e.key === ARCHIVE_KEY) renderArchive();
+    });
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+
+    /* CROSS-DEVICE REALTIME SYNC */
+    const CLOUD_DB_URL = "https://alfresco-deli-sync-default-rtdb.firebaseio.com";
+    const SYNCED_KEYS = [
+      ORDERS_KEY,
+      NOT_SERVED_KEY,
+      CREDIT_ORDERS_KEY,
+      CASHIER_UPDATES_KEY,
+      MISTAKES_KEY,
+      LACKING_KEY,
+      PROMPT_QUEUE_KEY,
+      PROMPT_RESPONSES_KEY,
+      SUPPLIERS_KEY,
+      DEBTS_KEY,
+      ARCHIVE_KEY,
+      "alfresco_deli_feedback"
+    ];
+    let isApplyingCloudSync = false;
+    const _origSetItem = localStorage.setItem.bind(localStorage);
+
+    localStorage.setItem = function(key, value) {
+      _origSetItem(key, value);
+      if (!isApplyingCloudSync && SYNCED_KEYS.includes(key)) {
+        fetch(`${CLOUD_DB_URL}/shared_state/${encodeURIComponent(key)}.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ raw: value, updatedAt: Date.now() })
+        }).catch(err => console.warn("Cloud sync push pending:", err));
+      }
+    };
+
+    function refreshAllVisibleViews(changedKeys = []) {
+      enforceRoleLock();
+      const lockedRole = getLockedRoleForThisTab();
+      if (typeof renderAdminLiveFlow === "function") renderAdminLiveFlow();
+      if (typeof renderAdminNotServed === "function") renderAdminNotServed();
+      if (typeof renderCashierUpdates === "function") renderCashierUpdates();
+      if (typeof renderAdminMistakes === "function") renderAdminMistakes();
+      if (typeof renderPromptResponses === "function") renderPromptResponses();
+      if (typeof renderLackingItems === "function") renderLackingItems();
+      if (typeof renderSuppliers === "function") renderSuppliers();
+      if (typeof renderDebts === "function") renderDebts();
+      if (typeof renderFeedback === "function") renderFeedback();
+      if (typeof renderArchive === "function") renderArchive();
+      if (typeof renderCashierOrders === "function") renderCashierOrders();
+      if (typeof renderCashierCreditOrders === "function") renderCashierCreditOrders();
+      if (typeof renderCashierLackingSent === "function") renderCashierLackingSent();
+      if (typeof renderCashierFeedback === "function") renderCashierFeedback();
+      if (typeof renderKitchenOrders === "function") renderKitchenOrders();
+      if (typeof renderKitchenNotServed === "function") renderKitchenNotServed();
+      if (typeof renderServiceOrders === "function") renderServiceOrders();
+
+      if (changedKeys.includes(ORDERS_KEY)) {
+        if (lockedRole === "kitchen" && document.getElementById("kitchenBox")?.style.display === "block") {
+          const kOrders = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]").filter(o => o.stage === "kitchen");
+          if (kOrders.length > 0) triggerNewOrderVoiceAndChime();
+        }
+        if (lockedRole === "cashier" && document.getElementById("cashierBox")?.style.display === "block") {
+          const cOrders = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]").filter(o => o.stage === "awaiting_payment");
+          if (cOrders.length > 0) triggerOrderCompleteVoiceAndDing();
+        }
+      }
+      if (lockedRole === "admin" && document.getElementById("dashBox")?.style.display === "block") {
+        const adminRelevantChange = changedKeys.some(k => [LACKING_KEY, CASHIER_UPDATES_KEY, MISTAKES_KEY, "alfresco_deli_feedback"].includes(k));
+        evaluateMainAdminNotifications(adminRelevantChange);
+      }
+      if (lockedRole === "cashier" && document.getElementById("cashierBox")?.style.display === "block") {
+        checkPendingCashierPrompt();
+      }
+    }
+
+    async function pullFullStateFromCloud() {
+      try {
+        const res = await fetch(`${CLOUD_DB_URL}/shared_state.json`, { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data || typeof data !== "object") return;
+        let changed = false;
+        const changedKeys = [];
+        isApplyingCloudSync = true;
+        SYNCED_KEYS.forEach(key => {
+          const node = data[key];
+          if (node && typeof node.raw === "string" && node.raw !== localStorage.getItem(key)) {
+            _origSetItem(key, node.raw);
+            changed = true;
+            changedKeys.push(key);
+          }
+        });
+        isApplyingCloudSync = false;
+        if (changed) {
+          refreshAllVisibleViews(changedKeys);
+        } else if (getLockedRoleForThisTab() === "cashier") {
+          checkPendingCashierPrompt();
+        }
+      } catch {
+        isApplyingCloudSync = false;
+      }
+    }
+
+    pullFullStateFromCloud();
+    setInterval(pullFullStateFromCloud, 2500);
+  </script>
+</body>
+</html>
